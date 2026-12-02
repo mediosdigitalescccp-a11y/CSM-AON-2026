@@ -54,9 +54,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.28); }
 .tag.red { background: var(--red); border-color: var(--red); }
-.mosaic { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding: 26px 26px 34px 0; transform: rotate(-3deg) scale(1.06); }
-.mosaic img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; background: #2a1514; box-shadow: 0 12px 26px rgba(0,0,0,.45); }
-.mosaic img:nth-child(3n+2) { transform: translateY(22px); }
+.mosaic { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding: 26px 26px 34px 0; align-content: center; }
+.mosaic div { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #2a1514; box-shadow: 0 12px 26px rgba(0,0,0,.45); }
+.mosaic div:nth-child(3n+2) { transform: translateY(22px); }
+.mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; background: #2a1514; box-shadow: 0 12px 26px rgba(0,0,0,.45); }
 
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .tile { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); padding: 15px 17px; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--red)); min-width: 0; }
@@ -156,7 +157,15 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cres > * { flex: 0 0 calc((100% - (var(--k, 6) - 1) * 12px) / var(--k, 6)); min-width: 0; }
 .cre { background: #241413; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
 .cre .ph { position: relative; aspect-ratio: 1; background: #2e1918; }
-.cre .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cre .ph { overflow: hidden; }
+.cre .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cre-f { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.cre-f label { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.cre-f > div { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cre-sum { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+.cre-sum b { color: #fff; }
+.cre .tg { display: flex; gap: 4px; flex-wrap: wrap; }
+.cre .tg span { font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; background: var(--c); color: #1a0d0c; }
 .cre .ph em { position: absolute; left: 8px; top: 8px; font-style: normal; font-size: 11px; font-weight: 900; background: var(--red); color: #fff; border-radius: 999px; padding: 3px 9px; }
 .cre .bd { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .cre h4 { font-size: 11px; font-weight: 800; line-height: 1.3; word-break: break-word; }
@@ -174,7 +183,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
 .tortas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
 .tortas-pic { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
-.tortas-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; background: #2e1918; }
+.tortas-pic img { width: 100%; aspect-ratio: 1; height: auto; max-height: 100%; object-fit: cover; border-radius: 12px; display: block; background: #2e1918; }
 .tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .tk div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
 .tk small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -242,7 +251,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .mo { background: linear-gradient(165deg, #241413, #170d0c); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .mo.hot { border-color: rgba(255,77,99,.55); }
 .mo-ph { position: relative; aspect-ratio: 16 / 9; background: #2e1918; }
-.mo-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mo-ph { overflow: hidden; }
+.mo-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .mo-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(18,10,9,.92)); }
 .mo-tag { position: absolute; left: 14px; bottom: 12px; z-index: 1; }
 .mo-tag b { display: block; font-size: 24px; font-weight: 900; line-height: 1; color: #fff; }
@@ -363,7 +373,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <div class="objs" id="objs"></div>
 <div class="card" style="margin-top:var(--gap)"><h3>Costo por resultado por país</h3><p class="sub">En dorado, el país con el costo más eficiente en cada objetivo.</p><div class="tbl-wrap"><table class="tbl" id="tbl-cpr"></table></div></div>
 
-<section class="sec" id="creativos"><i>04</i><h2>Creativos y contenido</h2><span class="sec-line"></span><p>Anuncios con más impresiones en el año; nombres tal cual aparecen en la data.</p></section>
+<section class="sec" id="creativos"><i>04</i><h2>Creativos y contenido</h2><span class="sec-line"></span><p>Filtra por país, objetivo y resultado; nombres tal cual aparecen en la data.</p></section>
+<div class="cre-f"><div><label>País</label><div class="seg" id="cf-c"></div></div><div><label>Objetivo</label><div class="seg" id="cf-o"></div></div><div><label>Ordenar por</label><div class="seg" id="cf-s"></div></div></div>
+<p class="cre-sum" id="cre-sum"></p>
 <div class="cres" id="cres"></div>
 <button class="more" id="cre-more" type="button">Ver todos</button>
 <div class="grid" style="margin-top:var(--gap)">
@@ -416,7 +428,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=3"></script>
+<script src="datos.js?v=4"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id);
@@ -457,9 +469,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Portada
   const pick = (n) => D.CRE.find((c) => c.n === n);
-  const MOS = ['BOOST_CORTES_GOLD_5OCT_IG', 'RECETA_FLAP_MEAT', 'PPV_ASADO_TIRA', 'PPV_PORTER_HOUSE', 'PPV_BOWL_BIRRIA', 'PPV_BONE_CALIFORNIA_STEAK'].map(pick).filter((c) => c && c.u);
-  const mos = MOS.length >= 6 ? MOS : D.CRE.filter((c) => c.u).slice(0, 6);
-  $('mosaic').innerHTML = mos.slice(0, 6).map((c) => img(c.u)).join('');
+  const CAND = ['BOOST_CORTES_GOLD_5OCT_IG', 'PPV_PORTER_HOUSE', 'PPV_ASADO_TIRA', 'PPV_BONE_CALIFORNIA_STEAK', 'PPL_TOMAHAWK_STEAK', 'PPV_BOOST_CONTENIDO_RIBEYE_MDS_IG', 'PPL_BOOST_FB_ARRACHERA', 'BOOST_BRISKET_2SEP', 'PPL_T_BONE', 'PPL_BOOST_FB_COSTILLAR', 'PPV_BOOST_CUBITOS_DE_RES', 'PPV_TORTA_CARNE_GOLD', 'PPL_TRI_TIP', 'PPL_OSOBUCO', 'PPV_RECETA_TOMAHAWK', 'PPL_BONE_CALIFORNIA_STEAK', 'PPL_BRISKET', 'RECETA_BONE_CALIFORNIA'].map(pick).filter((c) => c && c.u);
+  $('mosaic').innerHTML = CAND.slice(0, 6).map((c) => `<div>${img(c.u)}</div>`).join('');
+  Promise.all(CAND.map((c) => new Promise((ok) => { const im = new Image(); im.referrerPolicy = 'no-referrer'; const t = setTimeout(() => ok([c, 0]), 6000); im.onload = () => { clearTimeout(t); ok([c, Math.min(im.naturalWidth, im.naturalHeight)]); }; im.onerror = () => { clearTimeout(t); ok([c, 0]); }; im.src = c.u; })))
+    .then((r) => { const ok = r.filter((x) => x[1] > 0), sharp = ok.filter((x) => x[1] >= 500), pickd = (sharp.length >= 6 ? sharp : ok.sort((a, b) => b[1] - a[1])).slice(0, 6); if (pickd.length >= 6) $('mosaic').innerHTML = pickd.map((x) => `<div>${img(x[0].u)}</div>`).join(''); });
   const reachM = R().reach || [], [pm, pv] = peak(reachM);
   $('lead').innerHTML = `Del ${F.fecha(D.desde)} al ${F.fecha(ult)} de 2026, la pauta de Carnes San Martín generó <b>${F.m(G.imp)} de impresiones</b> y <b>${F.m(G.eng)} de interacciones</b> en los tres países, con un alcance promedio de <b>${F.m(avgM(reachM))} de personas al mes</b>.`;
   $('per').textContent = `Del ${F.fecha(D.desde)} al ${F.fecha(ult)} de 2026 · Meta (Facebook e Instagram)`;
@@ -543,9 +556,25 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Creativos
   let creAll = false; const fit = (box, n) => { const w = box.clientWidth, per = w < 520 ? 2 : w < 900 ? 3 : 6; let k = Math.min(per, n); if (n > per && n % per) { for (let p = per; p >= Math.max(2, per - 2); p--) if (n % p === 0) { k = p; break; } } box.style.setProperty('--k', k); };
-  const drawCre = () => { const L = D.CRE.slice(0, creAll ? 24 : 12), box = $('cres');
-    box.innerHTML = L.map((c, i) => `<div class="cre"><div class="ph">${img(c.u, c.n)}<em>#${i + 1}</em></div><div class="bd"><h4>${c.n}</h4><div class="ks"><div><small>Impr.</small><b class="num">${F.m(c.imp)}</b></div><div><small>Interac.</small><b class="num">${F.m(c.eng)}</b></div><div><small>ER</small><b class="num">${F.pct(c.eng / c.imp)}</b></div></div></div></div>`).join('');
-    fit(box, L.length); $('cre-more').textContent = creAll ? 'Ver menos' : 'Ver todos'; };
+  const cf = { c: 'ALL', o: 'ALL', s: 'imp' };
+  const creList = () => { if (cf.c === 'ALL' && cf.o === 'ALL') return D.CRE.map((x) => ({ ...x, impE: x.imp, cs: null, os: null }));
+    const m = {}; D.CREO.filter((x) => (cf.c === 'ALL' || x.c === cf.c) && (cf.o === 'ALL' || x.o === cf.o)).forEach((x) => { const k = x.n, a = m[k] || (m[k] = { n: x.n, u: x.u, imp: 0, eng: 0, impE: 0, noE: false, cs: new Set(), os: new Set() }); a.imp += x.imp; if (x.eng == null) a.noE = true; else { a.eng += x.eng; a.impE += x.imp; } a.cs.add(x.c); a.os.add(x.o); if (!a.u) a.u = x.u; });
+    return Object.values(m).map((a) => ({ ...a, eng: a.noE && !a.eng ? null : a.eng })); };
+  const noEng = () => cf.o === 'TRF' || cf.o === 'LKS';
+  const drawCre = () => { let A = creList(); const totI = A.reduce((a, b) => a + b.imp, 0);
+    const key = cf.s === 'er' ? (x) => x.eng != null && x.impE >= 10000 ? x.eng / x.impE : -1 : cf.s === 'eng' ? (x) => x.eng || 0 : (x) => x.imp;
+    A = A.filter((x) => x.u).sort((a, b) => key(b) - key(a)); const L = A.slice(0, creAll ? 24 : 12), box = $('cres');
+    const sel = (cf.c === 'ALL' ? 'los tres países' : CN[cf.c]) + ' · ' + (cf.o === 'ALL' ? 'todos los objetivos' : ON[cf.o]);
+    $('cre-sum').innerHTML = `<b>${A.length}</b> anuncios en ${sel}, con <b>${F.m(totI)}</b> de impresiones.${noEng() ? ' En este objetivo el resultado de cada anuncio se mide en impresiones y en su participación dentro del objetivo; las visitas y los me gusta se reportan por campaña.' : ' ER = interacciones ÷ impresiones (anuncios con al menos 10 K impresiones).'}`;
+    box.innerHTML = L.map((c, i) => { const ks = c.eng != null ? [['Impr.', F.m(c.imp)], ['Interac.', F.m(c.eng)], ['ER', F.pct(c.impE ? c.eng / c.impE : 0)]] : [['Impr.', F.m(c.imp)], ['% del objetivo', F.pct(c.imp / totI)], ['Países', String(c.cs ? c.cs.size : 3)]];
+      const tg = [...(c.os || [])].map((o) => `<span style="--c:${OC[o]}">${o}</span>`).concat([...(c.cs || [])].map((x) => `<span style="--c:${CC[x]}">${x}</span>`)).join('');
+      return `<div class="cre"><div class="ph">${img(c.u, c.n)}<em>#${i + 1}</em></div><div class="bd"><h4>${c.n}</h4>${tg ? `<div class="tg">${tg}</div>` : ''}<div class="ks">${ks.map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('')}</div></div></div>`; }).join('');
+    fit(box, L.length); $('cre-more').textContent = creAll ? 'Ver menos' : 'Ver todos'; $('cre-more').style.display = A.length > 12 ? '' : 'none';
+    [['cf-c', 'c'], ['cf-o', 'o'], ['cf-s', 's']].forEach(([id, k]) => $(id).querySelectorAll('button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.v === cf[k]); b.disabled = k === 's' && b.dataset.v !== 'imp' && noEng(); b.style.opacity = b.disabled ? .35 : 1; })); };
+  const segB = (id, k, items) => { $(id).innerHTML = items.map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join(''); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; cf[k] = b.dataset.v; if (noEng()) cf.s = 'imp'; creAll = false; drawCre(); }); };
+  segB('cf-c', 'c', [['ALL', 'Todos'], ...C.map((c) => [c, CN[c]])]);
+  segB('cf-o', 'o', [['ALL', 'Todos'], ...O.map((o) => [o, ON[o]])]);
+  segB('cf-s', 's', [['imp', 'Impresiones'], ['eng', 'Interacciones'], ['er', 'ER']]);
   $('cre-more').addEventListener('click', () => { creAll = !creAll; drawCre(); if (!creAll) $('creativos').scrollIntoView(); });
   drawCre(); addEventListener('resize', () => fit($('cres'), $('cres').children.length));
   { const cats = D.CATS.map((x) => [x.c, x.eng / x.imp, x]).sort((a, b) => b[1] - a[1]), mx = cats[0][1];
