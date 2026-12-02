@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnes San Martín · AON 2026 · CCCP UM</title>
+<meta name="description" content="Resultados de la pauta digital AON 2026 de Carnes San Martín en Nicaragua, Costa Rica y Guatemala, y planteamiento de inversión 2027.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #120a09; --panel: #1d1110; --panel-2: rgba(255,255,255,.05); --fg: #f6efe6; --muted: rgba(246,239,230,.66); --line: rgba(232,170,72,.18);
+  --red: #c8102e; --red-l: #ef3b4f; --gold: #e8aa48; --gold-l: #f6cf86; --cream: #fbf4ea;
+  --ni: #5aa9e6; --cr: #f2c14e; --gt: #43c59e;
+  --rch: #ef4b4b; --eng: #f5a623; --trf: #d0418a; --lks: #3b82f6;
+  --meta: #3b82f6; --yt: #ff3d3d; --tt: #25f4ee;
+  --radius: 16px; --gap: 14px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-size: 14px; color: var(--fg); background-color: var(--bg); background-image: radial-gradient(1100px 700px at 100% 0%, rgba(200,16,46,.22), transparent 60%), radial-gradient(900px 600px at 0% 55%, rgba(232,170,72,.10), transparent 70%), linear-gradient(180deg, #160b0a, #0d0706); background-attachment: fixed; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 16px 32px; }
+h1, h2, h3, h4 { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+button, select, table, svg, svg text { font-family: "Montserrat", system-ui, sans-serif; }
+
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(18,10,9,.96); backdrop-filter: blur(8px); border-bottom: 3px solid var(--red); }
+.nav .wrap { display: flex; gap: 6px; align-items: center; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav-brand { color: #fff; font-weight: 800; letter-spacing: .04em; margin-right: 10px; white-space: nowrap; font-size: 13px; }
+.nav-brand b { color: var(--gold); }
+.nav a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
+.nav a:hover, .nav a:focus-visible { background: rgba(255,255,255,.12); color: #fff; outline: none; }
+.nav a.on { background: var(--red); color: #fff; }
+
+.cover { margin-top: 16px; position: relative; border-radius: 26px; overflow: hidden; min-height: 540px; color: #fff; background: linear-gradient(120deg, #3a0711 0%, #1b0908 55%, #120a09 100%); box-shadow: 0 22px 48px rgba(0,0,0,.45); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--red), var(--gold) 50%, var(--red)); }
+.cover-in { position: relative; z-index: 1; padding: 36px 40px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.seal { width: 64px; height: 64px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 10px 24px rgba(0,0,0,.4); font-weight: 900; font-size: 18px; letter-spacing: .02em; }
+.brand-t { line-height: 1.1; }
+.brand-t b { display: block; font-size: 17px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.brand-t span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--gold); }
+.cover h1 { font-size: clamp(38px, 5vw, 68px); font-weight: 900; line-height: .98; letter-spacing: -.02em; margin-top: 12px; }
+.cover h1 em { font-style: normal; color: var(--red-l); }
+.lead { margin: 16px 0 0; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.9); max-width: 60ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.28); }
+.tag.red { background: var(--red); border-color: var(--red); }
+.mosaic { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; padding: 26px 26px 34px 0; transform: rotate(-3deg) scale(1.06); }
+.mosaic img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; background: #2a1514; box-shadow: 0 12px 26px rgba(0,0,0,.45); }
+.mosaic img:nth-child(3n+2) { transform: translateY(22px); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.tile { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); padding: 15px 17px; border: 1px solid var(--line); border-top: 4px solid var(--c, var(--red)); min-width: 0; }
+.tile small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tile b { display: block; font-size: 25px; font-weight: 900; margin-top: 4px; }
+.tile span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+.sec { display: flex; align-items: center; gap: 12px; margin: 38px 0 14px; color: #fff; scroll-margin-top: 64px; }
+.sec i { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, var(--red-l), var(--red)); font-style: normal; font-weight: 900; font-size: 16px; }
+.sec h2 { font-size: 22px; font-weight: 800; flex: none; }
+.sec-line { flex: 1; height: 2px; min-width: 24px; background: linear-gradient(90deg, var(--red), rgba(255,255,255,.04)); border-radius: 2px; }
+.sec p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: right; flex: none; max-width: 42%; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+.card { background: linear-gradient(165deg, #211211, #170d0c); border-radius: var(--radius); padding: 18px; border: 1px solid var(--line); min-width: 0; position: relative; }
+.card h3 { font-size: 15px; font-weight: 800; }
+.sub { font-size: 12px; color: var(--muted); margin: 4px 0 12px; line-height: 1.45; }
+.keys { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.keys span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.keys .ln::before { height: 3px; vertical-align: 3px; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: #fff; color: #1d0f0e; border-radius: 10px; padding: 8px 10px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; transition: opacity .12s; z-index: 5; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 3px; }
+.seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 18px; padding: 3px; gap: 2px; }
+.seg button { font-size: 12.5px; font-weight: 700; border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* Donut */
+.donut { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: center; }
+.donut svg { width: 170px; height: 170px; display: block; }
+.lgd { display: grid; gap: 8px; font-size: 12.5px; }
+.lgd span { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.lgd span b { margin-left: auto; color: #fff; font-weight: 800; }
+.lgd i { width: 11px; height: 11px; border-radius: 3px; background: var(--c); flex: none; }
+
+/* Participación por país */
+.share { display: grid; gap: 11px; }
+.share-r { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+.share-r > span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.share-r.inv > span { color: var(--gold); }
+.bar100 { display: flex; height: 30px; border-radius: 9px; overflow: hidden; background: rgba(255,255,255,.06); }
+.bar100 div { display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #1a0d0c; background: var(--c); min-width: 0; overflow: hidden; white-space: nowrap; transition: flex-basis .8s cubic-bezier(.2,.8,.2,1); }
+.share-r.inv .bar100 { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ctys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cty { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); border: 1px solid var(--line); border-top: 5px solid var(--c); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cty-h { display: flex; align-items: center; gap: 10px; }
+.cty-h .fl { width: 38px; height: 38px; border-radius: 50%; background: var(--c); color: #1a0d0c; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex: none; }
+.cty-h h3 { font-size: 17px; }
+.cty-h small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.cty-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cty-big div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
+.cty-big small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cty-big b { font-size: 21px; font-weight: 900; }
+.cty-big b.c { color: var(--c); }
+.cty-list { display: grid; gap: 6px; font-size: 12.5px; }
+.cty-list span { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); border-bottom: 1px dashed rgba(255,255,255,.08); padding-bottom: 5px; }
+.cty-list span b { color: #fff; }
+.cty p { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,.85); text-align: justify; }
+
+/* Objetivos */
+.obj-top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-bottom: var(--gap); }
+.obj-top p { margin: 0; font-size: 13px; color: var(--muted); }
+.objs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.obj { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); border: 1px solid var(--line); border-top: 5px solid var(--c); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.obj-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.obj-h h3 { font-size: 15.5px; }
+.obj-h small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.obj-h em { font-style: normal; font-size: 11px; font-weight: 800; background: var(--c); color: #1a0d0c; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.obj-hero b { display: block; font-size: 28px; font-weight: 900; color: var(--c); line-height: 1.05; }
+.obj-hero small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.obj-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.obj-k div { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
+.obj-k small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.obj-k b { font-size: 15px; font-weight: 800; }
+.mini { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; align-items: end; height: 64px; }
+.mini div { background: var(--c); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .85; position: relative; }
+.mini div:hover { opacity: 1; }
+.mini-x { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; font-size: 9px; color: var(--muted); text-align: center; margin-top: 3px; font-weight: 700; }
+.mini-t { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 760px; }
+.tbl th { text-align: right; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { text-align: right; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--line); }
+.tbl td.best { color: var(--gold-l); font-weight: 800; }
+.tbl td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 7px; }
+
+/* Creativos */
+.cres { display: flex; flex-wrap: wrap; gap: 12px; }
+.cres > * { flex: 0 0 calc((100% - (var(--k, 6) - 1) * 12px) / var(--k, 6)); min-width: 0; }
+.cre { background: #241413; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.cre .ph { position: relative; aspect-ratio: 1; background: #2e1918; }
+.cre .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cre .ph em { position: absolute; left: 8px; top: 8px; font-style: normal; font-size: 11px; font-weight: 900; background: var(--red); color: #fff; border-radius: 999px; padding: 3px 9px; }
+.cre .bd { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.cre h4 { font-size: 11px; font-weight: 800; line-height: 1.3; word-break: break-word; }
+.cre .ks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: auto; }
+.cre .ks small { display: block; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.cre .ks b { font-size: 12.5px; font-weight: 800; }
+.more { margin: 14px auto 0; display: block; border: 1px solid var(--gold); background: transparent; color: var(--gold); border-radius: 999px; padding: 9px 20px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+.more:hover { background: var(--gold); color: #1a0d0c; }
+.catb { display: grid; gap: 10px; }
+.catb-r { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 12.5px; }
+.catb-r > span { color: var(--muted); font-weight: 600; }
+.catb-r > b { text-align: right; font-weight: 800; }
+.catb-bar { height: 14px; border-radius: 7px; background: rgba(255,255,255,.06); overflow: hidden; }
+.catb-bar div { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); border-radius: 7px; }
+
+.tortas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
+.tortas-pic { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
+.tortas-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; background: #2e1918; }
+.tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.tk div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
+.tk small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tk b { font-size: 19px; font-weight: 900; }
+
+/* Audiencia */
+.hbars { display: grid; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 120px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 12.5px; }
+.hbar > span { color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar > b { text-align: right; font-weight: 800; }
+.hbar .tr { height: 14px; background: rgba(255,255,255,.06); border-radius: 7px; overflow: hidden; }
+.hbar .tr div { height: 100%; background: var(--c, var(--red)); border-radius: 7px; }
+
+/* Hallazgos */
+.finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.find { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.find-h { display: flex; align-items: center; gap: 10px; }
+.find-h span { width: 34px; height: 34px; border-radius: 10px; background: var(--red); display: grid; place-items: center; font-weight: 900; flex: none; }
+.find-h h3 { font-size: 14.5px; line-height: 1.25; }
+.find p { margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.86); text-align: justify; }
+.find p b { color: #fff; }
+.find .op { margin-top: auto; background: rgba(232,170,72,.1); border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 12px; }
+.find .op b { color: var(--gold-l); }
+
+/* 2027 */
+.big-q { background: linear-gradient(120deg, var(--red) 0%, #8d0b20 60%, #4a0712 100%); border-radius: 24px; padding: 30px 34px; color: #fff; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 26px; align-items: center; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+.big-q small { font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-l); }
+.big-q h2 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 900; line-height: 1.05; margin-top: 8px; }
+.big-q p { margin: 0; font-size: 15px; line-height: 1.65; text-align: justify; }
+.big-q p b { color: var(--gold-l); }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.pillar { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.pillar small { font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.pillar h3 { font-size: 17px; }
+.pillar p { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.84); text-align: justify; }
+.pillar .kpi { margin-top: auto; font-size: 12px; color: var(--muted); border-top: 1px dashed rgba(255,255,255,.12); padding-top: 8px; }
+.pillar .kpi b { color: #fff; }
+.props { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.prop { background: linear-gradient(160deg, #241413, #170d0c); border-radius: var(--radius); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--red)); padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prop-h { display: flex; align-items: center; gap: 12px; }
+.prop-h .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--c, var(--red)); display: grid; place-items: center; flex: none; }
+.prop-h .ic svg { width: 24px; height: 24px; }
+.prop-h h3 { font-size: 15.5px; line-height: 1.2; }
+.prop-h small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.prop p { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.85); text-align: justify; }
+.prop ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.82); display: grid; gap: 4px; }
+.prop ul b { color: #fff; }
+.prop .why { margin-top: auto; font-size: 12px; background: var(--panel-2); border-radius: 10px; padding: 9px 11px; color: var(--muted); line-height: 1.5; }
+.prop .why b { color: var(--gold-l); }
+
+.cal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mo { background: linear-gradient(160deg, #241413, #170d0c); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; }
+.mo.hot { border-color: rgba(239,59,79,.6); background: linear-gradient(160deg, #3a1216, #1d0c0c); }
+.mo-h b { display: block; font-size: 15px; font-weight: 900; }
+.mo-h span { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.mo-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mo-t { font-size: 12.5px; font-weight: 800; }
+.mo-t small { font-weight: 600; color: var(--muted); }
+.evs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev { font-size: 11px; line-height: 1.3; background: var(--panel-2); border-radius: 8px; padding: 5px 8px; border-left: 3px solid var(--c, var(--gold)); }
+.ev b { font-size: 11px; }
+.ev small { color: var(--muted); }
+
+/* Plan */
+.plan-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.ptbl td.m, .ptbl th.m { text-align: right; }
+.ptbl tr.grp td { background: rgba(255,255,255,.03); font-weight: 800; }
+.ptbl tr.sub td:first-child { padding-left: 22px; color: var(--muted); }
+.stack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 220px; }
+.stack .col { display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; position: relative; min-width: 0; }
+.stack .col div { background: var(--c); }
+.stack-x { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 700; margin-top: 4px; }
+.stack-v { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; font-size: 10px; color: var(--fg); text-align: center; font-weight: 800; margin-bottom: 4px; }
+.note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 10px 0 0; }
+
+.back { position: relative; margin: 38px 0 0; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #120a09 0%, #3a0711 60%, var(--red) 100%); color: #fff; padding: 40px 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--red), var(--gold) 50%, var(--red)); }
+.back h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 900; line-height: 1.02; }
+.back h2 em { font-style: normal; color: var(--gold-l); }
+.back p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.88); max-width: 70ch; }
+.back .seal { width: 96px; height: 96px; font-size: 26px; }
+.foot { margin-top: 18px; font-size: 11.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 1100px) {
+  .objs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .props, .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s4, .s5, .s7, .s8 { grid-column: span 12; } .s6 { grid-column: span 6; }
+}
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; min-height: 0; }
+  .cover-in { padding: 26px 20px 30px; }
+  .mosaic { padding: 0 20px 34px; transform: none; }
+  .tiles, .plan-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile b { font-size: 20px; }
+  .ctys, .objs, .props, .finds, .pillars { grid-template-columns: 1fr; }
+  .cal { grid-template-columns: 1fr; } .mo { grid-template-columns: 1fr; gap: 6px; } .mo-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .s6 { grid-column: span 12; }
+  .chart[data-sc] { overflow-x: auto; overflow-y: hidden; } .chart[data-sc] svg { min-width: 680px; }
+  .sec { flex-wrap: wrap; } .sec h2 { flex: 1 1 0; min-width: 0; font-size: 20px; } .sec p { text-align: left; max-width: 100%; flex: 1 1 100%; }
+  .sec-line { display: none; }
+  .share-r { grid-template-columns: 1fr; gap: 4px; }
+  .donut { grid-template-columns: 1fr; justify-items: center; } .lgd { width: 100%; }
+  .tortas { grid-template-columns: 1fr; } .tk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .big-q { grid-template-columns: 1fr; padding: 24px 20px; }
+  .catb-r { grid-template-columns: 120px minmax(0, 1fr) 56px; }
+  .hbar { grid-template-columns: 96px minmax(0, 1fr) 60px; }
+  .back { grid-template-columns: 1fr; padding: 28px 20px; }
+  .stack { height: 170px; gap: 3px; } .stack-x, .stack-v { gap: 3px; } .stack-v { font-size: 8px; }
+}
+@media (max-width: 600px) { html, body { overflow-x: clip; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones"><div class="wrap">
+  <span class="nav-brand">CSM · <b>AON 2026</b></span>
+  <a href="#global">Global</a><a href="#paises">Por país</a><a href="#objetivos">Objetivos</a><a href="#creativos">Creativos</a><a href="#audiencia">Audiencia</a><a href="#hallazgos">Hallazgos</a><a href="#vision">Visión 2027</a><a href="#calendario">Calendario</a><a href="#plan">Inversión 2027</a>
+</div></nav>
+
+<div class="wrap">
+<header class="cover">
+  <div class="cover-in">
+    <div class="brand"><div class="seal">CSM</div><div class="brand-t"><b>Carnes San Martín</b><span>CCCP UM · Pauta digital</span></div></div>
+    <div>
+      <div class="eyebrow">Resultados 2026 y planteamiento 2027</div>
+      <h1>Pauta <em>AON</em> en Nicaragua, Costa Rica y Guatemala</h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="tags"><span class="tag red">Meta · Facebook e Instagram</span><span class="tag">Alcance</span><span class="tag">Interacción</span><span class="tag">Tráfico al perfil de IG</span><span class="tag">Me gusta a la página de FB</span></div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+</header>
+
+<section class="sec" id="global"><i>01</i><h2>Resultados globales</h2><span class="sec-line"></span><p id="per"></p></section>
+<div class="tiles" id="tiles"></div>
+<div class="grid" style="margin-top:var(--gap)">
+  <div class="card s8"><h3>Alcance mensual de la región</h3><p class="sub">Personas únicas alcanzadas cada mes (el alcance no se suma entre meses) y frecuencia promedio.</p><div class="keys"><span style="--c:var(--red)">Alcance</span><span class="ln" style="--c:var(--gold)">Frecuencia</span></div><div class="chart" id="ch-reach" data-sc></div></div>
+  <div class="card s4"><h3>Inversión por objetivo</h3><p class="sub">Distribución de la inversión en plataforma entre los cuatro objetivos.</p><div class="donut" id="dn-obj"></div></div>
+  <div class="card s12"><h3>Inversión mensual por país</h3><p class="sub">Inversión en plataforma de cada mes, apilada por país.</p><div class="keys"><span style="--c:var(--ni)">Nicaragua</span><span style="--c:var(--cr)">Costa Rica</span><span style="--c:var(--gt)">Guatemala</span></div><div class="chart" id="ch-cost" data-sc></div></div>
+</div>
+
+<section class="sec" id="paises"><i>02</i><h2>Resultados por país</h2><span class="sec-line"></span><p>Qué porcentaje de los resultados capturó cada país frente a su porcentaje de la inversión.</p></section>
+<div class="card"><h3>Participación de cada país: inversión vs. resultados</h3><p class="sub">La primera barra es la inversión; las siguientes muestran cuánto aportó cada país a cada resultado.</p><div class="keys"><span style="--c:var(--ni)">Nicaragua</span><span style="--c:var(--cr)">Costa Rica</span><span style="--c:var(--gt)">Guatemala</span></div><div class="share" id="share"></div></div>
+<div class="ctys" id="ctys" style="margin-top:var(--gap)"></div>
+
+<section class="sec" id="objetivos"><i>03</i><h2>Objetivos por país</h2><span class="sec-line"></span><p>Resultado principal, costo por resultado y alcance mensual de cada objetivo.</p></section>
+<div class="obj-top"><div class="seg" id="seg-c" role="group" aria-label="País"></div><p id="obj-note"></p></div>
+<div class="objs" id="objs"></div>
+<div class="card" style="margin-top:var(--gap)"><h3>Costo por resultado por país</h3><p class="sub">En dorado, el país con el costo más eficiente en cada objetivo.</p><div class="tbl-wrap"><table class="tbl" id="tbl-cpr"></table></div></div>
+
+<section class="sec" id="creativos"><i>04</i><h2>Creativos y contenido</h2><span class="sec-line"></span><p>Anuncios con más impresiones en el año; nombres tal cual aparecen en la data.</p></section>
+<div class="cres" id="cres"></div>
+<button class="more" id="cre-more" type="button">Ver todos</button>
+<div class="grid" style="margin-top:var(--gap)">
+  <div class="card s6"><h3>Tasa de interacción por tipo de contenido</h3><p class="sub">ER = interacciones ÷ impresiones, agrupando los anuncios por su temática.</p><div class="catb" id="catb"></div></div>
+  <div class="card s6"><h3>Innovación: lanzamiento de Tortas</h3><p class="sub" id="tortas-sub"></p><div class="tortas"><div class="tortas-pic" id="tortas-pic"></div><div><div class="tk" id="tk"></div><p class="note" id="tortas-txt" style="text-align:justify"></p></div></div></div>
+</div>
+
+<section class="sec" id="audiencia"><i>05</i><h2>Audiencia</h2><span class="sec-line"></span><p>Alcance por género, edad y región en los tres países.</p></section>
+<div class="grid">
+  <div class="card s4"><h3>Género</h3><p class="sub">Alcance por género.</p><div class="donut" id="dn-g"></div></div>
+  <div class="card s4"><h3>Edad</h3><p class="sub">Alcance por rango de edad.</p><div class="hbars" id="hb-a"></div></div>
+  <div class="card s4"><h3>Regiones principales</h3><p class="sub">Departamentos y provincias con mayor alcance.</p><div class="hbars" id="hb-r"></div></div>
+</div>
+
+<section class="sec" id="hallazgos"><i>06</i><h2>Hallazgos estratégicos</h2><span class="sec-line"></span><p>Aprendizajes del año y la oportunidad que abren para 2027.</p></section>
+<div class="finds" id="finds"></div>
+
+<section class="sec" id="vision"><i>07</i><h2>Visión 2027</h2><span class="sec-line"></span><p>Qué queremos lograr y cómo lo vamos a medir.</p></section>
+<div class="big-q">
+  <div><small>La pregunta central</small><h2>¿Qué es lo primordial para 2027?</h2></div>
+  <p>Pasar de una marca que <b>se ve</b> a una marca que <b>se elige</b>. En 2026 construimos una base sólida de alcance, comunidad y conversación en los tres países; en 2027 lo primordial es convertir esa presencia en <b>preferencia</b>: que el usuario elija Carnes San Martín por su <b>calidad</b>, por la <b>variedad de su catálogo</b> y por lo fácil que le resuelve la comida del día, con más video, nuevas plataformas y una medición de marca que nos diga con certeza cuánto avanzamos.</p>
+</div>
+<div class="pillars">
+  <div class="pillar"><small>Objetivo 1</small><h3>Reforzar la marca</h3><p>Mantener una presencia continua en los tres países y sumar YouTube y TikTok para llegar a audiencias que hoy consumen la mayor parte de su contenido en video.</p><div class="kpi">Cómo lo medimos: <b>recordación y conocimiento de marca</b> (Brand Tracker), alcance y frecuencia.</div></div>
+  <div class="pillar"><small>Objetivo 2</small><h3>Fortalecer el consumo de todo el catálogo</h3><p>Dar protagonismo a cortes, preformados e innovaciones con recetas, ideas de uso y rotaciones de pieza según cada fecha especial del calendario.</p><div class="kpi">Cómo lo medimos: <b>interacción por línea de producto</b>, visitas al perfil y consideración de compra.</div></div>
+  <div class="pillar"><small>Objetivo 3</small><h3>Posicionar a CSM por sus beneficios</h3><p>Comunicar calidad, frescura, origen y practicidad como las razones para elegir la marca, con voces expertas como el chef y con contenido que muestre el producto en la mesa.</p><div class="kpi">Cómo lo medimos: <b>percepción de calidad</b> y atributos de marca en las dos olas del Brand Tracker.</div></div>
+</div>
+<div class="props" id="props" style="margin-top:var(--gap)"></div>
+
+<section class="sec" id="calendario"><i>08</i><h2>Calendario de comunicación 2027</h2><span class="sec-line"></span><p>Rotación de piezas por fecha especial, con contenido de marca durante todo el año.</p></section>
+<div class="cal" id="cal"></div>
+
+<section class="sec" id="plan"><i>09</i><h2>Planteamiento de inversión 2027</h2><span class="sec-line"></span><p>Montos en USD con comisión, cercanos a la inversión aprobada para 2026.</p></section>
+<div class="plan-top" id="plan-top"></div>
+<div class="grid" style="margin-top:var(--gap)">
+  <div class="card s8"><h3>Inversión mensual 2027 por plataforma</h3><p class="sub">Montos mensuales de los tres países juntos; los meses con fechas especiales reciben más inversión.</p><div class="keys"><span style="--c:var(--meta)">Meta</span><span style="--c:var(--yt)">YouTube</span><span style="--c:var(--tt)">TikTok</span></div><div class="stack-v" id="stk-v"></div><div class="stack" id="stk"></div><div class="stack-x" id="stk-x"></div></div>
+  <div class="card s4"><h3>Distribución por plataforma</h3><p class="sub">Meta sigue como base; YouTube y TikTok se suman para crecer en video.</p><div class="donut" id="dn-ch"></div></div>
+  <div class="card s6"><h3>Distribución por país</h3><p class="sub">Se mantiene la proporción de inversión de 2026 entre los tres países.</p><div class="donut" id="dn-pc"></div></div>
+  <div class="card s6"><h3>Meta por objetivo en 2027</h3><p class="sub">Distribución sugerida de la inversión en Meta entre los cuatro objetivos.</p><div class="donut" id="dn-mo"></div></div>
+  <div class="card s12"><h3>Plan mensual por país y plataforma</h3><p class="sub">USD con comisión. Al pie, el presupuesto aprobado 2026 como referencia.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-plan"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total mostrado.</p></div>
+</div>
+
+<footer class="back">
+  <div><h2>De presencia a <em>preferencia</em></h2><p>Carnes San Martín cierra 2026 con una base sólida en los tres países. En 2027 sumamos más video, YouTube y TikTok, rotaciones por fecha especial, preformados como oportunidad comercial y dos olas de Brand Tracker para medir cómo crece la marca.</p></div>
+  <div class="seal">CSM</div>
+</footer>
+<p class="foot" id="foot"></p>
+</div>
+
+<script src="datos.js?v=2"></script>
+<script>
+(() => {
+  const D = window.CSM, $ = (id) => document.getElementById(id);
+  const nf = (d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const F = { int: (v) => nf(0).format(Math.round(v)), usd: (v) => '$' + nf(2).format(v), usd0: (v) => '$' + nf(0).format(Math.round(v)), pct: (v, d = 1) => nf(d).format(v * 100) + '%',
+    m: (v) => v >= 1e6 ? nf(v >= 1e7 ? 1 : 2).format(v / 1e6) + ' M' : v >= 1e4 ? nf(0).format(v / 1e3) + ' K' : nf(0).format(v),
+    fecha: (s) => { const d = new Date(s + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MES[d.getUTCMonth()].toLowerCase(); } };
+  const MES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const MESL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const C = ['NI', 'CR', 'GT'], CN = { NI: 'Nicaragua', CR: 'Costa Rica', GT: 'Guatemala' }, CC = { NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
+  const O = ['RCH', 'ENG', 'TRF', 'LKS'], ON = { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico al perfil de IG', LKS: 'Me gusta a la página de FB' }, OC = { RCH: 'var(--rch)', ENG: 'var(--eng)', TRF: 'var(--trf)', LKS: 'var(--lks)' };
+  const T = (c, o) => D.TOT[(c || 'ALL') + '|' + (o || 'ALL')];
+  const R = (c, o) => { const k = (c || 'ALL') + '|' + (o || 'ALL'); if (D.MREACH[k]) return D.MREACH[k];
+    if (!c || c === 'ALL') { const rs = ['NI', 'CR', 'GT'].map((x) => D.MREACH[x + '|' + o] || {}), reach = [], freq = [];
+      for (let i = 0; i < 12; i++) { let r = 0, w = 0; rs.forEach((z) => { const v = (z.reach || [])[i]; if (v) { r += v; w += v * ((z.freq || [])[i] || 0); } }); reach.push(r || null); freq.push(r ? +(w / r).toFixed(2) : null); }
+      return (D.MREACH[k] = { reach, freq }); }
+    return {}; };
+  const FULL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // feb–nov, meses completos
+  const avgM = (arr) => { const v = FULL.map((i) => arr && arr[i]).filter((x) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const peak = (arr) => { let m = -1, b = 0; (arr || []).slice(0, 11).forEach((v, i) => { if (v > b) { b = v; m = i; } }); return [m, b]; };
+  const img = (u, alt = '') => u ? `<img src="${u}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '';
+  const G = T(), er = (t) => t.imp ? t.eng / t.imp : 0;
+  const ult = D.hasta, fin = new Date(ult + 'T12:00:00Z');
+
+  // Tooltip
+  const tipFor = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return t; };
+  const bindTips = (box, tips) => { const tp = tipFor(box); box.querySelectorAll('[data-k]').forEach((el) => {
+    const show = (e) => { const r = box.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top; const a = tips[+el.dataset.k];
+      tp.innerHTML = `<b>${a[0]}</b>${a.slice(1).join('<br>')}`; tp.style.opacity = 1; const w = tp.offsetWidth; tp.style.left = Math.max(0, Math.min(r.width - w, x - w / 2)) + 'px'; tp.style.top = Math.max(0, y - tp.offsetHeight - 12) + 'px'; };
+    el.addEventListener('mousemove', show); el.addEventListener('touchstart', show, { passive: true }); el.addEventListener('mouseleave', () => tp.style.opacity = 0); }); };
+
+  // Donut (centro = segmento mayoritario)
+  const donut = (box, items, fmt) => { const tot = items.reduce((a, b) => a + b[1], 0); let acc = 0; const r = 62, Cc = 2 * Math.PI * r; const top = items.reduce((a, b) => b[1] > a[1] ? b : a);
+    const segs = items.map((it, i) => { const f = it[1] / tot, s = `<circle data-k="${i}" cx="85" cy="85" r="${r}" fill="none" stroke="${it[2]}" stroke-width="26" stroke-dasharray="${Math.max(0, f * Cc - 2)} ${Cc}" stroke-dashoffset="${-acc * Cc}" transform="rotate(-90 85 85)"/>`; acc += f; return s; }).join('');
+    box.innerHTML = `<svg viewBox="0 0 170 170" role="img" aria-label="${items.map((x) => x[0] + ' ' + F.pct(x[1] / tot)).join(', ')}">${segs}<text x="85" y="82" text-anchor="middle" style="font-size:24px;font-weight:900;fill:#fff">${F.pct(top[1] / tot, 0)}</text><text x="85" y="101" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:rgba(255,255,255,.7)">${top[3] || top[0]}</text></svg>
+      <div class="lgd">${items.map((x) => `<span style="--c:${x[2]}"><i></i>${x[0]}<b class="num">${fmt(x[1])} · ${F.pct(x[1] / tot, 0)}</b></span>`).join('')}</div>`;
+    bindTips(box, items.map((x) => [x[0], fmt(x[1]), F.pct(x[1] / tot) + ' del total'])); };
+
+  // Portada
+  const pick = (n) => D.CRE.find((c) => c.n === n);
+  const MOS = ['BOOST_CORTES_GOLD_5OCT_IG', 'RECETA_FLAP_MEAT', 'PPV_ASADO_TIRA', 'PPV_PORTER_HOUSE', 'PPV_BOWL_BIRRIA', 'PPV_BONE_CALIFORNIA_STEAK'].map(pick).filter((c) => c && c.u);
+  const mos = MOS.length >= 6 ? MOS : D.CRE.filter((c) => c.u).slice(0, 6);
+  $('mosaic').innerHTML = mos.slice(0, 6).map((c) => img(c.u)).join('');
+  const reachM = R().reach || [], [pm, pv] = peak(reachM);
+  $('lead').innerHTML = `Del ${F.fecha(D.desde)} al ${F.fecha(ult)} de 2026, la pauta de Carnes San Martín generó <b>${F.m(G.imp)} de impresiones</b> y <b>${F.m(G.eng)} de interacciones</b> en los tres países, con un alcance promedio de <b>${F.m(avgM(reachM))} de personas al mes</b>.`;
+  $('per').textContent = `Del ${F.fecha(D.desde)} al ${F.fecha(ult)} de 2026 · Meta (Facebook e Instagram)`;
+  $('foot').textContent = `Datos de Meta del ${F.fecha(D.desde)} al ${F.fecha(ult)} de 2026 · Inversión en plataforma · CCCP UM Nicaragua`;
+
+  // Tiles
+  $('tiles').innerHTML = [
+    ['Inversión en plataforma', F.usd(G.cost), 'Tres países, cuatro objetivos', 'var(--gold)'],
+    ['Impresiones', F.int(G.imp), 'CPM ' + F.usd(G.cost / G.imp * 1000), 'var(--red)'],
+    ['Alcance promedio mensual', F.int(avgM(reachM)), `Mes más alto: ${MESL[pm].toLowerCase()} (${F.m(pv)})`, 'var(--rch)'],
+    ['Interacciones', F.int(G.eng), 'ER ' + F.pct(er(G)), 'var(--eng)'],
+    ['Reproducciones de video', F.int(G.vid), F.pct(G.vid / G.imp) + ' de las impresiones', 'var(--tt)'],
+    ['Visitas al perfil de IG', F.int(G.ig), 'Costo por visita ' + F.usd(T('ALL', 'TRF').cost / T('ALL', 'TRF').ig), 'var(--trf)'],
+    ['Me gusta a la página de FB', F.int(G.lks), 'Costo por me gusta ' + F.usd(T('ALL', 'LKS').cost / T('ALL', 'LKS').lks), 'var(--lks)'],
+    ['Costo por interacción', '$' + nf(4).format(T('ALL', 'ENG').cost / T('ALL', 'ENG').eng), 'En campañas de interacción', 'var(--gt)'],
+  ].map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span></div>`).join('');
+
+  // Alcance mensual (barras) + frecuencia (línea)
+  { const box = $('ch-reach'), rc = reachM.slice(0, 12), fq = (R().freq || []).slice(0, 12), W = 760, H = 280, L = 52, Rr = 36, TP = 26, B = 34, n = 12, bw = (W - L - Rr) / n;
+    const mx = Math.max(...rc.filter(Boolean)) * 1.15, mf = Math.max(...fq.filter(Boolean)) * 1.25, y = (v) => TP + (H - TP - B) * (1 - v / mx), yf = (v) => TP + (H - TP - B) * (1 - v / mf);
+    let s = ''; for (let g = 0; g <= 4; g++) { const v = mx * g / 4, yy = y(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${F.m(v)}</text>`; }
+    const tips = [];
+    rc.forEach((v, i) => { if (!v) return; const x = L + i * bw + bw * .16, w = bw * .68, part = i === 0 || i === 11; tips.push([MESL[i] + (i === 11 ? ' (1 día)' : i === 0 ? ' (desde el 14)' : ''), 'Alcance: ' + F.int(v), 'Frecuencia: ' + (fq[i] || '—'), 'CPM: ' + F.usd((R().cpm || [])[i] || 0)]);
+      s += `<rect data-k="${tips.length - 1}" x="${x}" y="${y(v)}" width="${w}" height="${H - B - y(v)}" rx="5" fill="var(--red)" opacity="${part ? .45 : .92}"/><text x="${x + w / 2}" y="${y(v) - 6}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#fff">${F.m(v)}</text>`; });
+    const pts = fq.map((v, i) => v ? [L + i * bw + bw / 2, yf(v), v] : null).filter(Boolean);
+    s += `<polyline points="${pts.map((p) => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>` + pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--gold)"/>`).join('');
+    s += MES.map((m, i) => `<text x="${L + i * bw + bw / 2}" y="${H - 12}" text-anchor="middle" style="font-weight:700">${m}</text>`).join('');
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Alcance mensual">${s}</svg>`; bindTips(box, tips); }
+
+  donut($('dn-obj'), O.map((o) => [ON[o], T('ALL', o).cost, OC[o], { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico IG', LKS: 'Me gusta FB' }[o]]), F.usd0);
+
+  // Inversión mensual apilada por país
+  { const box = $('ch-cost'), W = 1200, H = 250, L = 56, Rr = 10, TP = 24, B = 30, bw = (W - L - Rr) / 12, M = MES.map((_, i) => C.map((c) => D.COST_M[c + '|ALL'][i])), tot = M.map((a) => a.reduce((x, y) => x + y, 0)), mx = Math.max(...tot) * 1.12, y = (v) => (H - TP - B) * v / mx;
+    let s = ''; for (let g = 0; g <= 4; g++) { const v = mx * g / 4, yy = H - B - y(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${F.usd0(v)}</text>`; }
+    const tips = []; M.forEach((a, i) => { if (!tot[i]) return; let acc = 0; const x = L + i * bw + bw * .18, w = bw * .64; tips.push([MESL[i], ...C.map((c, j) => CN[c] + ': ' + F.usd(a[j])), 'Total: ' + F.usd(tot[i])]);
+      s += `<g data-k="${tips.length - 1}">` + a.map((v, j) => { const h = y(v), yy = H - B - acc - h; acc += h; return `<rect x="${x}" y="${yy}" width="${w}" height="${Math.max(0, h - 1)}" fill="${CC[C[j]]}"/>`; }).join('') + `</g><text x="${x + w / 2}" y="${H - B - acc - 6}" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">${F.usd0(tot[i])}</text>`;
+      s += `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" style="font-weight:700">${MES[i]}</text>`; });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inversión mensual por país">${s}</svg>`; bindTips(box, tips); }
+
+  // Participación por país
+  const MET = [['inv', 'Inversión', (t) => t.cost], ['imp', 'Impresiones', (t) => t.imp], ['eng', 'Interacciones', (t) => t.eng], ['vid', 'Reproducciones de video', (t) => t.vid], ['ig', 'Visitas al perfil de IG', (t) => t.ig], ['lks', 'Me gusta a la página', (t) => t.lks], ['rch', 'Alcance promedio mensual', (_, c) => avgM(R(c).reach)]];
+  const SH = {}; MET.forEach(([k, , f]) => { const v = C.map((c) => f(T(c), c)), s = v.reduce((a, b) => a + b, 0); SH[k] = Object.fromEntries(C.map((c, i) => [c, v[i] / s])); });
+  $('share').innerHTML = MET.map(([k, n]) => `<div class="share-r ${k === 'inv' ? 'inv' : ''}"><span>${n}</span><div class="bar100">${C.map((c) => `<div style="--c:${CC[c]};flex-basis:${SH[k][c] * 100}%">${c} ${F.pct(SH[k][c], 0)}</div>`).join('')}</div></div>`).join('');
+  const rel = (c) => { const ks = ['imp', 'eng', 'vid', 'ig', 'lks', 'rch']; return ks.reduce((a, k) => a + SH[k][c], 0) / ks.length; };
+  const best = (c) => { const ks = [['imp', 'impresiones'], ['eng', 'interacciones'], ['vid', 'reproducciones'], ['ig', 'visitas al perfil de IG'], ['lks', 'me gusta'], ['rch', 'alcance mensual']]; return ks.map(([k, n]) => [n, SH[k][c]]).sort((a, b) => b[1] - a[1]); };
+  const TXT = {
+    NI: (c) => `Nicaragua es el mercado más eficiente de la región: con el <b>${F.pct(SH.inv[c], 0)}</b> de la inversión aportó el <b>${F.pct(SH.imp[c], 0)}</b> de las impresiones y el <b>${F.pct(SH.eng[c], 0)}</b> de las interacciones, gracias al CPM más competitivo de los tres países.`,
+    CR: (c) => `Costa Rica, el mercado con el costo de medios más alto de la región, sostuvo el <b>${F.pct(SH.lks[c], 0)}</b> de los nuevos me gusta y el <b>${F.pct(SH.eng[c], 0)}</b> de las interacciones; es el país donde la comunidad crece con mayor fuerza en proporción a su tamaño.`,
+    GT: (c) => `Guatemala, el país con mayor inversión (<b>${F.pct(SH.inv[c], 0)}</b>), lidera en comunidad: concentra el <b>${F.pct(SH.ig[c], 0)}</b> de las visitas al perfil de IG y el <b>${F.pct(SH.lks[c], 0)}</b> de los me gusta, además de la mayor audiencia mensual de la región.` };
+  $('ctys').innerHTML = C.map((c) => { const t = T(c), rr = R(c).reach, [m, v] = peak(rr);
+    return `<div class="cty" style="--c:${CC[c]}"><div class="cty-h"><span class="fl">${c}</span><div><h3>${CN[c]}</h3><small>${F.usd(t.cost)} invertidos · ${F.pct(SH.inv[c])} del total</small></div></div>
+      <div class="cty-big"><div><small>% de la inversión</small><b class="num">${F.pct(SH.inv[c])}</b></div><div><small>% promedio de resultados</small><b class="num c">${F.pct(rel(c))}</b></div></div>
+      <div class="cty-list"><span>Impresiones<b class="num">${F.int(t.imp)} · ${F.pct(SH.imp[c], 0)}</b></span><span>Alcance promedio mensual<b class="num">${F.int(avgM(rr))}</b></span><span>Mes de mayor alcance<b>${MESL[m]} · ${F.m(v)}</b></span><span>Interacciones<b class="num">${F.int(t.eng)} · ${F.pct(SH.eng[c], 0)}</b></span><span>Visitas al perfil de IG<b class="num">${F.int(t.ig)} · ${F.pct(SH.ig[c], 0)}</b></span><span>Me gusta a la página<b class="num">${F.int(t.lks)} · ${F.pct(SH.lks[c], 0)}</b></span><span>CPM<b class="num">${F.usd(t.cost / t.imp * 1000)}</b></span></div>
+      <p>${TXT[c](c)}</p></div>`; }).join('');
+
+  // Objetivos por país
+  const KP = {
+    RCH: (t, c, o) => [['Alcance promedio mensual', F.int(avgM(R(c, o).reach)), 'Personas al mes'], [['Impresiones', F.int(t.imp)], ['CPM', F.usd(t.cost / t.imp * 1000)], ['Frecuencia promedio', nf(2).format(avgM(R(c, o).freq))], ['Inversión', F.usd(t.cost)]]],
+    ENG: (t, c, o) => [['Interacciones', F.int(t.eng), 'ER ' + F.pct(er(t))], [['Costo por interacción', '$' + nf(4).format(t.cost / t.eng)], ['ER', F.pct(er(t))], ['Reproducciones', F.m(t.vid)], ['Inversión', F.usd(t.cost)]]],
+    TRF: (t, c, o) => [['Visitas al perfil de IG', F.int(t.ig), 'Desde los anuncios'], [['Costo por visita', F.usd(t.cost / t.ig)], ['Impresiones', F.m(t.imp)], ['Alcance prom. mensual', F.m(avgM(R(c, o).reach))], ['Inversión', F.usd(t.cost)]]],
+    LKS: (t, c, o) => [['Me gusta a la página', F.int(t.lks), 'Nuevos seguidores en FB'], [['Costo por me gusta', F.usd(t.cost / t.lks)], ['Impresiones', F.m(t.imp)], ['Alcance prom. mensual', F.m(avgM(R(c, o).reach))], ['Inversión', F.usd(t.cost)]]] };
+  const reachObj = (c, o) => { if (c !== 'ALL') return R(c, o).reach || []; return MES.map((_, i) => null); };
+  let cSel = 'ALL';
+  const drawObj = () => { const cs = cSel === 'ALL' ? null : cSel;
+    $('obj-note').textContent = cs ? `${CN[cs]} · ${F.usd(T(cs).cost)} invertidos` : `Los tres países · ${F.usd(G.cost)} invertidos`;
+    $('objs').innerHTML = O.map((o) => { const t = T(cs, o), [h, ks] = KP[o](t, cs, o), sh = t.cost / T(cs).cost;
+      const rr = cs ? (R(cs, o).reach || []).slice(0, 11) : MES.slice(0, 11).map((_, i) => C.reduce((a, c) => a, 0)), mx = Math.max(1, ...rr.filter(Boolean));
+      const mini = cs ? `<div><div class="mini-t">Alcance mensual (ene–nov)</div><div class="mini" data-tips>${rr.map((v, i) => `<div data-k="${i}" style="height:${v ? Math.max(3, v / mx * 100) : 0}%"></div>`).join('')}</div><div class="mini-x">${MES.slice(0, 11).map((m) => `<span>${m[0]}</span>`).join('')}</div></div>`
+        : `<div><div class="mini-t">Participación por país en ${h[0].toLowerCase()}</div><div class="bar100" style="height:24px;margin-top:6px">${C.map((c) => { const k = { RCH: 'imp', ENG: 'eng', TRF: 'ig', LKS: 'lks' }[o], v = T(c, o)[k] / t[k]; return `<div style="--c:${CC[c]};flex-basis:${v * 100}%">${c} ${F.pct(v, 0)}</div>`; }).join('')}</div></div>`;
+      return `<div class="obj" style="--c:${OC[o]}"><div class="obj-h"><div><h3>${ON[o]}</h3><small>${F.pct(sh)} de la inversión</small></div><em>${o}</em></div>
+        <div class="obj-hero"><small>${h[0]}</small><b class="num">${h[1]}</b><small style="text-transform:none;letter-spacing:0">${h[2]}</small></div>
+        <div class="obj-k">${ks.map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('')}</div>${mini}</div>`; }).join('');
+    if (cs) $('objs').querySelectorAll('.obj').forEach((el, j) => { const o = O[j], rr = R(cs, o).reach || [], fq = R(cs, o).freq || []; bindTips(el.querySelector('.mini').parentElement, MES.slice(0, 11).map((m, i) => [MESL[i], 'Alcance: ' + (rr[i] ? F.int(rr[i]) : 'sin pauta'), 'Frecuencia: ' + (fq[i] || '—')])); });
+    $('seg-c').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cSel)); };
+  $('seg-c').innerHTML = [['ALL', 'Los tres países'], ...C.map((c) => [c, CN[c]])].map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join('');
+  $('seg-c').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cSel = b.dataset.c; drawObj(); });
+  drawObj();
+  { const rows = [['RCH', 'CPM (alcance)', (t) => t.cost / t.imp * 1000, F.usd], ['ENG', 'Costo por interacción', (t) => t.cost / t.eng, (v) => '$' + nf(4).format(v)], ['ENG', 'ER (interacción)', (t) => er(t), (v) => F.pct(v), true], ['TRF', 'Costo por visita al perfil de IG', (t) => t.cost / t.ig, F.usd], ['LKS', 'Costo por me gusta', (t) => t.cost / t.lks, F.usd]];
+    $('tbl-cpr').innerHTML = `<thead><tr><th>Indicador</th>${C.map((c) => `<th>${CN[c]}</th>`).join('')}<th>Región</th></tr></thead><tbody>${rows.map(([o, n, f, fm, hi]) => { const v = C.map((c) => f(T(c, o))), b = hi ? Math.max(...v) : Math.min(...v);
+      return `<tr><td><span class="dot" style="--c:${OC[o]}"></span>${n}</td>${v.map((x) => `<td class="num ${x === b ? 'best' : ''}">${fm(x)}</td>`).join('')}<td class="num">${fm(f(T('ALL', o)))}</td></tr>`; }).join('')}</tbody>`; }
+
+  // Creativos
+  let creAll = false; const fit = (box, n) => { const w = box.clientWidth, per = w < 520 ? 2 : w < 900 ? 3 : 6; let k = Math.min(per, n); if (n > per && n % per) { for (let p = per; p >= Math.max(2, per - 2); p--) if (n % p === 0) { k = p; break; } } box.style.setProperty('--k', k); };
+  const drawCre = () => { const L = D.CRE.slice(0, creAll ? 24 : 12), box = $('cres');
+    box.innerHTML = L.map((c, i) => `<div class="cre"><div class="ph">${img(c.u, c.n)}<em>#${i + 1}</em></div><div class="bd"><h4>${c.n}</h4><div class="ks"><div><small>Impr.</small><b class="num">${F.m(c.imp)}</b></div><div><small>Interac.</small><b class="num">${F.m(c.eng)}</b></div><div><small>ER</small><b class="num">${F.pct(c.eng / c.imp)}</b></div></div></div></div>`).join('');
+    fit(box, L.length); $('cre-more').textContent = creAll ? 'Ver menos' : 'Ver todos'; };
+  $('cre-more').addEventListener('click', () => { creAll = !creAll; drawCre(); if (!creAll) $('creativos').scrollIntoView(); });
+  drawCre(); addEventListener('resize', () => fit($('cres'), $('cres').children.length));
+  { const cats = D.CATS.map((x) => [x.c, x.eng / x.imp, x]).sort((a, b) => b[1] - a[1]), mx = cats[0][1];
+    $('catb').innerHTML = cats.map(([n, v, x]) => `<div class="catb-r"><span title="${x.n} anuncios · ${F.int(x.imp)} impresiones">${n}</span><div class="catb-bar"><div style="width:${v / mx * 100}%"></div></div><b class="num">${F.pct(v)}</b></div>`).join('') + `<p class="note">Contenido orgánico potenciado agrupa los anuncios BOOST; Marca y comunidad agrupa crecimiento de comunidad, cortes del mes y dinámicas.</p>`; }
+  { const t = D.TORT.ALL_ALL || D.TORT['ALL|ALL'], tp = D.CRE.filter((c) => /TORTA/i.test(c.n) && c.u);
+    $('tortas-sub').textContent = `Del ${F.fecha(D.TORT.desde)} al ${F.fecha(D.TORT.hasta)} de 2026 en los tres países, con campañas de alcance e interacción.`;
+    $('tortas-pic').innerHTML = (tp.length ? tp : D.CRE.filter((c) => c.u)).slice(0, 2).map((c) => img(c.u, c.n)).join('');
+    $('tk').innerHTML = [['Impresiones', F.m(t.imp)], ['Interacciones', F.int(t.eng)], ['Reproducciones', F.int(t.vid)], ['Inversión', F.usd(t.cost)]].map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('');
+    const te = D.TORT['ALL|ENG'];
+    $('tortas-txt').innerHTML = `En un mes, la innovación sumó <b>${F.m(t.imp)} de impresiones</b> con una inversión menor a mil dólares; sus piezas de interacción alcanzaron un <b>ER de ${F.pct(te.eng / te.imp)}</b>, por encima del promedio del año (${F.pct(er(G))}). Los preformados tienen espacio para crecer como línea de comunicación propia en 2027.`; }
+
+  // Audiencia
+  const gN = { male: 'Hombres', female: 'Mujeres', unknown: 'Sin dato' }, gC = { male: 'var(--gold)', female: 'var(--red-l)', unknown: 'rgba(255,255,255,.3)' };
+  donut($('dn-g'), D.DEM.g.filter((x) => x[0] !== 'unknown').map((x) => [gN[x[0]], x[1], gC[x[0]]]), F.int);
+  const hb = (box, arr, c) => { const mx = Math.max(...arr.map((x) => x[1])), s = arr.reduce((a, b) => a + b[1], 0); box.innerHTML = arr.map((x) => `<div class="hbar" style="--c:${c}"><span title="${x[0]}">${x[0]}</span><div class="tr"><div style="width:${x[1] / mx * 100}%"></div></div><b class="num">${F.m(x[1])}</b></div>`).join(''); };
+  hb($('hb-a'), D.DEM.a.filter((x) => x[0] !== 'Unknown').sort((a, b) => a[0].localeCompare(b[0])), 'var(--red)');
+  const rN = (s) => s.replace(' Department', '').replace(' Province', '').replace('Guatemala', 'Guatemala (depto.)');
+  const RC = (s) => /Province/.test(s) ? 'var(--cr)' : /Managua|Matagalpa|Masaya|Chinandega|León|Estelí|Jinotega|Carazo|Granada|Rivas|Chontales|Boaco|Madriz|Nueva Segovia|Río San Juan|Región Autónoma/.test(s) ? 'var(--ni)' : 'var(--gt)';
+  $('hb-r').innerHTML = (() => { const a = D.DEM.r.filter((x) => !/Unknown/.test(x[0])).slice(0, 8), mx = a[0][1]; return a.map((x) => `<div class="hbar" style="--c:${RC(x[0])}"><span title="${x[0]}">${rN(x[0])}</span><div class="tr"><div style="width:${x[1] / mx * 100}%"></div></div><b class="num">${F.m(x[1])}</b></div>`).join(''); })();
+
+  // Hallazgos
+  const age = D.DEM.a.filter((x) => x[0] !== 'Unknown'), ageT = age.reduce((a, b) => a + b[1], 0), a1834 = age.filter((x) => ['18-24', '25-34'].includes(x[0])).reduce((a, b) => a + b[1], 0);
+  const cg = pick('BOOST_CORTES_GOLD_5OCT_IG'), ch = pick('BOOST_CHEF_HAZEL_1OCT'), cat = Object.fromEntries(D.CATS.map((x) => [x.c, x])), rec = cat['Recetas'], bo = cat['Contenido orgánico potenciado'];
+  const tE = T('ALL', 'ENG');
+  const FIND = [
+    ['La inversión rindió más de lo que pesó', `La distribución por país se mantuvo fiel al plan (Nicaragua ${F.pct(SH.inv.NI, 0)}, Costa Rica ${F.pct(SH.inv.CR, 0)} y Guatemala ${F.pct(SH.inv.GT, 0)}). <b>Nicaragua</b> convirtió su ${F.pct(SH.inv.NI, 0)} de inversión en el <b>${F.pct(SH.imp.NI, 0)} de las impresiones</b>, y <b>Guatemala</b> concentró el <b>${F.pct(SH.ig.GT, 0)} de las visitas al perfil de IG</b>.`, 'Mantener la proporción por país y asignar cada objetivo al mercado donde rinde más: alcance e interacción con fuerza en Nicaragua, tráfico y comunidad en Guatemala.'],
+    ['El video es el formato natural de la marca', `La pauta generó <b>${F.m(G.vid)} de reproducciones de video</b>, equivalentes al ${F.pct(G.vid / G.imp, 0)} de las impresiones. Las campañas de interacción lograron un <b>ER de ${F.pct(er(tE))}</b>, impulsadas sobre todo por piezas en movimiento.`, 'Abrir un canal activo de YouTube y llevar el contenido a TikTok, con más video de recetas, cortes y preparación.'],
+    ['La calidad se cuenta mejor con voz experta', `Las piezas con mayor tasa de interacción muestran el producto con autoridad: <b>${cg ? cg.n : 'BOOST_CORTES_GOLD_5OCT_IG'}</b> alcanzó un <b>ER de ${cg ? F.pct(cg.eng / cg.imp) : '—'}</b> y <b>${ch ? ch.n : 'BOOST_CHEF_HAZEL_1OCT'}</b> un <b>${ch ? F.pct(ch.eng / ch.imp) : '—'}</b>. El público responde cuando ve el corte, el chef y el resultado en la mesa.`, 'Construir una serie con el chef como embajador de calidad y medir la percepción de calidad en el Brand Tracker.'],
+    ['El contenido orgánico potenciado mueve la conversación', `Los anuncios BOOST sumaron <b>${F.m(bo.imp)} de impresiones</b> con un <b>ER de ${F.pct(bo.eng / bo.imp)}</b>, y las recetas aportaron <b>${F.m(rec.imp)} de impresiones</b> con un ER de ${F.pct(rec.eng / rec.imp)}. El contenido útil y cercano es el que más conecta.`, 'Planificar un calendario de recetas por corte y por preformado, y potenciar desde el inicio las publicaciones con mejor respuesta orgánica.'],
+    ['Una comunidad que crece en los tres países', `El año cerró con <b>${F.int(G.lks)} nuevos me gusta</b> en Facebook y <b>${F.int(G.ig)} visitas al perfil de Instagram</b>, con un costo de ${F.usd(T('ALL', 'LKS').cost / T('ALL', 'LKS').lks)} por me gusta y ${F.usd(T('ALL', 'TRF').cost / T('ALL', 'TRF').ig)} por visita. La marca ya tiene una base propia sobre la cual conversar.`, 'Llevar a esa comunidad del seguimiento a la preferencia, con contenido de beneficios, dinámicas por fecha especial y mensajes por línea de producto.'],
+    ['Una audiencia joven y equilibrada', `El <b>${F.pct(a1834 / ageT, 0)}</b> del alcance está entre los 18 y 34 años, con el rango de 25 a 34 al frente, y la audiencia se reparte casi por igual entre hombres (${F.pct(D.DEM.g[0][1] / (D.DEM.g[0][1] + D.DEM.g[1][1]), 0)}) y mujeres. Es un público que decide qué comer en pantallas de video corto.`, 'Entrar a TikTok con creadores de cocina y parrilla para hablarle a este público en su propio formato.'],
+  ];
+  $('finds').innerHTML = FIND.map((f, i) => `<div class="find"><div class="find-h"><span>${i + 1}</span><h3>${f[0]}</h3></div><p>${f[1]}</p><p class="op"><b>Oportunidad:</b> ${f[2]}</p></div>`).join('');
+
+  // Propuestas 2027
+  const ICO = {
+    yt: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+    tt: '<svg viewBox="0 0 24 24" fill="#111"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+    q: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+    bt: '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    pf: '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 7h18l-2 12H5z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>' };
+  const PROPS = [
+    ['var(--yt)', 'yt', 'Canal activo de YouTube', 'Nueva plataforma · alcance y video largo', 'Un canal propio de la marca para alojar y pautar el contenido de mayor valor.', ['<b>Serie de recetas</b> por corte y por preformado, de 3 a 6 minutos.', '<b>Shorts</b> con tips de cocina y parrilla reutilizando piezas de Meta.', 'Pauta con <b>Bumper</b> (6 s) para alcance e <b>In-Stream</b> para visualizaciones completas.'], `En 2026 la pauta generó <b>${F.m(G.vid)} de reproducciones</b> en Meta: hay contenido y apetito por video para sostener un canal.`],
+    ['var(--tt)', 'tt', 'Presencia en TikTok', 'Nueva plataforma · audiencia de 18 a 34 años', 'Entrar con contenido nativo, vertical y con creadores de cocina y parrilla de cada país.', ['<b>Spark Ads</b> sobre publicaciones de la marca y de creadores.', 'Retos y tendencias en fechas clave: Día del Padre y fiestas patrias.', 'Recetas rápidas con preformados en menos de 30 segundos.'], `El <b>${F.pct(a1834 / ageT, 0)}</b> del alcance de 2026 está entre los 18 y 34 años, el público central de TikTok.`],
+    ['var(--gold)', 'vid', 'Más video en todas las plataformas', 'Video primero en Meta, YouTube y TikTok', 'Producir las piezas en video desde el inicio y adaptarlas a cada formato (vertical, cuadrado y horizontal).', ['Tres duraciones por idea: <b>6, 15 y 30 segundos</b>.', 'Mayor peso de video en las campañas de interacción y alcance.', 'Rotación quincenal de piezas para mantener el contenido fresco.'], `Las campañas de interacción tuvieron un <b>ER de ${F.pct(er(tE))}</b>, impulsadas por piezas en movimiento.`],
+    ['var(--red)', 'q', 'Percepción de calidad', '¿Cómo nos perciben a nivel de calidad?', 'Hoy la calidad se lee en la respuesta al contenido: las piezas de cortes premium y del chef tienen las tasas de interacción más altas del año. En 2027 la mediremos de forma directa.', ['Mensajes de <b>calidad, frescura y origen</b> en cada pieza de producto.', '<b>Chef embajador</b> como voz experta de la marca.', 'Escucha de comentarios por país para detectar atributos que el usuario asocia a CSM.'], `<b>${cg ? cg.n : 'BOOST_CORTES_GOLD_5OCT_IG'}</b> alcanzó un ER de <b>${cg ? F.pct(cg.eng / cg.imp) : '—'}</b>, la señal más clara de cómo valora el público la calidad.`],
+    ['var(--gt)', 'bt', 'Brand Tracker: dos olas al año', 'Indicador de marca medible y más certero', 'Un estudio de marca en los tres países, dos veces al año, para medir cómo avanza la marca más allá de los indicadores de plataforma.', ['<b>Ola 1 (marzo–abril):</b> línea base de conocimiento, consideración, preferencia y percepción de calidad.', '<b>Ola 2 (septiembre–octubre):</b> medición después de Día de la Madre, Día del Padre y fiestas patrias.', 'Atributos: calidad, frescura, variedad, practicidad y precio-valor.'], 'Complementa los resultados de pauta con un indicador de <b>preferencia de marca</b> comparable entre países y entre olas.'],
+    ['var(--cr)', 'pf', 'Oportunidades comerciales: preformados', 'Practicidad para el día a día', 'Comunicar los preformados (tortas, carne molida, cubitos precortados, desmenuzado y hamburguesas) como la solución rápida para comer bien entre semana.', ['Recetas de <b>15 minutos</b> y loncheras para el regreso a clases.', 'Activaciones conjuntas con cadenas de supermercados y tiendas en línea.', 'Rotación de piezas en temporadas de alto consumo y fechas de promoción.'], `El lanzamiento de Tortas logró <b>${F.m(D.TORT['ALL|ALL'].imp)} de impresiones</b> en un mes con menos de mil dólares de inversión.`],
+  ];
+  $('props').innerHTML = PROPS.map((p) => `<div class="prop" style="--c:${p[0]}"><div class="prop-h"><span class="ic">${ICO[p[1]]}</span><div><h3>${p[2]}</h3><small>${p[3]}</small></div></div><p>${p[4]}</p><ul>${p[5].map((x) => `<li>${x}</li>`).join('')}</ul><div class="why">${p[6]}</div></div>`).join('');
+
+  // Calendario 2027
+  const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
+  const CAL = [
+    ['Inicio de año y regreso a clases', [['all', 'Regreso a clases', 'GT en enero · NI y CR en febrero'], ['all', 'Propósitos de año nuevo', 'Comer bien en casa']], 'Preformados y loncheras', false],
+    ['San Valentín', [['all', '14 de febrero', 'Cena en casa con cortes premium']], 'Cortes premium y recetas para dos', true],
+    ['Verano', [['all', 'Temporada de parrilla', 'Vacaciones y reuniones al aire libre'], ['all', 'Brand Tracker · ola 1', 'Línea base de marca']], 'Parrilla y cortes para asar', false],
+    ['Verano y parrilladas', [['all', 'Temporada de parrilla', 'Reuniones familiares']], 'Cortes para asar y combos', false],
+    ['Día de la Madre', [['GT', '10 de mayo', 'Guatemala'], ['NI', '30 de mayo', 'Nicaragua'], ['all', '1 de mayo', 'Día del Trabajo: asados en casa']], 'Rotación de piezas para mamá', true],
+    ['Día del Padre', [['GT', '17 de junio', 'Guatemala'], ['CR', '20 de junio', 'Costa Rica (tercer domingo)'], ['NI', '23 de junio', 'Nicaragua']], 'Parrilla, cortes premium y chef', true],
+    ['Medio año', [['all', 'Vacaciones de medio año', 'Recetas fáciles para toda la familia']], 'Preformados y recetas rápidas', false],
+    ['Día de la Madre CR', [['CR', '15 de agosto', 'Costa Rica'], ['all', 'Regreso de vacaciones', 'Menú de la semana']], 'Rotación de piezas para mamá en CR', true],
+    ['Fiestas patrias', [['NI', '14 y 15 de septiembre', 'Nicaragua'], ['GT', '15 de septiembre', 'Guatemala'], ['CR', '15 de septiembre', 'Costa Rica'], ['all', 'Brand Tracker · ola 2', 'Medición de avance']], 'Asados patrios y recetas tradicionales', true],
+    ['Temporada de lluvias', [['all', 'Recetas de casa', 'Caldos, birria y cola de res']], 'Cortes para cocinar en casa', false],
+    ['Black Friday', [['all', '26 de noviembre', 'Promociones con cadenas']], 'Preformados y ofertas comerciales', true],
+    ['Navidad y fin de año', [['NI', '7 y 8 de diciembre', 'La Purísima y la Gritería'], ['all', '24 y 31 de diciembre', 'Cenas de Navidad y Año Nuevo']], 'Cortes para celebrar', true],
+  ];
+  $('cal').innerHTML = CAL.map((m, i) => `<div class="mo ${m[3] ? 'hot' : ''}"><div class="mo-h"><b>${MESL[i]}</b><span>${m[3] ? 'Rotación' : 'Marca'}</span></div><div class="mo-b"><div class="mo-t">${m[0]} <small>· Pieza: ${m[2]}</small></div><div class="evs">${m[1].map((e) => `<div class="ev" style="--c:${EVC[e[0]]}"><b>${e[1]}</b> <small>· ${e[2]}</small></div>`).join('')}</div></div></div>`).join('');
+
+  // Plan 2027
+  const P27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
+  const CH = ['Meta', 'YouTube', 'TikTok'], CHC = { Meta: 'var(--meta)', YouTube: 'var(--yt)', TikTok: 'var(--tt)' };
+  const split = (v) => { const yt = Math.round(v * .17 / 10) * 10, tt = Math.round(v * .15 / 10) * 10; return { Meta: v - yt - tt, YouTube: yt, TikTok: tt }; };
+  const PL = {}; C.forEach((c) => { PL[c] = P27[c].map(split); });
+  const sum = (a) => a.reduce((x, y) => x + y, 0), tot27 = sum(C.map((c) => sum(P27[c]))), tot26 = sum(C.map((c) => sum(D.BUD[c])));
+  const chT = Object.fromEntries(CH.map((h) => [h, sum(C.map((c) => sum(PL[c].map((m) => m[h]))))]));
+  $('plan-top').innerHTML = [['Inversión 2027 propuesta', F.usd(tot27), `${tot27 >= tot26 ? '+' : ''}${F.pct(tot27 / tot26 - 1)} vs. aprobado 2026 (${F.usd(tot26)})`, 'var(--gold)'], ['Meta', F.usd(chT.Meta), F.pct(chT.Meta / tot27, 0) + ' · cuatro objetivos AON', 'var(--meta)'], ['YouTube', F.usd(chT.YouTube), F.pct(chT.YouTube / tot27, 0) + ' · canal activo y video', 'var(--yt)'], ['TikTok', F.usd(chT.TikTok), F.pct(chT.TikTok / tot27, 0) + ' · creadores y Spark Ads', 'var(--tt)']]
+    .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span></div>`).join('');
+  { const mt = MES.map((_, i) => Object.fromEntries(CH.map((h) => [h, sum(C.map((c) => PL[c][i][h]))]))), mtt = mt.map((m) => sum(CH.map((h) => m[h]))), mx = Math.max(...mtt);
+    $('stk').innerHTML = mt.map((m, i) => `<div class="col" data-k="${i}" style="height:${mtt[i] / mx * 100}%">${CH.map((h) => `<div style="--c:${CHC[h]};flex:${m[h]}"></div>`).join('')}</div>`).join('');
+    $('stk-v').innerHTML = mtt.map((v) => `<span>${F.m(v).replace(' K', 'K')}</span>`).join('');
+    $('stk-x').innerHTML = MES.map((m) => `<span>${m}</span>`).join('');
+    bindTips($('stk').parentElement, mt.map((m, i) => [MESL[i] + ' 2027', ...CH.map((h) => h + ': ' + F.usd0(m[h])), 'Total: ' + F.usd0(mtt[i]), 'Aprobado 2026: ' + F.usd0(sum(C.map((c) => D.BUD[c][i])))])); }
+  donut($('dn-ch'), CH.map((h) => [h, chT[h], CHC[h]]), F.usd0);
+  donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
+  const MO27 = { RCH: .22, ENG: .30, TRF: .26, LKS: .22 };
+  donut($('dn-mo'), O.map((o) => [ON[o], chT.Meta * MO27[o], OC[o], { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico IG', LKS: 'Me gusta FB' }[o]]), F.usd0);
+  { let h = `<thead><tr><th>País / plataforma</th>${MES.map((m) => `<th class="m">${m}</th>`).join('')}<th class="m">Total</th></tr></thead><tbody>`;
+    C.forEach((c) => { h += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td>${P27[c].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(P27[c]))}</td></tr>`;
+      CH.forEach((ch) => { const a = PL[c].map((m) => m[ch]); h += `<tr class="sub"><td>${ch}</td>${a.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(a))}</td></tr>`; }); });
+    const mt = MES.map((_, i) => sum(C.map((c) => P27[c][i]))), b26 = MES.map((_, i) => sum(C.map((c) => D.BUD[c][i])));
+    h += `<tr class="tot"><td>Total 2027</td>${mt.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(tot27)}</td></tr>`;
+    h += `<tr><td style="color:var(--muted)">Sin comisión 2027</td>${mt.map((v) => `<td class="num m" style="color:var(--muted)">${F.usd0(v * .8)}</td>`).join('')}<td class="num m" style="color:var(--muted)">${F.usd0(tot27 * .8)}</td></tr>`;
+    h += `<tr><td style="color:var(--muted)">Aprobado 2026</td>${b26.map((v) => `<td class="num m" style="color:var(--muted)">${F.usd0(v)}</td>`).join('')}<td class="num m" style="color:var(--muted)">${F.usd(tot26)}</td></tr></tbody>`;
+    $('tbl-plan').innerHTML = h; }
+
+  // Nav activo
+  const links = [...document.querySelectorAll('.nav a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }, { passive: true });
+})();
+</script>
+</body>
+</html>
