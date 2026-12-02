@@ -192,8 +192,12 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .catb-bar div { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); border-radius: 7px; }
 
 .tortas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
-.tortas-pic { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
-.tortas-pic img { width: 100%; aspect-ratio: 1; height: auto; max-height: 100%; object-fit: cover; border-radius: 12px; display: block; background: #2e1918; }
+.tortas-pic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
+.tortas-pic figure { margin: 0; position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #2e1918; }
+.tortas-pic figure:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+.tortas-pic figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tortas-pic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; font-size: 9.5px; font-weight: 700; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); word-break: break-word; }
+.tortas-pic figcaption b { display: block; font-size: 11px; color: var(--gold-l); }
 .tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .tk div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
 .tk small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -438,7 +442,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=4"></script>
+<script src="datos.js?v=5"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id);
@@ -460,6 +464,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const avgM = (arr) => { const v = FULL.map((i) => arr && arr[i]).filter((x) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
   const peak = (arr) => { let m = -1, b = 0; (arr || []).slice(0, 11).forEach((v, i) => { if (v > b) { b = v; m = i; } }); return [m, b]; };
   const img = (u, alt = '') => u ? `<img src="${u}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '';
+  window.__nx = (el) => { const l = (el.dataset.alt || '').split('|').filter(Boolean); if (l.length) { el.src = l.shift(); el.dataset.alt = l.join('|'); } else el.style.visibility = 'hidden'; };
+  const imgF = (us, alt = '') => `<img src="${us[0]}" data-alt="${us.slice(1).join('|')}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="__nx(this)">`;
   const G = T(), er = (t) => t.imp ? t.eng / t.imp : 0;
   const ult = D.hasta, fin = new Date(ult + 'T12:00:00Z');
 
@@ -590,10 +596,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   $('cre-more').addEventListener('click', () => { creAll = !creAll; drawCre(); if (!creAll) $('creativos').scrollIntoView(); });
   drawCre(); addEventListener('resize', () => fit($('cres'), $('cres').children.length));
   { const cats = D.CATS.map((x) => [x.c, x.eng / x.imp, x]).sort((a, b) => b[1] - a[1]), mx = cats[0][1];
-    $('catb').innerHTML = cats.map(([n, v, x]) => `<div class="catb-r"><span title="${x.n} anuncios · ${F.int(x.imp)} impresiones">${n}</span><div class="catb-bar"><div style="width:${v / mx * 100}%"></div></div><b class="num">${F.pct(v)}</b></div>`).join('') + `<p class="note">Contenido orgánico potenciado agrupa los anuncios BOOST; Marca y comunidad agrupa crecimiento de comunidad, cortes del mes y dinámicas.</p>`; }
-  { const t = D.TORT.ALL_ALL || D.TORT['ALL|ALL'], tp = D.CRE.filter((c) => /TORTA/i.test(c.n) && c.u);
+    $('catb').innerHTML = cats.map(([n, v, x]) => `<div class="catb-r"><span title="${x.n} anuncios · ${F.int(x.imp)} impresiones">${n}</span><div class="catb-bar"><div style="width:${v / mx * 100}%"></div></div><b class="num">${F.pct(v)}</b></div>`).join('') + `<p class="note">Contenido orgánico potenciado agrupa los anuncios BOOST; Preformados agrupa tortas de carne, cubitos, carne molida y hamburguesas; Innovación Tortas es la campaña de lanzamiento; Marca y comunidad agrupa crecimiento de comunidad, cortes del mes y dinámicas.</p>`; }
+  { const t = D.TORT['ALL|ALL'];
     $('tortas-sub').textContent = `Del ${F.fecha(D.TORT.desde)} al ${F.fecha(D.TORT.hasta)} de 2026 en los tres países, con campañas de alcance e interacción.`;
-    $('tortas-pic').innerHTML = (tp.length ? tp : D.CRE.filter((c) => c.u)).slice(0, 2).map((c) => img(c.u, c.n)).join('');
+    $('tortas-pic').innerHTML = D.TORT_CRE.map((c) => `<figure>${imgF(c.us, c.n)}<figcaption>${c.n}<b>${F.m(c.imp)} impr.</b></figcaption></figure>`).join('');
     $('tk').innerHTML = [['Impresiones', F.m(t.imp)], ['Interacciones', F.int(t.eng)], ['Reproducciones', F.int(t.vid)], ['Inversión', F.usd(t.cost)]].map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('');
     const te = D.TORT['ALL|ENG'];
     $('tortas-txt').innerHTML = `En un mes, la innovación sumó <b>${F.m(t.imp)} de impresiones</b> con una inversión menor a mil dólares; sus piezas de interacción alcanzaron un <b>ER de ${F.pct(te.eng / te.imp)}</b>, por encima del promedio del año (${F.pct(er(G))}). Los preformados tienen espacio para crecer como línea de comunicación propia en 2027.`; }
@@ -662,7 +668,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const MT27 = [4360, 4590, 4590, 5410, 6470, 7010, 7010, 5720, 6290, 5910, 6930, 7090];
   const B26 = MES.map((_, i) => C.reduce((a, c) => a + D.BUD[c][i], 0));
   const ccr = (o, i) => kpiM[o](OM[o][i]), rM = (i) => F.m(reachM[i]);
-  const CI = (n) => { const c = D.CRE.find((x) => x.n === n); return c && c.u ? c : D.CRE.find((x) => x.u); };
+  const CI = (n) => { const tc = D.TORT_CRE.find((x) => x.n === n); if (tc) return { n: tc.n, u: tc.us[0], us: tc.us }; const c = D.CRE.find((x) => x.n === n); return c && c.u ? c : D.CRE.find((x) => x.u); };
   // [festividad, eventos [país, día(s), etiqueta], creativo, por qué, para qué, objetivos, rotación]
   const CAL = [
     ['Año nuevo y regreso a clases', [['GT', [], 'Regreso a clases en Guatemala'], ['all', [], 'Nuevas rutinas de comida en casa']], 'PPL_CUBOS_PRECORTADOS_V2',
@@ -683,7 +689,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     ['Día del Padre', [['GT', [17], 'Guatemala'], ['CR', [20], 'Costa Rica (tercer domingo)'], ['NI', [23], 'Nicaragua']], 'PPL_TOMAHAWK_STEAK',
       `Es la fecha más ligada a la parrilla y a los cortes premium en los tres países. En junio de 2026 el tráfico al perfil logró su mejor costo del año: <b>${F.usd(ccr('TRF', 5))} por visita</b>.`,
       'Ser la marca de la parrilla de papá: cortes premium, contenido del chef y retos con creadores en TikTok.', ['ENG', 'TRF'], true],
-    ['Vacaciones de medio año', [['all', [], 'Recetas fáciles para la familia'], ['all', [], 'Preformados e innovaciones']], 'PPV_TORTA_CARNE_GOLD',
+    ['Vacaciones de medio año', [['all', [], 'Recetas fáciles para la familia'], ['all', [], 'Preformados e innovaciones']], 'PPL_MP_TORTAS',
       `Julio de 2026 fue el mes con <b>mayor alcance del año (${rM(6)})</b> y las campañas de interacción lograron un ER de <b>${F.pct(ccr('ENG', 6))}</b>. En esas fechas se lanzaron las Tortas.`,
       'Aprovechar la mayor audiencia del año para impulsar preformados e innovaciones con recetas rápidas para las vacaciones.', ['RCH', 'ENG'], false],
     ['Día de la Madre en Costa Rica', [['CR', [15], 'Día de la Madre en Costa Rica'], ['all', [], 'Regreso de vacaciones']], 'PPV_BONE_CALIFORNIA_STEAK',
@@ -710,7 +716,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     return `<div class="mc">${h}</div>`; };
   $('cal').innerHTML = CAL.map((m, i) => { const c = CI(m[2]), dif = MT27[i] / B26[i] - 1;
     return `<article class="mo ${m[6] ? 'hot' : ''}">
-      <div class="mo-ph">${img(c.u, c.n)}<div class="mo-tag"><b>${MESL[i]}</b><span>${m[6] ? 'Rotación de pieza' : 'Contenido de marca'}</span></div><small class="mo-cre">${c.n}</small></div>
+      <div class="mo-ph">${c.us ? imgF(c.us, c.n) : img(c.u, c.n)}<div class="mo-tag"><b>${MESL[i]}</b><span>${m[6] ? 'Rotación de pieza' : 'Contenido de marca'}</span></div><small class="mo-cre">${c.n}</small></div>
       <div class="mo-in">
         <div class="mo-top">${miniCal(i, m[1])}<div class="mo-f"><h3>${m[0]}</h3><div class="evs">${m[1].map((e) => `<div class="ev" style="--c:${EVC[e[0]]}">${e[1].length ? `<b>${e[1].length > 2 ? e[1][0] + '–' + e[1][e[1].length - 1] : e[1].join(' y ')}</b> · ` : ''}${e[2]}</div>`).join('')}</div></div></div>
         <div class="mo-inv"><div><small>Inversión 2027</small><b class="num">${F.usd0(MT27[i])}</b><span>${dif >= 0 ? '+' : ''}${F.pct(dif)} vs. 2026</span></div><div class="mo-obj">${m[5].map((o) => `<span style="--c:${OC[o]}">${ON[o]}</span>`).join('')}</div></div>
