@@ -162,8 +162,20 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tbl tr.gt td { font-weight: 900; font-size: 13.5px; color: #1a0d0c; background: var(--gold); border: 0; }
 .tbl tr.gt td:first-child { border-radius: 8px 0 0 8px; } .tbl tr.gt td:last-child { border-radius: 0 8px 8px 0; }
 .tbl tr.gt2 td { font-weight: 800; color: var(--gold-l); background: rgba(232,170,72,.1); }
+.chg-l { display: grid; gap: 9px; flex: 1; align-content: space-evenly; }
+.chg-l div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--panel-2); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.86); }
+.chg-l div > span { width: 30px; height: 30px; border-radius: 50%; background: var(--c, var(--red)); color: #1a0d0c; display: grid; place-items: center; font-weight: 900; font-size: 13px; }
+.chg-l b { color: #fff; }
+.tbl tr.cg td { font-weight: 800; color: var(--gold); text-transform: uppercase; font-size: 10.5px; letter-spacing: .06em; background: rgba(255,255,255,.03); }
+.tbl td.up { color: #9fe08a; font-weight: 800; } .tbl td.dn { color: var(--gold-l); font-weight: 800; }
 .pc-l { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; gap: 8px 18px; } .pc-l span { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; flex-wrap: wrap; }
-@media (max-width: 760px) { .pc-l { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .chg-l { display: grid; gap: 9px; flex: 1; align-content: space-evenly; }
+.chg-l div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--panel-2); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.86); }
+.chg-l div > span { width: 30px; height: 30px; border-radius: 50%; background: var(--c, var(--red)); color: #1a0d0c; display: grid; place-items: center; font-weight: 900; font-size: 13px; }
+.chg-l b { color: #fff; }
+.tbl tr.cg td { font-weight: 800; color: var(--gold); text-transform: uppercase; font-size: 10.5px; letter-spacing: .06em; background: rgba(255,255,255,.03); }
+.tbl td.up { color: #9fe08a; font-weight: 800; } .tbl td.dn { color: var(--gold-l); font-weight: 800; }
+.pc-l { grid-template-columns: 1fr; } }
 .tbl td.best { color: var(--gold-l); font-weight: 800; }
 .tbl td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 7px; }
 
@@ -452,6 +464,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
 <section class="sec" id="plan"><i>09</i><h2>Planteamiento de inversión 2027</h2><span class="sec-line"></span><p>Por objetivo, país y plataforma. USD con comisión.</p></section>
 <div class="plan-top" id="plan-top"></div>
+<div class="grid" style="margin-top:var(--gap)">
+  <div class="card s7"><h3>Comparativo de inversión 2026 vs. 2027</h3><p class="sub">Presupuesto aprobado 2026 frente a la propuesta 2027, en USD. Por objetivo, 2026 se estima con la distribución ejecutada en el año.</p><div class="tbl-wrap"><table class="tbl" id="tbl-cmp" style="min-width:560px"></table></div></div>
+  <div class="card s5"><h3>Qué cambia en 2027</h3><p class="sub">Lo que hace diferente a la inversión 2027 frente a 2026.</p><div class="chg-l" id="chg"></div></div>
+</div>
 <div class="grid" style="margin-top:var(--gap)">
   <div class="card s8"><h3>Inversión mensual 2027 por objetivo</h3><p class="sub">Montos mensuales de los tres países juntos; los meses con fechas especiales reciben más inversión.</p><div class="keys"><span style="--c:var(--rch)">Alcance</span><span style="--c:var(--eng)">Interacción</span><span style="--c:var(--trf)">Tráfico al perfil de IG</span><span style="--c:var(--lks)">Me gusta a la página de FB</span></div><div class="stack-v" id="stk-v"></div><div class="stack" id="stk"></div><div class="stack-x" id="stk-x"></div></div>
   <div class="card s4"><h3>Distribución por objetivo 2027</h3><p class="sub">Participación de cada objetivo en la inversión total, incluidas las nuevas plataformas.</p><div class="donut col" id="dn-ob27"></div></div>
@@ -788,6 +804,21 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   O.forEach((o) => { const d = OBJ27[o] - sum(C.map((c) => sum(PL[c].map((m) => m[o])))); PL.GT[11][o] += d; });
   const ACT = { RCH: ['Mantener y ampliar con YouTube', 'var(--rch)'], ENG: ['Aumentar y llevar a TikTok', 'var(--eng)'], TRF: ['Optimizar', 'var(--trf)'], LKS: ['Reestructurar por temporadas', 'var(--lks)'] };
   const OS = { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico IG', LKS: 'Me gusta FB' };
+  { const fx = (v) => Math.abs(v - Math.round(v)) > 0.001 ? F.usd(v) : F.usd0(v), row = (n, a, b, cls = '') => { const d = b - a, pc = a ? d / a : null; return `<tr class="${cls}"><td>${n}</td><td class="num">${a ? fx(a) : '—'}</td><td class="num">${fx(b)}</td><td class="num ${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${fx(Math.abs(d))}</td><td class="num ${d >= 0 ? 'up' : 'dn'}">${pc == null ? 'Nuevo' : (pc >= 0 ? '+' : '') + F.pct(pc)}</td></tr>`; };
+    const grp = (t) => `<tr class="cg"><td colspan="5">${t}</td></tr>`, b26 = (c) => sum(D.BUD[c]), meta27 = tot27 - 9500 - 8500;
+    let h = `<thead><tr><th>Concepto</th><th>2026</th><th>2027</th><th>Diferencia</th><th>Variación</th></tr></thead><tbody>`;
+    h += row('<b>Total con comisión</b>', tot26, tot27, 'tot') + row('Total sin comisión', tot26 * .8, tot27 * .8);
+    h += grp('Por país') + C.map((c) => row(CN[c], b26(c), sum(P27[c]))).join('');
+    h += grp('Por plataforma') + row('Meta', tot26, meta27) + row('YouTube', 0, 9500) + row('TikTok', 0, 8500);
+    h += grp('Por objetivo (todas las plataformas)') + O.map((o) => row(ON[o], Math.round(tot26 * S26[o]), OBJ27[o])).join('');
+    $('tbl-cmp').innerHTML = h + '</tbody>';
+    const CH = [['var(--gold)', '$', `Se piden <b>${F.usd(tot27 - tot26)} más</b> que lo aprobado en 2026 (<b>+${F.pct(tot27 / tot26 - 1)}</b>): de ${F.usd(tot26)} a ${F.usd0(tot27)} con comisión, y de ${F.usd(tot26 * .8)} a ${F.usd0(tot27 * .8)} sin comisión.`],
+      ['var(--yt)', 'YT', `<b>Dos plataformas nuevas:</b> YouTube (${F.usd0(9500)}) y TikTok (${F.usd0(8500)}) suman el <b>${F.pct(18000 / tot27, 0)}</b> de la inversión; en 2026 todo fue Meta.`],
+      ['var(--eng)', '%', `<b>Inversión por objetivo reestructurada:</b> interacción sube de ${F.pct(S26.ENG, 0)} a ${F.pct(S27.ENG, 0)} y alcance de ${F.pct(S26.RCH, 0)} a ${F.pct(S27.RCH, 0)}; tráfico y me gusta se concentran por temporadas.`],
+      ['var(--gt)', 'BT', '<b>Medición de marca:</b> dos olas de Brand Tracker al año (se cotizan aparte, fuera de la pauta).'],
+      ['var(--cr)', 'R', '<b>Calendario de rotaciones</b> por fecha especial en cada país y <b>preformados</b> como oportunidad comercial.'],
+      ['var(--ni)', '=', `<b>Misma proporción por país:</b> Nicaragua ${F.pct(sum(P27.NI) / tot27, 0)}, Costa Rica ${F.pct(sum(P27.CR) / tot27, 0)} y Guatemala ${F.pct(sum(P27.GT) / tot27, 0)}, con un aumento parejo cercano al 5%.`]];
+    $('chg').innerHTML = CH.map((x) => `<div style="--c:${x[0]}"><span>${x[1]}</span><p style="margin:0">${x[2]}</p></div>`).join(''); }
   $('plan-top').innerHTML = [['Inversión 2027 propuesta', F.usd(tot27), `${tot27 >= tot26 ? '+' : ''}${F.pct(tot27 / tot26 - 1)} vs. aprobado 2026 (${F.usd(tot26)})`, 'var(--gold)'], ...O.map((o) => [ON[o], F.usd(OBJ27[o]), `${F.pct(S27[o], 0)} del total · ${F.pct(S26[o], 0)} en 2026`, OC[o]])]
     .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span></div>`).join('');
   { const mt = MES.map((_, i) => Object.fromEntries(O.map((o) => [o, sum(C.map((c) => PL[c][i][o]))]))), mtt = mt.map((m) => sum(O.map((o) => m[o]))), mx = Math.max(...mtt);
