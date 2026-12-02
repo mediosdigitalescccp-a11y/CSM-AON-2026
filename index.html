@@ -192,13 +192,22 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .catb-bar div { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); border-radius: 7px; }
 
 .tortas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
-.tortas-pic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
-.tortas-pic figure { margin: 0; position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #2e1918; }
-.tortas-pic figure:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+.tortas-pic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(150px, 1.3fr) minmax(120px, 1fr); gap: 8px; }
+.card > .tortas { flex: 1; }
+.tortas-pic figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: #2e1918; }
+.tortas-pic figure:first-child { grid-column: span 2; }
 .tortas-pic figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tortas-pic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; font-size: 9.5px; font-weight: 700; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); word-break: break-word; }
 .tortas-pic figcaption b { display: block; font-size: 11px; color: var(--gold-l); }
-.tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.tk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tortas-r { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.tortas-r .note { margin: 0; }
+.tct { display: grid; gap: 6px; }
+.tct > div { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 11.5px; background: var(--panel-2); border-radius: 10px; padding: 7px 10px; }
+.tct > div > span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 10.5px; color: #1a0d0c; background: var(--c); }
+.tct .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; } .tct .bar i { display: block; height: 100%; background: var(--c); }
+.tct small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 3px; }
+.tct b { font-weight: 800; text-align: right; }
 .tk div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
 .tk small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .tk b { font-size: 19px; font-weight: 900; }
@@ -273,8 +282,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .mo-tag span { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: #1a0d0c; border-radius: 999px; padding: 3px 9px; }
 .mo.hot .mo-tag span { background: var(--red); color: #fff; }
 .mo-cre { position: absolute; right: 10px; top: 10px; z-index: 2; font-size: 9.5px; font-weight: 700; background: rgba(0,0,0,.6); color: #fff; padding: 3px 8px; border-radius: 999px; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mo-in { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.mo-top { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
+.mo-in { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+.mo-top { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.mo-f { display: flex; flex-direction: column; } .mo-f .evs { flex: 1; } .mo-f .ev { flex: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; }
 .mc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; font-size: 9.5px; text-align: center; background: var(--panel-2); border-radius: 10px; padding: 7px 6px; }
 .mc b { color: var(--gold); font-weight: 800; font-size: 9px; }
 .mc span { color: var(--muted); padding: 2px 0; border-radius: 50%; font-weight: 600; aspect-ratio: 1; display: grid; place-items: center; }
@@ -394,7 +404,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <button class="more" id="cre-more" type="button">Ver todos</button>
 <div class="grid" style="margin-top:var(--gap)">
   <div class="card s6"><h3>Tasa de interacción por tipo de contenido</h3><p class="sub">ER = interacciones ÷ impresiones, agrupando los anuncios por su temática.</p><div class="catb" id="catb"></div></div>
-  <div class="card s6"><h3>Innovación: lanzamiento de Tortas</h3><p class="sub" id="tortas-sub"></p><div class="tortas"><div class="tortas-pic" id="tortas-pic"></div><div><div class="tk" id="tk"></div><p class="note" id="tortas-txt" style="text-align:justify"></p></div></div></div>
+  <div class="card s6"><h3>Innovación: lanzamiento de Tortas</h3><p class="sub" id="tortas-sub"></p><div class="tortas"><div class="tortas-pic" id="tortas-pic"></div><div class="tortas-r"><div class="tk" id="tk"></div><div class="tct" id="tct"></div><p class="note" id="tortas-txt" style="text-align:justify"></p></div></div></div>
 </div>
 
 <section class="sec" id="audiencia"><i>05</i><h2>Audiencia</h2><span class="sec-line"></span><p>Alcance por género, edad y región en los tres países.</p></section>
@@ -602,6 +612,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     $('tortas-pic').innerHTML = D.TORT_CRE.map((c) => `<figure>${imgF(c.us, c.n)}<figcaption>${c.n}<b>${F.m(c.imp)} impr.</b></figcaption></figure>`).join('');
     $('tk').innerHTML = [['Impresiones', F.m(t.imp)], ['Interacciones', F.int(t.eng)], ['Reproducciones', F.int(t.vid)], ['Inversión', F.usd(t.cost)]].map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('');
     const te = D.TORT['ALL|ENG'];
+    const mxT = Math.max(...C.map((c) => D.TORT[c + '|ALL'].imp));
+    $('tct').innerHTML = C.map((c) => { const x = D.TORT[c + '|ALL']; return `<div style="--c:${CC[c]}"><span>${c}</span><div><div class="bar"><i style="width:${x.imp / mxT * 100}%"></i></div><small>${F.int(x.eng)} interacciones · ${F.usd(x.cost)}</small></div><b class="num">${F.m(x.imp)}</b></div>`; }).join('');
     $('tortas-txt').innerHTML = `En un mes, la innovación sumó <b>${F.m(t.imp)} de impresiones</b> con una inversión menor a mil dólares; sus piezas de interacción alcanzaron un <b>ER de ${F.pct(te.eng / te.imp)}</b>, por encima del promedio del año (${F.pct(er(G))}). Los preformados tienen espacio para crecer como línea de comunicación propia en 2027.`; }
 
   // Audiencia
