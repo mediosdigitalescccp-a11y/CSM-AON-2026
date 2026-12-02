@@ -159,6 +159,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tbl td { text-align: right; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
 .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--line); }
+.tbl tr.gt td { font-weight: 900; font-size: 13.5px; color: #1a0d0c; background: var(--gold); border: 0; }
+.tbl tr.gt td:first-child { border-radius: 8px 0 0 8px; } .tbl tr.gt td:last-child { border-radius: 0 8px 8px 0; }
+.tbl tr.gt2 td { font-weight: 800; color: var(--gold-l); background: rgba(232,170,72,.1); }
 .pc-l { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; gap: 8px 18px; } .pc-l span { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; flex-wrap: wrap; }
 @media (max-width: 760px) { .pc-l { grid-template-columns: 1fr; } }
 .tbl td.best { color: var(--gold-l); font-weight: 800; }
@@ -455,10 +458,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s4"><h3>2026 vs. 2027 por objetivo</h3><p class="sub">Barra tenue 2026, barra sólida 2027.</p><div class="cmp" id="cmp"></div></div>
   <div class="card s4"><h3>Distribución por plataforma</h3><p class="sub">Meta sigue como base; YouTube y TikTok suman video.</p><div class="donut col" id="dn-ch"></div></div>
   <div class="card s4"><h3>Distribución por país</h3><p class="sub">Se mantiene la proporción de 2026.</p><div class="donut col" id="dn-pc"></div></div>
-  <div class="card s12"><h3>Objetivo y plataforma 2027</h3><p class="sub">Dónde se ejecuta cada objetivo: YouTube suma al alcance y TikTok a la interacción. Cada país aplica la misma distribución por objetivo.</p><div class="tbl-wrap"><table class="tbl" id="tbl-op" style="min-width:520px"></table></div></div>
-  <div class="card s12"><h3>Distribución por país y plataforma 2027</h3><p class="sub">Cuánto recibe cada país en Meta, YouTube y TikTok, y en qué objetivo se ejecuta. YouTube y TikTok se reparten en la misma proporción de inversión de cada país.</p><div class="lgd pc-l" id="pc-yt"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pc" style="min-width:640px"></table></div></div>
-  <div class="card s12"><h3>Plan mensual por país y objetivo</h3><p class="sub">USD con comisión. Al pie, el presupuesto aprobado 2026 como referencia.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-plan"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total mostrado.</p></div>
-  <div class="card s12"><h3>Plan mensual por país y plataforma</h3><p class="sub">USD con comisión. Cuánto se invierte cada mes en Meta, YouTube y TikTok en cada país; YouTube se ejecuta en alcance y TikTok en interacción.</p><div class="seg" id="seg-pm" role="group" aria-label="Plataforma" style="margin-bottom:12px"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pm"></table></div></div>
+  <div class="card s12"><h3>Inversión mensual por plataforma</h3><p class="sub">USD por país y mes en Meta, YouTube y TikTok. YouTube se ejecuta en alcance y TikTok en interacción. Al final, el gran total con y sin comisión.</p><div class="seg" id="seg-pm" role="group" aria-label="Plataforma" style="margin-bottom:12px"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pm"></table></div></div>
+  <div class="card s12"><h3>Inversión mensual en Meta por objetivo</h3><p class="sub">USD por país y mes en los cuatro objetivos de Meta. Al final, el gran total de Meta con y sin comisión.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-mo"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total.</p></div>
 </div>
 
 <footer class="back">
@@ -471,7 +472,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <script src="datos.js?v=6"></script>
 <script>
 (() => {
-  const D = window.CSM, $ = (id) => document.getElementById(id);
+  const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
   const nf = (d) => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const F = { int: (v) => nf(0).format(Math.round(v)), usd: (v) => '$' + nf(2).format(v), usd0: (v) => '$' + nf(0).format(Math.round(v)), pct: (v, d = 1) => nf(d).format(v * 100) + '%',
     m: (v) => v >= 1e6 ? nf(v >= 1e7 ? 1 : 2).format(v / 1e6) + ' M' : v >= 1e4 ? nf(0).format(v / 1e3) + ' K' : nf(0).format(v),
@@ -784,6 +785,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const S27 = Object.fromEntries(O.map((o) => [o, OBJ27[o] / tot27])), S26 = Object.fromEntries(O.map((o) => [o, T('ALL', o).cost / G.cost]));
   const split = (v) => { const r = {}; let acc = 0; O.slice(0, 3).forEach((o) => { r[o] = Math.round(v * S27[o] / 10) * 10; acc += r[o]; }); r.LKS = v - acc; return r; };
   const PL = Object.fromEntries(C.map((c) => [c, P27[c].map(split)]));
+  O.forEach((o) => { const d = OBJ27[o] - sum(C.map((c) => sum(PL[c].map((m) => m[o])))); PL.GT[11][o] += d; });
   const ACT = { RCH: ['Mantener y ampliar con YouTube', 'var(--rch)'], ENG: ['Aumentar y llevar a TikTok', 'var(--eng)'], TRF: ['Optimizar', 'var(--trf)'], LKS: ['Reestructurar por temporadas', 'var(--lks)'] };
   const OS = { RCH: 'Alcance', ENG: 'Interacción', TRF: 'Tráfico IG', LKS: 'Me gusta FB' };
   $('plan-top').innerHTML = [['Inversión 2027 propuesta', F.usd(tot27), `${tot27 >= tot26 ? '+' : ''}${F.pct(tot27 / tot26 - 1)} vs. aprobado 2026 (${F.usd(tot26)})`, 'var(--gold)'], ...O.map((o) => [ON[o], F.usd(OBJ27[o]), `${F.pct(S27[o], 0)} del total · ${F.pct(S26[o], 0)} en 2026`, OC[o]])]
@@ -809,6 +811,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     h += `<tr class="tot"><td>Total</td>${CHN.map((x) => cell(sum(C.map((c) => tc(c, x))))).join('')}<td class="num">${F.usd0(tot27)}</td><td class="num">100%</td></tr></tbody>`;
     $('tbl-pc').innerHTML = h;
     const alloc = (tot, w) => { const W = sum(w), raw = w.map((v) => v / W * tot / 10), base = raw.map(Math.floor); let left = Math.round(tot / 10 - sum(base)); raw.map((v, i) => [v - base[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left > 0) { base[i]++; left--; } }); return base.map((v) => v * 10); };
+    const gtRows = (gt, lab, ref) => `<tr class="gt"><td>Gran total${lab} con comisión</td>${gt.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(gt))}</td></tr><tr class="gt2"><td>Gran total${lab} sin comisión</td>${gt.map((v) => `<td class="num m">${F.usd0(v * .8)}</td>`).join('')}<td class="num m">${F.usd0(sum(gt) * .8)}</td></tr>` + (ref ? `<tr><td style="color:var(--muted)">Aprobado 2026 (referencia)</td>${MES.map((_, i) => `<td class="num m" style="color:var(--muted)">${F.usd0(sum(C.map((c) => D.BUD[c][i])))}</td>`).join('')}<td class="num m" style="color:var(--muted)">${F.usd(tot26)}</td></tr>` : '');
     const PM = {}; C.forEach((c) => { const rch = PL[c].map((m) => m.RCH), eng = PL[c].map((m) => m.ENG), fy = PC[c].RCH.YouTube / sum(rch), ft = PC[c].ENG.TikTok / sum(eng);
       const yt = alloc(PC[c].RCH.YouTube, rch), tt = alloc(PC[c].ENG.TikTok, eng);
       PM[c] = { YouTube: yt, TikTok: tt, Meta: P27[c].map((v, i) => v - yt[i] - tt[i]) }; });
@@ -818,10 +821,20 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
         h2 += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}${pmSel === 'ALL' ? '' : ' · ' + pmSel}</td>${tot.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(tot))}</td></tr>`;
         if (pmSel === 'ALL') chs.forEach((x) => { h2 += `<tr class="sub"><td>${x}</td>${PM[c][x].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(PM[c][x]))}</td></tr>`; }); });
       chs.forEach((x) => { const t = MES.map((_, i) => sum(C.map((c) => PM[c][x][i]))); h2 += `<tr class="tot"><td>Total ${x}</td>${t.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(t))}</td></tr>`; });
+      const gt = MES.map((_, i) => sum(C.map((c) => sum(chs.map((x) => PM[c][x][i]))))), lab = pmSel === 'ALL' ? '' : ' ' + pmSel;
+      h2 += gtRows(gt, lab, pmSel === 'ALL');
       $('tbl-pm').innerHTML = h2 + '</tbody>'; $('seg-pm').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === pmSel)); };
     $('seg-pm').innerHTML = [['ALL', 'Todas'], ['Meta', 'Meta'], ['YouTube', 'YouTube'], ['TikTok', 'TikTok']].map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join('');
     $('seg-pm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pmSel = b.dataset.v; drawPM(); } });
     drawPM();
+    { const MO = Object.fromEntries(C.map((c) => [c, { RCH: PL[c].map((m, i) => m.RCH - PM[c].YouTube[i]), ENG: PL[c].map((m, i) => m.ENG - PM[c].TikTok[i]), TRF: PL[c].map((m) => m.TRF), LKS: PL[c].map((m) => m.LKS) }]));
+      let h3 = `<thead><tr><th>País / objetivo en Meta</th>${MES.map((x) => `<th class="m">${x}</th>`).join('')}<th class="m">Total</th></tr></thead><tbody>`;
+      C.forEach((c) => { const tot = MES.map((_, i) => sum(O.map((o) => MO[c][o][i])));
+        h3 += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]} · Meta</td>${tot.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(tot))}</td></tr>`;
+        O.forEach((o) => { h3 += `<tr class="sub"><td>${ON[o]}</td>${MO[c][o].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(MO[c][o]))}</td></tr>`; }); });
+      O.forEach((o) => { const t = MES.map((_, i) => sum(C.map((c) => MO[c][o][i]))); h3 += `<tr class="tot"><td><span class="dot" style="--c:${OC[o]}"></span>Total ${ON[o]}</td>${t.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(t))}</td></tr>`; });
+      h3 += gtRows(MES.map((_, i) => sum(C.map((c) => sum(O.map((o) => MO[c][o][i]))))), ' Meta', false);
+      $('tbl-mo').innerHTML = h3 + '</tbody>'; }
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">YouTube ${F.usd0(PC[c].RCH.YouTube)} · TikTok ${F.usd0(PC[c].ENG.TikTok)}</b></span>`).join(''); }
   donut($('dn-ch'), ['Meta', 'YouTube', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
