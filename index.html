@@ -12,7 +12,7 @@
 <style>
 :root {
   --bg: #120a09; --panel: #1d1110; --panel-2: rgba(255,255,255,.05); --fg: #f6efe6; --muted: rgba(246,239,230,.66); --line: rgba(232,170,72,.18);
-  --red: #c8102e; --red-l: #ef3b4f; --gold: #e8aa48; --gold-l: #f6cf86; --cream: #fbf4ea;
+  --red: #ff002a; --red-l: #ff4d63; --gold: #e8aa48; --gold-l: #f6cf86; --cream: #fbf4ea;
   --ni: #5aa9e6; --cr: #f2c14e; --gt: #43c59e;
   --rch: #ef4b4b; --eng: #f5a623; --trf: #d0418a; --lks: #3b82f6;
   --meta: #3b82f6; --yt: #ff3d3d; --tt: #25f4ee;
@@ -41,6 +41,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cover-in { position: relative; z-index: 1; padding: 36px 40px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
 .brand { display: flex; align-items: center; gap: 14px; }
 .seal { width: 64px; height: 64px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 10px 24px rgba(0,0,0,.4); font-weight: 900; font-size: 18px; letter-spacing: .02em; }
+.logo { width: 64px; height: 64px; display: block; flex: none; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.logo.big { width: 110px; height: 110px; border-radius: 26px; }
 .brand-t { line-height: 1.1; }
 .brand-t b { display: block; font-size: 17px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
 .brand-t span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
@@ -247,12 +249,11 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .stack-v { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; font-size: 10px; color: var(--fg); text-align: center; font-weight: 800; margin-bottom: 4px; }
 .note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 10px 0 0; }
 
-.back { position: relative; margin: 38px 0 0; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #120a09 0%, #3a0711 60%, var(--red) 100%); color: #fff; padding: 40px 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.back { position: relative; margin: 38px 0 0; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #120a09 0%, #3a0711 60%, #8d0b20 100%); color: #fff; padding: 40px 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
 .back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--red), var(--gold) 50%, var(--red)); }
 .back h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 900; line-height: 1.02; }
 .back h2 em { font-style: normal; color: var(--gold-l); }
 .back p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.88); max-width: 70ch; }
-.back .seal { width: 96px; height: 96px; font-size: 26px; }
 .foot { margin-top: 18px; font-size: 11.5px; color: var(--muted); text-align: center; }
 
 @media (max-width: 1100px) {
@@ -278,7 +279,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   .big-q { grid-template-columns: 1fr; padding: 24px 20px; }
   .catb-r { grid-template-columns: 120px minmax(0, 1fr) 56px; }
   .hbar { grid-template-columns: 96px minmax(0, 1fr) 60px; }
-  .back { grid-template-columns: 1fr; padding: 28px 20px; }
+  .back { grid-template-columns: 1fr; padding: 28px 20px; } .logo.big { width: 84px; height: 84px; }
   .stack { height: 170px; gap: 3px; } .stack-x, .stack-v { gap: 3px; } .stack-v { font-size: 8px; }
 }
 @media (max-width: 600px) { html, body { overflow-x: clip; } }
@@ -293,7 +294,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <div class="wrap">
 <header class="cover">
   <div class="cover-in">
-    <div class="brand"><div class="seal">CSM</div><div class="brand-t"><b>Carnes San Martín</b><span>CCCP UM · Pauta digital</span></div></div>
+    <div class="brand"><img class="logo" src="img/logo.png" alt="Logo de Carnes San Martín" width="64" height="64"><div class="brand-t"><b>Carnes San Martín</b><span>CCCP UM · Pauta digital</span></div></div>
     <div>
       <div class="eyebrow">Resultados 2026 y planteamiento 2027</div>
       <h1>Pauta <em>AON</em> en Nicaragua, Costa Rica y Guatemala</h1>
@@ -366,7 +367,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
 <footer class="back">
   <div><h2>De presencia a <em>preferencia</em></h2><p>Carnes San Martín cierra 2026 con una base sólida en los tres países. En 2027 sumamos más video, YouTube y TikTok, rotaciones por fecha especial, preformados como oportunidad comercial y dos olas de Brand Tracker para medir cómo crece la marca.</p></div>
-  <div class="seal">CSM</div>
+  <img class="logo big" src="img/logo.png" alt="Logo de Carnes San Martín" width="110" height="110">
 </footer>
 <p class="foot" id="foot"></p>
 </div>
