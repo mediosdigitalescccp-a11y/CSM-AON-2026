@@ -458,6 +458,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s12"><h3>Objetivo y plataforma 2027</h3><p class="sub">Dónde se ejecuta cada objetivo: YouTube suma al alcance y TikTok a la interacción. Cada país aplica la misma distribución por objetivo.</p><div class="tbl-wrap"><table class="tbl" id="tbl-op" style="min-width:520px"></table></div></div>
   <div class="card s12"><h3>Distribución por país y plataforma 2027</h3><p class="sub">Cuánto recibe cada país en Meta, YouTube y TikTok, y en qué objetivo se ejecuta. YouTube y TikTok se reparten en la misma proporción de inversión de cada país.</p><div class="lgd pc-l" id="pc-yt"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pc" style="min-width:640px"></table></div></div>
   <div class="card s12"><h3>Plan mensual por país y objetivo</h3><p class="sub">USD con comisión. Al pie, el presupuesto aprobado 2026 como referencia.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-plan"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total mostrado.</p></div>
+  <div class="card s12"><h3>Plan mensual por país y plataforma</h3><p class="sub">USD con comisión. Cuánto se invierte cada mes en Meta, YouTube y TikTok en cada país; YouTube se ejecuta en alcance y TikTok en interacción.</p><div class="seg" id="seg-pm" role="group" aria-label="Plataforma" style="margin-bottom:12px"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pm"></table></div></div>
 </div>
 
 <footer class="back">
@@ -807,6 +808,20 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       O.forEach((o) => { const v = PC[c][o], t = sum(CHN.map((x) => v[x])); h += `<tr class="sub"><td>${ON[o]}</td>${CHN.map((x) => cell(v[x])).join('')}<td class="num">${F.usd0(t)}</td><td class="num">${F.pct(t / T0)}</td></tr>`; }); });
     h += `<tr class="tot"><td>Total</td>${CHN.map((x) => cell(sum(C.map((c) => tc(c, x))))).join('')}<td class="num">${F.usd0(tot27)}</td><td class="num">100%</td></tr></tbody>`;
     $('tbl-pc').innerHTML = h;
+    const alloc = (tot, w) => { const W = sum(w), raw = w.map((v) => v / W * tot / 10), base = raw.map(Math.floor); let left = Math.round(tot / 10 - sum(base)); raw.map((v, i) => [v - base[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left > 0) { base[i]++; left--; } }); return base.map((v) => v * 10); };
+    const PM = {}; C.forEach((c) => { const rch = PL[c].map((m) => m.RCH), eng = PL[c].map((m) => m.ENG), fy = PC[c].RCH.YouTube / sum(rch), ft = PC[c].ENG.TikTok / sum(eng);
+      const yt = alloc(PC[c].RCH.YouTube, rch), tt = alloc(PC[c].ENG.TikTok, eng);
+      PM[c] = { YouTube: yt, TikTok: tt, Meta: P27[c].map((v, i) => v - yt[i] - tt[i]) }; });
+    let pmSel = 'ALL';
+    const drawPM = () => { const chs = pmSel === 'ALL' ? CHN : [pmSel]; let h2 = `<thead><tr><th>País / plataforma</th>${MES.map((x) => `<th class="m">${x}</th>`).join('')}<th class="m">Total</th></tr></thead><tbody>`;
+      C.forEach((c) => { const tot = MES.map((_, i) => sum(chs.map((x) => PM[c][x][i])));
+        h2 += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}${pmSel === 'ALL' ? '' : ' · ' + pmSel}</td>${tot.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(tot))}</td></tr>`;
+        if (pmSel === 'ALL') chs.forEach((x) => { h2 += `<tr class="sub"><td>${x}</td>${PM[c][x].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(PM[c][x]))}</td></tr>`; }); });
+      chs.forEach((x) => { const t = MES.map((_, i) => sum(C.map((c) => PM[c][x][i]))); h2 += `<tr class="tot"><td>Total ${x}</td>${t.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(t))}</td></tr>`; });
+      $('tbl-pm').innerHTML = h2 + '</tbody>'; $('seg-pm').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === pmSel)); };
+    $('seg-pm').innerHTML = [['ALL', 'Todas'], ['Meta', 'Meta'], ['YouTube', 'YouTube'], ['TikTok', 'TikTok']].map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join('');
+    $('seg-pm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pmSel = b.dataset.v; drawPM(); } });
+    drawPM();
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">YouTube ${F.usd0(PC[c].RCH.YouTube)} · TikTok ${F.usd0(PC[c].ENG.TikTok)}</b></span>`).join(''); }
   donut($('dn-ch'), ['Meta', 'YouTube', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
