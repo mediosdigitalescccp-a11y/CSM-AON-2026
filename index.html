@@ -238,18 +238,36 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .prop .why { margin-top: auto; font-size: 12px; background: var(--panel-2); border-radius: 10px; padding: 9px 11px; color: var(--muted); line-height: 1.5; }
 .prop .why b { color: var(--gold-l); }
 
-.cal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.mo { background: linear-gradient(160deg, #241413, #170d0c); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; }
-.mo.hot { border-color: rgba(239,59,79,.6); background: linear-gradient(160deg, #3a1216, #1d0c0c); }
-.mo-h b { display: block; font-size: 15px; font-weight: 900; }
-.mo-h span { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-.mo-b { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.mo-t { font-size: 12.5px; font-weight: 800; }
-.mo-t small { font-weight: 600; color: var(--muted); }
-.evs { display: flex; flex-wrap: wrap; gap: 6px; }
-.ev { font-size: 11px; line-height: 1.3; background: var(--panel-2); border-radius: 8px; padding: 5px 8px; border-left: 3px solid var(--c, var(--gold)); }
-.ev b { font-size: 11px; }
-.ev small { color: var(--muted); }
+.cal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.mo { background: linear-gradient(165deg, #241413, #170d0c); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.mo.hot { border-color: rgba(255,77,99,.55); }
+.mo-ph { position: relative; aspect-ratio: 16 / 9; background: #2e1918; }
+.mo-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mo-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(18,10,9,.92)); }
+.mo-tag { position: absolute; left: 14px; bottom: 12px; z-index: 1; }
+.mo-tag b { display: block; font-size: 24px; font-weight: 900; line-height: 1; color: #fff; }
+.mo-tag span { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: #1a0d0c; border-radius: 999px; padding: 3px 9px; }
+.mo.hot .mo-tag span { background: var(--red); color: #fff; }
+.mo-cre { position: absolute; right: 10px; top: 10px; z-index: 1; font-size: 9.5px; font-weight: 700; background: rgba(0,0,0,.6); color: #fff; padding: 3px 8px; border-radius: 999px; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mo-in { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.mo-top { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
+.mc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; font-size: 9.5px; text-align: center; background: var(--panel-2); border-radius: 10px; padding: 7px 6px; }
+.mc b { color: var(--gold); font-weight: 800; font-size: 9px; }
+.mc span { color: var(--muted); padding: 2px 0; border-radius: 50%; font-weight: 600; aspect-ratio: 1; display: grid; place-items: center; }
+.mc span.on { background: var(--c); color: #1a0d0c; font-weight: 900; }
+.mo-f h3 { font-size: 15px; line-height: 1.2; margin-bottom: 8px; }
+.evs { display: flex; flex-direction: column; gap: 5px; }
+.ev { font-size: 11px; line-height: 1.35; background: var(--panel-2); border-radius: 8px; padding: 5px 8px; border-left: 3px solid var(--c, var(--gold)); color: rgba(255,255,255,.85); }
+.ev b { color: #fff; }
+.mo-inv { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px dashed rgba(255,255,255,.12); border-bottom: 1px dashed rgba(255,255,255,.12); padding: 9px 0; }
+.mo-inv small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mo-inv b { font-size: 19px; font-weight: 900; color: var(--gold-l); }
+.mo-inv span { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.mo-obj { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.mo-obj span { margin: 0; font-size: 10.5px; font-weight: 800; color: #1a0d0c; background: var(--c); border-radius: 999px; padding: 3px 9px; }
+.mo-q small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.mo-q p { margin: 0; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.86); text-align: justify; }
+.mo-q p b { color: #fff; }
 
 /* Plan */
 .plan-top { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
@@ -279,7 +297,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
 @media (max-width: 1100px) {
   .objs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .props { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-top > :first-child { grid-column: span 2; }
+  .props, .cal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-top > :first-child { grid-column: span 2; }
   .s4, .s5, .s7, .s8 { grid-column: span 12; } .s6 { grid-column: span 6; }
 }
 @media (max-width: 760px) {
@@ -291,7 +309,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   .cmp-r { grid-template-columns: 1fr; gap: 4px; } .cmp-r > b { text-align: left; }
   .tile b { font-size: 20px; }
   .ctys, .objs, .props, .finds, .pillars { grid-template-columns: 1fr; }
-  .cal { grid-template-columns: 1fr; } .mo { grid-template-columns: 1fr; gap: 6px; } .mo-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .cal { grid-template-columns: 1fr; } .mo-top { grid-template-columns: 1fr; } .mc { max-width: 260px; }
   .s6 { grid-column: span 12; }
   .chart[data-sc] { overflow-x: auto; overflow-y: hidden; } .chart[data-sc] svg { min-width: 680px; }
   .sec { flex-wrap: wrap; } .sec h2 { flex: 1 1 0; min-width: 0; font-size: 20px; } .sec p { text-align: left; max-width: 100%; flex: 1 1 100%; }
@@ -376,7 +394,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 </div>
 <div class="props" id="props" style="margin-top:var(--gap)"></div>
 
-<section class="sec" id="calendario"><i>08</i><h2>Calendario de comunicación 2027</h2><span class="sec-line"></span><p>Rotación de piezas por fecha especial, con contenido de marca durante todo el año.</p></section>
+<section class="sec" id="calendario"><i>08</i><h2>Calendario de comunicación 2027</h2><span class="sec-line"></span><p>Qué se celebra cada mes, cuánto se invierte, por qué y para qué.</p></section>
 <div class="cal" id="cal"></div>
 
 <section class="sec" id="plan"><i>09</i><h2>Planteamiento de inversión 2027</h2><span class="sec-line"></span><p>Por objetivo, país y plataforma. USD con comisión.</p></section>
@@ -597,22 +615,64 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Calendario 2027
   const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
+  const MT27 = [4360, 4590, 4590, 5410, 6470, 7010, 7010, 5720, 6290, 5910, 6930, 7090];
+  const B26 = MES.map((_, i) => C.reduce((a, c) => a + D.BUD[c][i], 0));
+  const ccr = (o, i) => kpiM[o](OM[o][i]), rM = (i) => F.m(reachM[i]);
+  const CI = (n) => { const c = D.CRE.find((x) => x.n === n); return c && c.u ? c : D.CRE.find((x) => x.u); };
+  // [festividad, eventos [país, día(s), etiqueta], creativo, por qué, para qué, objetivos, rotación]
   const CAL = [
-    ['Inicio de año y regreso a clases', [['all', 'Regreso a clases', 'GT en enero · NI y CR en febrero'], ['all', 'Propósitos de año nuevo', 'Comer bien en casa']], 'Preformados y loncheras', false],
-    ['San Valentín', [['all', '14 de febrero', 'Cena en casa con cortes premium']], 'Cortes premium y recetas para dos', true],
-    ['Verano', [['all', 'Temporada de parrilla', 'Vacaciones y reuniones al aire libre'], ['all', 'Brand Tracker · ola 1', 'Línea base de marca']], 'Parrilla y cortes para asar', false],
-    ['Verano y parrilladas', [['all', 'Temporada de parrilla', 'Reuniones familiares']], 'Cortes para asar y combos', false],
-    ['Día de la Madre', [['GT', '10 de mayo', 'Guatemala'], ['NI', '30 de mayo', 'Nicaragua'], ['all', '1 de mayo', 'Día del Trabajo: asados en casa']], 'Rotación de piezas para mamá', true],
-    ['Día del Padre', [['GT', '17 de junio', 'Guatemala'], ['CR', '20 de junio', 'Costa Rica (tercer domingo)'], ['NI', '23 de junio', 'Nicaragua']], 'Parrilla, cortes premium y chef', true],
-    ['Medio año', [['all', 'Vacaciones de medio año', 'Recetas fáciles para toda la familia']], 'Preformados y recetas rápidas', false],
-    ['Día de la Madre CR', [['CR', '15 de agosto', 'Costa Rica'], ['all', 'Regreso de vacaciones', 'Menú de la semana']], 'Rotación de piezas para mamá en CR', true],
-    ['Fiestas patrias', [['NI', '14 y 15 de septiembre', 'Nicaragua'], ['GT', '15 de septiembre', 'Guatemala'], ['CR', '15 de septiembre', 'Costa Rica'], ['all', 'Brand Tracker · ola 2', 'Medición de avance']], 'Asados patrios y recetas tradicionales', true],
-    ['Temporada de lluvias', [['all', 'Recetas de casa', 'Caldos, birria y cola de res']], 'Cortes para cocinar en casa', false],
-    ['Black Friday', [['all', '26 de noviembre', 'Promociones con cadenas']], 'Preformados y ofertas comerciales', true],
-    ['Navidad y fin de año', [['NI', '7 y 8 de diciembre', 'La Purísima y la Gritería'], ['all', '24 y 31 de diciembre', 'Cenas de Navidad y Año Nuevo']], 'Cortes para celebrar', true],
+    ['Año nuevo y regreso a clases', [['GT', [], 'Regreso a clases en Guatemala'], ['all', [], 'Nuevas rutinas de comida en casa']], 'PPL_CUBOS_PRECORTADOS_V2',
+      `El regreso a clases cambia la rutina de comidas en los hogares (Guatemala en enero; Nicaragua y Costa Rica en febrero). En 2026 la pauta inició el 14 de enero y en febrero ya llegaba a <b>${rM(1)} de personas</b> al mes.`,
+      'Presentar los preformados y cubitos precortados como la solución práctica para loncheras y comidas entre semana.', ['RCH', 'TRF'], false],
+    ['San Valentín', [['all', [14], 'Cena en casa para dos']], 'PPV_BOOST_CONTENIDO_RIBEYE_MDS_IG',
+      `Es la primera fecha de celebración del año en los tres países y se vive cada vez más en casa. Febrero de 2026 alcanzó <b>${rM(1)} de personas</b>, uno de los meses con mayor audiencia.`,
+      'Posicionar los cortes premium (ribeye y tomahawk) como la opción para celebrar, con recetas para dos en video.', ['ENG', 'RCH'], true],
+    ['Verano y Semana Santa', [['all', [21, 22, 23, 24, 25, 26, 27, 28], 'Semana Santa: vacaciones del 21 al 28'], ['all', [], 'Brand Tracker · ola 1']], 'PPV_ASADO_TIRA',
+      `Inician las vacaciones y las reuniones al aire libre. Marzo de 2026 fue uno de los meses de mayor alcance (<b>${rM(2)}</b>), y el asado de tira sumó <b>${F.m((pick('PPV_ASADO_TIRA') || {}).imp || 0)} de impresiones</b> en el año.`,
+      'Instalar la temporada de parrilla y levantar la línea base del Brand Tracker: conocimiento, preferencia y percepción de calidad.', ['RCH'], false],
+    ['Temporada de parrilla', [['all', [], 'Reuniones familiares de verano']], 'PPL_BOOST_FB_ARRACHERA',
+      `El verano continúa y la parrilla sigue presente en los fines de semana. La arrachera fue uno de los cortes con más impresiones de 2026 (<b>${F.m((pick('PPL_BOOST_FB_ARRACHERA') || {}).imp || 0)}</b>).`,
+      'Mantener la parrilla en la conversación con cortes para asar, combos familiares y tips de preparación.', ['ENG'], false],
+    ['Día de la Madre', [['all', [1], 'Día del Trabajo: asados en casa'], ['GT', [10], 'Día de la Madre en Guatemala'], ['NI', [30], 'Día de la Madre en Nicaragua']], 'PPV_PORTER_HOUSE',
+      `Dos países celebran a mamá en mayo, además del feriado del 1 de mayo. En mayo de 2026 el tráfico al perfil de IG logró uno de sus mejores costos: <b>${F.usd(ccr('TRF', 4))} por visita</b>.`,
+      'Rotar piezas para mamá en Guatemala y Nicaragua, y llevar visitas al perfil con recetas para celebrar en familia.', ['TRF', 'ENG'], true],
+    ['Día del Padre', [['GT', [17], 'Guatemala'], ['CR', [20], 'Costa Rica (tercer domingo)'], ['NI', [23], 'Nicaragua']], 'PPL_TOMAHAWK_STEAK',
+      `Es la fecha más ligada a la parrilla y a los cortes premium en los tres países. En junio de 2026 el tráfico al perfil logró su mejor costo del año: <b>${F.usd(ccr('TRF', 5))} por visita</b>.`,
+      'Ser la marca de la parrilla de papá: cortes premium, contenido del chef y retos con creadores en TikTok.', ['ENG', 'TRF'], true],
+    ['Vacaciones de medio año', [['all', [], 'Recetas fáciles para la familia'], ['all', [], 'Preformados e innovaciones']], 'PPV_TORTA_CARNE_GOLD',
+      `Julio de 2026 fue el mes con <b>mayor alcance del año (${rM(6)})</b> y las campañas de interacción lograron un ER de <b>${F.pct(ccr('ENG', 6))}</b>. En esas fechas se lanzaron las Tortas.`,
+      'Aprovechar la mayor audiencia del año para impulsar preformados e innovaciones con recetas rápidas para las vacaciones.', ['RCH', 'ENG'], false],
+    ['Día de la Madre en Costa Rica', [['CR', [15], 'Día de la Madre en Costa Rica'], ['all', [], 'Regreso de vacaciones']], 'PPV_BONE_CALIFORNIA_STEAK',
+      `Costa Rica celebra a mamá en agosto. Ese mes, el objetivo de me gusta logró su <b>mejor costo del año (${F.usd(ccr('LKS', 7))} por me gusta)</b> al pautarse con piezas en video.`,
+      'Rotar piezas para mamá en Costa Rica y sumar comunidad en los tres países con contenido en video.', ['LKS', 'ENG'], true],
+    ['Fiestas patrias', [['NI', [14, 15], 'Nicaragua: 14 y 15'], ['all', [15], 'Guatemala y Costa Rica: 15'], ['all', [], 'Brand Tracker · ola 2']], 'BOOST_BRISKET_2SEP',
+      `Los asados familiares de las fiestas patrias reúnen a los tres países. En septiembre de 2026 la pieza de brisket sumó <b>${F.m((pick('BOOST_BRISKET_2SEP') || {}).imp || 0)} de impresiones</b>.`,
+      'Conectar la marca con la tradición y medir el avance de conocimiento, preferencia y calidad con la segunda ola del Brand Tracker.', ['RCH', 'ENG'], true],
+    ['Temporada de lluvias', [['all', [], 'Caldos, birria y cola de res'], ['all', [], 'Recetas para cocinar en casa']], 'PPV_BOWL_BIRRIA',
+      `Con las lluvias se cocina más en casa. Octubre de 2026 tuvo el <b>ER más alto del año en interacción (${F.pct(ccr('ENG', 9))})</b>, con piezas del chef y de cortes Gold.`,
+      'Llevar las recetas de casa en video a YouTube y TikTok, y reforzar la calidad con la voz del chef.', ['ENG', 'RCH'], false],
+    ['Black Friday', [['all', [26], 'Promociones con cadenas']], 'PPL_BOOST_FB_CARNE_MOLIDA',
+      `Es la temporada de compra con más promociones del año en supermercados y tiendas en línea. La carne molida sumó <b>${F.m((pick('PPL_BOOST_FB_CARNE_MOLIDA') || {}).imp || 0)} de impresiones</b> en 2026.`,
+      'Impulsar preformados y ofertas comerciales con cadenas, con tráfico al perfil y llamados directos a la compra.', ['TRF', 'RCH'], true],
+    ['Navidad y fin de año', [['NI', [7, 8], 'La Purísima y la Gritería'], ['all', [24, 25], 'Navidad'], ['all', [31], 'Año Nuevo']], 'BOOST_CORTES_GOLD_5OCT_IG',
+      `Las cenas de fin de año son el gran momento de los cortes premium. La pieza de Cortes Gold logró un <b>ER de ${cg ? F.pct(cg.eng / cg.imp) : '—'}</b>, el más alto del año.`,
+      'Cerrar el año como la marca elegida para celebrar, con la mayor inversión mensual del plan.', ['RCH', 'ENG'], true],
   ];
-  $('cal').innerHTML = CAL.map((m, i) => `<div class="mo ${m[3] ? 'hot' : ''}"><div class="mo-h"><b>${MESL[i]}</b><span>${m[3] ? 'Rotación' : 'Marca'}</span></div><div class="mo-b"><div class="mo-t">${m[0]} <small>· Pieza: ${m[2]}</small></div><div class="evs">${m[1].map((e) => `<div class="ev" style="--c:${EVC[e[0]]}"><b>${e[1]}</b> <small>· ${e[2]}</small></div>`).join('')}</div></div></div>`).join('');
-
+  const DOW = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  const miniCal = (i, evs) => { const first = (new Date(Date.UTC(2027, i, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(2027, i + 1, 0)).getUTCDate(), mark = {};
+    evs.forEach((e) => e[1].forEach((d) => { mark[d] = mark[d] || EVC[e[0]]; }));
+    let h = DOW.map((d) => `<b>${d}</b>`).join('') + '<i></i>'.repeat(first);
+    for (let d = 1; d <= days; d++) h += mark[d] ? `<span class="on" style="--c:${mark[d]}">${d}</span>` : `<span>${d}</span>`;
+    return `<div class="mc">${h}</div>`; };
+  $('cal').innerHTML = CAL.map((m, i) => { const c = CI(m[2]), dif = MT27[i] / B26[i] - 1;
+    return `<article class="mo ${m[6] ? 'hot' : ''}">
+      <div class="mo-ph">${img(c.u, c.n)}<div class="mo-tag"><b>${MESL[i]}</b><span>${m[6] ? 'Rotación de pieza' : 'Contenido de marca'}</span></div><small class="mo-cre">${c.n}</small></div>
+      <div class="mo-in">
+        <div class="mo-top">${miniCal(i, m[1])}<div class="mo-f"><h3>${m[0]}</h3><div class="evs">${m[1].map((e) => `<div class="ev" style="--c:${EVC[e[0]]}">${e[1].length ? `<b>${e[1].length > 2 ? e[1][0] + '–' + e[1][e[1].length - 1] : e[1].join(' y ')}</b> · ` : ''}${e[2]}</div>`).join('')}</div></div></div>
+        <div class="mo-inv"><div><small>Inversión 2027</small><b class="num">${F.usd0(MT27[i])}</b><span>${dif >= 0 ? '+' : ''}${F.pct(dif)} vs. 2026</span></div><div class="mo-obj">${m[5].map((o) => `<span style="--c:${OC[o]}">${ON[o]}</span>`).join('')}</div></div>
+        <div class="mo-q"><small>¿Por qué?</small><p>${m[3]}</p></div>
+        <div class="mo-q"><small>¿Para qué?</small><p>${m[4]}</p></div>
+      </div></article>`; }).join('');
   // Plan 2027 por objetivo
   const P27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
   const sum = (a) => a.reduce((x, y) => x + y, 0), tot27 = sum(C.map((c) => sum(P27[c]))), tot26 = sum(C.map((c) => sum(D.BUD[c])));
