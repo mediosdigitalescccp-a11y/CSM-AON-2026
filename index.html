@@ -34,6 +34,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .nav-brand b { color: var(--gold); }
 .nav a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
 .nav a:hover, .nav a:focus-visible { background: rgba(255,255,255,.12); color: #fff; outline: none; }
+.fs-btn { margin-left: auto; flex: none; position: sticky; right: 0; z-index: 1; box-shadow: -14px 0 12px rgba(18,10,9,.96); display: inline-flex; align-items: center; gap: 6px; background: #2b1d1b; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 6px 12px; font: 600 12.5px Montserrat, sans-serif; cursor: pointer; white-space: nowrap; }
+.fs-btn:hover, .fs-btn:focus-visible { background: var(--red); border-color: var(--red); outline: none; }
+.fs-btn .fs-out, .fs-btn.on .fs-in { display: none; } .fs-btn.on .fs-out { display: inline; }
+@media (max-width: 620px) { .fs-btn span { display: none; } .fs-btn { padding: 7px 9px; } }
 .nav a.on { background: var(--red); color: #fff; }
 
 .cover { margin-top: 16px; position: relative; border-radius: 26px; overflow: hidden; min-height: 540px; color: #fff; background: linear-gradient(120deg, #3a0711 0%, #1b0908 55%, #120a09 100%); box-shadow: 0 22px 48px rgba(0,0,0,.45); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
@@ -444,7 +448,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <nav class="nav" aria-label="Secciones"><div class="wrap">
   <span class="nav-brand">CSM · <b>AON 2026</b></span>
   <a href="#global">Global</a><a href="#dinamica">Dinámica comercial</a><a href="#cobertura">Cobertura</a><a href="#paises">Por país</a><a href="#objetivos">Objetivos</a><a href="#creativos">Creativos</a><a href="#audiencia">Audiencia</a><a href="#hallazgos">Hallazgos</a><a href="#vision">Visión 2027</a><a href="#calendario">Calendario</a><a href="#plan">Inversión 2027</a>
-</div></nav>
+<button type="button" class="fs-btn" id="fs-btn" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Pantalla completa</span></button></div></nav>
 
 <div class="wrap">
 <header class="cover">
@@ -1002,6 +1006,11 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
         <div class="cov-o">${ob.map(([o, v]) => `<div style="--c:${OC[o]}"><small>${ON[o]}</small><div class="bar"><i style="width:${Math.min(100, v / u * 100 / .2)}%"></i></div><b class="num">${F.pct(v / u)}</b></div>`).join('')}</div></div>`; }).join('');
     $('cov-n').innerHTML = `Cobertura = alcance mensual de Meta ÷ usuarios de Facebook del país. El alcance no se suma entre meses ni entre objetivos; se usa el promedio de los meses completos (febrero a noviembre). Barras por objetivo en escala de 0% a 20%. Universo: NapoleonCat, usuarios de Facebook a septiembre de 2026 (Nicaragua a agosto de 2026).`; }
   // Nav activo
+  { const fb = document.getElementById('fs-btn'), el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, ex = document.exitFullscreen || document.webkitExitFullscreen, cur = () => document.fullscreenElement || document.webkitFullscreenElement;
+    if (req) { fb.hidden = false;
+      fb.addEventListener('click', () => { try { cur() ? ex.call(document) : req.call(el); } catch (e) {} });
+      const up = () => { const on = !!cur(); fb.classList.toggle('on', on); fb.querySelector('span').textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa'; fb.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa'); };
+      document.addEventListener('fullscreenchange', up); document.addEventListener('webkitfullscreenchange', up); } }
   const links = [...document.querySelectorAll('.nav a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
   addEventListener('scroll', () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }, { passive: true });
 })();
