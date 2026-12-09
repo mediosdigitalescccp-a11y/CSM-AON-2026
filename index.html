@@ -410,9 +410,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <section class="sec" id="global"><i>01</i><h2>Resultados globales</h2><span class="sec-line"></span><p id="per"></p></section>
 <div class="tiles" id="tiles"></div>
 <div class="grid" style="margin-top:var(--gap)">
-  <div class="card s8"><h3>Alcance mensual de la región</h3><p class="sub">Alcance de cada mes (el alcance no se suma entre meses) y frecuencia promedio.</p><div class="keys"><span style="--c:var(--red)">Alcance</span><span class="ln" style="--c:var(--gold)">Frecuencia</span></div><div class="chart" id="ch-reach" data-sc></div></div>
+  <div class="card s8"><h3>Alcance mensual de la región</h3><p class="sub">Alcance de cada mes (el alcance no se suma entre meses) y frecuencia promedio. Enero inicia el 14 y diciembre está en curso.</p><div class="keys"><span style="--c:var(--red)">Alcance</span><span class="ln" style="--c:var(--gold)">Frecuencia</span></div><div class="chart" id="ch-reach" data-sc></div></div>
   <div class="card s4"><h3>Inversión por objetivo</h3><p class="sub">Distribución de la inversión en plataforma entre los cuatro objetivos.</p><div class="donut col" id="dn-obj"></div></div>
-  <div class="card s12"><h3>Inversión mensual por país</h3><p class="sub">Inversión en plataforma de cada mes, apilada por país.</p><div class="keys"><span style="--c:var(--ni)">Nicaragua</span><span style="--c:var(--cr)">Costa Rica</span><span style="--c:var(--gt)">Guatemala</span></div><div class="chart" id="ch-cost" data-sc></div></div>
+  <div class="card s12"><h3>Inversión mensual por país</h3><p class="sub">Inversión en plataforma de cada mes, apilada por país. Diciembre está en curso.</p><div class="keys"><span style="--c:var(--ni)">Nicaragua</span><span style="--c:var(--cr)">Costa Rica</span><span style="--c:var(--gt)">Guatemala</span></div><div class="chart" id="ch-cost" data-sc></div></div>
 </div>
 
 <section class="sec" id="paises"><i>02</i><h2>Resultados por país</h2><span class="sec-line"></span><p>Qué porcentaje de los resultados capturó cada país frente a su porcentaje de la inversión.</p></section>
@@ -486,7 +486,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=8"></script>
+<script src="datos.js?v=9"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -552,10 +552,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Alcance mensual (barras) + frecuencia (línea)
   { const box = $('ch-reach'), rc = reachM.slice(0, 12), fq = (R().freq || []).slice(0, 12), W = 760, H = 280, L = 52, Rr = 36, TP = 26, B = 34, n = 12, bw = (W - L - Rr) / n;
-    const mx = Math.max(...rc.filter(Boolean)) * 1.15, mf = Math.max(...fq.filter(Boolean)) * 1.25, y = (v) => TP + (H - TP - B) * (1 - v / mx), yf = (v) => TP + (H - TP - B) * (1 - v / mf);
+    const mx = Math.max(...rc.filter(Boolean)) * 1.15, mf = Math.max(...fq.filter(Boolean)) * 2, y = (v) => TP + (H - TP - B) * (1 - v / mx), yf = (v) => TP + (H - TP - B) * (1 - v / mf);
     let s = ''; for (let g = 0; g <= 4; g++) { const v = mx * g / 4, yy = y(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${F.m(v)}</text>`; }
     const tips = [];
-    rc.forEach((v, i) => { if (!v) return; const x = L + i * bw + bw * .16, w = bw * .68, part = i === 0 || i === 11; tips.push([MESL[i] + (i === 11 ? ' (1 día)' : i === 0 ? ' (desde el 14)' : ''), 'Alcance: ' + F.int(v), 'Frecuencia: ' + (fq[i] || '—'), 'CPM: ' + F.usd((R().cpm || [])[i] || 0)]);
+    rc.forEach((v, i) => { if (!v) return; const x = L + i * bw + bw * .16, w = bw * .68, part = i === 0 || i === 11; tips.push([MESL[i] + (i === 11 ? ' (en curso, al ' + (+D.hasta.slice(8)) + ' dic)' : i === 0 ? ' (desde el 14)' : ''), 'Alcance: ' + F.int(v), 'Frecuencia: ' + (fq[i] || '—'), 'CPM: ' + F.usd((R().cpm || [])[i] || 0)]);
       s += `<rect data-k="${tips.length - 1}" x="${x}" y="${y(v)}" width="${w}" height="${H - B - y(v)}" rx="5" fill="var(--red)" opacity="${part ? .45 : .92}"/><text x="${x + w / 2}" y="${y(v) - 6}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#fff">${F.m(v)}</text>`; });
     const pts = fq.map((v, i) => v ? [L + i * bw + bw / 2, yf(v), v] : null).filter(Boolean);
     s += `<polyline points="${pts.map((p) => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>` + pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--gold)"/>`).join('');
@@ -567,8 +567,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   // Inversión mensual apilada por país
   { const box = $('ch-cost'), W = 1200, H = 250, L = 56, Rr = 10, TP = 24, B = 30, bw = (W - L - Rr) / 12, M = MES.map((_, i) => C.map((c) => D.COST_M[c + '|ALL'][i])), tot = M.map((a) => a.reduce((x, y) => x + y, 0)), mx = Math.max(...tot) * 1.12, y = (v) => (H - TP - B) * v / mx;
     let s = ''; for (let g = 0; g <= 4; g++) { const v = mx * g / 4, yy = H - B - y(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${F.usd0(v)}</text>`; }
-    const tips = []; M.forEach((a, i) => { if (!tot[i]) return; let acc = 0; const x = L + i * bw + bw * .18, w = bw * .64; tips.push([MESL[i], ...C.map((c, j) => CN[c] + ': ' + F.usd(a[j])), 'Total: ' + F.usd(tot[i])]);
-      s += `<g data-k="${tips.length - 1}">` + a.map((v, j) => { const h = y(v), yy = H - B - acc - h; acc += h; return `<rect x="${x}" y="${yy}" width="${w}" height="${Math.max(0, h - 1)}" fill="${CC[C[j]]}"/>`; }).join('') + `</g><text x="${x + w / 2}" y="${H - B - acc - 6}" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">${F.usd0(tot[i])}</text>`;
+    const tips = []; M.forEach((a, i) => { if (!tot[i]) return; let acc = 0; const x = L + i * bw + bw * .18, w = bw * .64; const part = i === 11 && +D.hasta.slice(5, 7) === 12 && +D.hasta.slice(8) < 31; tips.push([MESL[i] + (part ? ' (en curso, al ' + (+D.hasta.slice(8)) + ' dic)' : i === 0 ? ' (desde el 14)' : ''), ...C.map((c, j) => CN[c] + ': ' + F.usd(a[j])), 'Total: ' + F.usd(tot[i])]);
+      s += `<g data-k="${tips.length - 1}" opacity="${part ? .55 : 1}">` + a.map((v, j) => { const h = y(v), yy = H - B - acc - h; acc += h; return `<rect x="${x}" y="${yy}" width="${w}" height="${Math.max(0, h - 1)}" fill="${CC[C[j]]}"/>`; }).join('') + `</g><text x="${x + w / 2}" y="${H - B - acc - 6}" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">${F.usd0(tot[i])}</text>`;
       s += `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" style="font-weight:700">${MES[i]}</text>`; });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inversión mensual por país">${s}</svg>`; bindTips(box, tips); }
 
