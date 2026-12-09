@@ -272,6 +272,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .dm { background: linear-gradient(165deg, #211211, #170d0c); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .dm .ph { position: relative; aspect-ratio: 16 / 10; background: #2e1918; overflow: hidden; }
 .dm .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.dm .ph.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.dm .ph.two .hf { position: relative; overflow: hidden; }
+.dm .ph.two figcaption { text-align: left; }
 .dm .ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; font-size: 10px; font-weight: 800; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.85)); word-break: break-word; }
 .dm .bd { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .dm .mh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -551,7 +554,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=11"></script>
+<script src="datos.js?v=12"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -981,13 +984,13 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       ['fes', 'cre'], 'Fiestas patrias', 'Fiestas patrias y asados', (i) => `Los asados de las fiestas patrias marcaron el mes: asado de tira y brisket sumaron <b>${F.m(g('PATRIAS', i)[0])} de impresiones</b> y <b>${F.m(g('PATRIAS', i)[1])} de interacciones</b>, con el asado de tira como la pieza de mayor respuesta.`,
       ['cre', 'vid'], 'Cortes Gold · Burger Week', 'Cortes Gold, chef y Burger Week', (i) => `La línea Gold logró el mejor ER del año: <b>${F.m(g('GOLD', i)[0])} de impresiones</b> y <b>${F.m(g('GOLD', i)[1])} de interacciones</b> (ER ${F.pct(erg('GOLD', i))}), junto al chef con <b>${F.m(g('HAZEL', i)[1])}</b>. Burger Week, solo con boost, alcanzó un ER de <b>${F.pct(erg('BURGERW', i))}</b> con ${F.m(g('BURGERW', i)[0])} de impresiones.`,
       ['cre', 'vid'], 'Recetas · Gold', 'Recetas y Torta de carne Gold', (i) => `Las recetas en video sostuvieron la conversación previa a la temporada de compras: <b>${F.m(g('RECETA', i)[0])} de impresiones</b> y <b>${F.m(g('RECETA', i)[1])} de interacciones</b>, con la quesadilla como la pieza líder, junto a la Torta de carne Gold.`,
-      ['cre', 'opt'], 'Calendario Gold', 'Cierre de año con el Calendario Gold', (i) => `En curso al ${+D.hasta.slice(8)} de diciembre: el <b>Calendario Gold</b> acompaña las celebraciones de fin de año con la Torta de carne Gold, los cortes Gold, el puyazo Gold y el ribeye Gold, que suman <b>${F.m(g('GOLD', i)[0])} de impresiones</b>. Junto al porter house y las recetas, el mes lleva <b>${F.m(OMi(i))} de impresiones</b> en sus primeros días.`,
+      ['cre', 'opt'], 'Calendario Gold', 'Cierre de año con el Calendario Gold', (i) => `En curso al ${+D.hasta.slice(8)} de diciembre: el <b>Calendario Gold</b> abre cada día un corte de la línea Gold, con tomahawk y ribeye, y en su primera semana suma <b>${F.m(g('CALGOLD', i)[0])} de impresiones</b> con un <b>ER de ${F.pct(erg('CALGOLD', i))}</b>. Lo acompañan la Torta de carne Gold, las recetas y el porter house, con <b>${F.m(OMi(i))} de impresiones</b> en el mes.`,
     ];
     const MC = []; for (let k = 0; k < M.length; k += 4) MC.push(M.slice(k, k + 4));
     $('din-keys').innerHTML = Object.values(TY).map((t) => `<span style="--c:${t[1]}">${t[0]}</span>`).join('');
     const TC = D.TORT_CRE[0], FT = (i) => i === 5 && TC ? { n: TC.n, u: TC.us[0], imp: tl.imp, eng: tl.eng } : DN.feat[i];
     $('din').innerHTML = MC.map(([ty, sh, ti, tx], i) => { const f = FT(i), cur = i === CURM;
-      return `<article class="dm${cur ? ' cur' : ''}"><figure class="ph" style="margin:0">${i === 5 && TC ? imgF(TC.us, TC.n) : img(f.u, f.n)}<figcaption>${f.n}</figcaption></figure><div class="bd"><div class="mh"><b>${MESL[i]}</b><small>${cur ? 'En curso' : F.m(R().reach[i]) + ' de alcance'}</small></div><div class="tg">${ty.map((t) => `<span style="--c:${TY[t][1]}">${TY[t][0]}</span>`).join('')}</div><h4>${ti}</h4><p>${tx(i)}</p><div class="ks"><div><small>${i === 5 ? 'Impr. Tortas' : 'Impr. pieza'}</small><b class="num">${F.m(f.imp)}</b></div><div><small>${i === 5 ? 'Interac. Tortas' : 'Interac. pieza'}</small><b class="num">${F.m(f.eng)}</b></div><div><small>${i === 5 ? 'ER Tortas' : 'ER pieza'}</small><b class="num">${f.imp ? F.pct(f.eng / f.imp) : '—'}</b></div></div></div></article>`; }).join('');
+      return `<article class="dm${cur ? ' cur' : ''}">${i === 11 && DN.cal ? `<figure class="ph two" style="margin:0"><div class="hf">${img(DN.cal.u, DN.cal.n)}<figcaption>Calendario Gold</figcaption></div><div class="hf">${img(f.u, f.n)}<figcaption>${f.n}</figcaption></div></figure>` : `<figure class="ph" style="margin:0">${i === 5 && TC ? imgF(TC.us, TC.n) : img(f.u, f.n)}<figcaption>${f.n}</figcaption></figure>`}<div class="bd"><div class="mh"><b>${MESL[i]}</b><small>${cur ? 'En curso' : F.m(R().reach[i]) + ' de alcance'}</small></div><div class="tg">${ty.map((t) => `<span style="--c:${TY[t][1]}">${TY[t][0]}</span>`).join('')}</div><h4>${ti}</h4><p>${tx(i)}</p>${(() => { const k = i === 11 && DN.cal ? { imp: g('CALGOLD', 11)[0], eng: g('CALGOLD', 11)[1], l: 'serie' } : { imp: f.imp, eng: f.eng, l: i === 5 ? 'Tortas' : 'pieza' }; return `<div class="ks"><div><small>Impr. ${k.l}</small><b class="num">${F.m(k.imp)}</b></div><div><small>Interac. ${k.l}</small><b class="num">${F.m(k.eng)}</b></div><div><small>ER ${k.l}</small><b class="num">${k.imp ? F.pct(k.eng / k.imp) : '—'}</b></div></div>`; })()}</div></article>`; }).join('');
     const box = $('ch-din'), W = 1200, H = 290, L = 60, Rr = 10, TP = 40, B = 30, bw = (W - L - Rr) / 12, ev = MES.map((_, i) => OMm(i)), mx = Math.max(...ev) * 1.18, y = (v) => (H - TP - B) * v / mx;
     let sv = ''; for (let k = 0; k <= 4; k++) { const v = mx * k / 4, yy = H - B - y(v); sv += `<line x1="${L}" x2="${W - Rr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${F.m(v)}</text>`; }
     const tips = []; ev.forEach((v, i) => { const x = L + i * bw + bw * .16, w = bw * .68, h = y(v), t0 = MC[i][0][0]; tips.push([MESL[i] + CURL(i), 'Interacciones: ' + F.int(v), 'Impresiones: ' + F.int(OMi(i)), 'Detonante: ' + MC[i][1]]);
