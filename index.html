@@ -143,14 +143,14 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .obj-k div { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
 .obj-k small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .obj-k b { font-size: 15px; font-weight: 800; }
-.mini { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; align-items: end; height: 64px; }
+.mini { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; height: 64px; }
 .mini div { background: var(--c); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .85; position: relative; }
 .mini div { cursor: pointer; opacity: .55; transition: opacity .15s; } .mini div:hover, .mini div.sel { opacity: 1; }
 .mini-t { min-height: 2.6em; }
 .mini-v { margin-top: 6px; font-size: 11.5px; color: var(--muted); background: var(--panel-2); border-radius: 8px; padding: 6px 9px; min-height: 2.2em; }
 .mini-v b { color: #fff; }
 .fm div { cursor: pointer; }
-.mini-x { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; font-size: 9px; color: var(--muted); text-align: center; margin-top: 3px; font-weight: 700; }
+.mini-x { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; font-size: 9px; color: var(--muted); text-align: center; margin-top: 3px; font-weight: 700; }
 .mini-t { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
 .tbl-wrap { overflow-x: auto; }
@@ -245,10 +245,11 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .find-k div { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
 .find-k small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .find-k b { font-size: 15px; font-weight: 800; }
-.fm { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; align-items: end; height: 58px; }
+.fm { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; height: 58px; }
 .fm div { background: var(--c); opacity: .45; border-radius: 3px 3px 0 0; min-height: 2px; }
 .fm div.hi, .fm div.sel { opacity: 1; }
-.fm-x { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; font-size: 9px; color: var(--muted); text-align: center; font-weight: 700; margin-top: 3px; }
+.mini div.cur:not(.sel), .fm div.cur:not(.sel) { opacity: .28; }
+.fm-x { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; font-size: 9px; color: var(--muted); text-align: center; font-weight: 700; margin-top: 3px; }
 .verdict { margin-top: var(--gap); }
 .fc { display: grid; gap: 6px; }
 .find .fc { flex: 1; align-content: space-evenly; }
@@ -506,6 +507,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     return {}; };
   const FULL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // feb–nov, meses completos
   const avgM = (arr) => { const v = FULL.map((i) => arr && arr[i]).filter((x) => x); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  const CURM = (() => { const m = +D.hasta.slice(5, 7) - 1, d = +D.hasta.slice(8); return d < new Date(+D.hasta.slice(0, 4), m + 1, 0).getDate() ? m : -1; })(), CURL = (i) => i === CURM ? ' (en curso, al ' + (+D.hasta.slice(8)) + ' ' + MES[i].toLowerCase() + ')' : '';
   const peak = (arr) => { let m = -1, b = 0; (arr || []).slice(0, 11).forEach((v, i) => { if (v > b) { b = v; m = i; } }); return [m, b]; };
   const img = (u, alt = '') => u ? `<img src="${u}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '';
   window.__nx = (el) => { const l = (el.dataset.alt || '').split('|').filter(Boolean); if (l.length) { el.src = l.shift(); el.dataset.alt = l.join('|'); } else el.style.visibility = 'hidden'; };
@@ -600,14 +602,14 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const drawObj = () => { const cs = cSel === 'ALL' ? null : cSel;
     $('obj-note').textContent = cs ? `${CN[cs]} · ${F.usd(T(cs).cost)} invertidos` : `Los tres países · ${F.usd(G.cost)} invertidos`;
     $('objs').innerHTML = O.map((o) => { const t = T(cs, o), [h, ks] = KP[o](t, cs, o), sh = t.cost / T(cs).cost;
-      const RR = R(cs, o), rr = (RR.reach || []).slice(0, 11), mx = Math.max(1, ...rr.filter(Boolean)), [pk, pv] = peak(rr);
+      const RR = R(cs, o), rr = (RR.reach || []).slice(0, 12), mx = Math.max(1, ...rr.filter(Boolean)), [pk, pv] = peak(rr);
       const share = cs ? '' : `<div><div class="mini-t">Participación por país</div><div class="bar100" style="height:24px;margin-top:6px">${C.map((c) => { const k = { RCH: 'imp', ENG: 'eng', TRF: 'ig', LKS: 'lks' }[o], v = T(c, o)[k] / t[k]; return `<div style="--c:${CC[c]};flex-basis:${v * 100}%">${c} ${F.pct(v, 0)}</div>`; }).join('')}</div></div>`;
-      const mini = `<div class="mini-w" data-o="${o}"><div class="mini-t">Alcance mensual${cs ? '' : ' de la región'} (ene–nov)</div><div class="mini">${rr.map((v, i) => `<div data-k="${i}" class="${i === pk ? 'sel' : ''}" style="height:${v ? Math.max(3, v / mx * 100) : 0}%"></div>`).join('')}</div><div class="mini-x">${MES.slice(0, 11).map((m) => `<span>${m[0]}</span>`).join('')}</div><div class="mini-v">${pk >= 0 ? `<b>${MESL[pk]}</b> · ${F.int(pv)} de alcance · mes más alto` : 'Sin pauta'}</div></div>`;
+      const mini = `<div class="mini-w" data-o="${o}"><div class="mini-t">Alcance mensual${cs ? '' : ' de la región'} (ene–dic)</div><div class="mini">${rr.map((v, i) => `<div data-k="${i}" class="${i === pk ? 'sel' : ''}${i === CURM ? ' cur' : ''}" style="height:${v ? Math.max(3, v / mx * 100) : 0}%"></div>`).join('')}</div><div class="mini-x">${MES.map((m) => `<span>${m[0]}</span>`).join('')}</div><div class="mini-v">${pk >= 0 ? `<b>${MESL[pk]}</b> · ${F.int(pv)} de alcance · mes más alto` : 'Sin pauta'}</div></div>`;
       return `<div class="obj" style="--c:${OC[o]}"><div class="obj-h"><div><h3>${ON[o]}</h3><small>${F.pct(sh)} de la inversión</small></div><em>${o}</em></div>
         <div class="obj-hero"><small>${h[0]}</small><b class="num">${h[1]}</b><small style="text-transform:none;letter-spacing:0">${h[2]}</small></div>
         <div class="obj-k">${ks.map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('')}</div>${mini}${share}</div>`; }).join('');
     $('objs').querySelectorAll('.mini-w').forEach((el) => { const RR = R(cs, el.dataset.o), rr = RR.reach || [], fq = RR.freq || [];
-      barPick(el, (i) => rr[i] ? `<b>${MESL[i]}</b> · ${F.int(rr[i])} de alcance · frecuencia ${fq[i] ? nf(2).format(fq[i]) : '—'}` : `<b>${MESL[i]}</b> · sin pauta`); });
+      barPick(el, (i) => rr[i] ? `<b>${MESL[i]}${CURL(i)}</b> · ${F.int(rr[i])} de alcance · frecuencia ${fq[i] ? nf(2).format(fq[i]) : '—'}` : `<b>${MESL[i]}</b> · sin pauta`); });
     $('seg-c').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cSel)); };
   $('seg-c').innerHTML = [['ALL', 'Los tres países'], ...C.map((c) => [c, CN[c]])].map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join('');
   $('seg-c').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cSel = b.dataset.c; drawObj(); });
@@ -671,8 +673,8 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const OM = D.OBJ_M, MI = [...Array(11).keys()];
   const kpiM = { RCH: (t) => t.imp ? t.cost / t.imp * 1000 : 0, ENG: (t) => t.imp ? t.eng / t.imp : 0, TRF: (t) => t.ig ? t.cost / t.ig : 0, LKS: (t) => t.lks ? t.cost / t.lks : 0 };
   const bestM = (o, hi, src = OM[o]) => { let b = -1, bv = hi ? -1 : 1e9; MI.forEach((i) => { const t = src[i]; if (!t || !t.cost) return; const v = kpiM[o](t); if (hi ? v > bv : v > 0 && v < bv) { bv = v; b = i; } }); return [b, bv]; };
-  const fm = (o, hi, fmt, lab, c = '') => { const src = c ? D.OBJ_MC[c + '|' + o] : OM[o], vals = MI.map((i) => src[i] && src[i].cost ? kpiM[o](src[i]) : 0), mx = Math.max(...vals), [b] = bestM(o, hi, src);
-    return `<div><div class="mini-t">${lab}</div><div class="fm" data-o="${o}" data-c="${c}">${vals.map((v, i) => `<div data-k="${i}" class="${i === b ? 'hi' : ''}" style="height:${v ? Math.max(4, v / mx * 100) : 0}%"></div>`).join('')}</div><div class="fm-x">${MES.slice(0, 11).map((m) => `<span>${m[0]}</span>`).join('')}</div><div class="mini-v"></div></div>`; };
+  const fm = (o, hi, fmt, lab, c = '') => { const src = c ? D.OBJ_MC[c + '|' + o] : OM[o], vals = MES.map((_, i) => src[i] && src[i].cost ? kpiM[o](src[i]) : 0), mx = Math.max(...vals), [b] = bestM(o, hi, src);
+    return `<div><div class="mini-t">${lab}</div><div class="fm" data-o="${o}" data-c="${c}">${vals.map((v, i) => `<div data-k="${i}" class="${i === b ? 'hi' : ''}${i === CURM ? ' cur' : ''}" style="height:${v ? Math.max(4, v / mx * 100) : 0}%"></div>`).join('')}</div><div class="fm-x">${MES.map((m) => `<span>${m[0]}</span>`).join('')}</div><div class="mini-v"></div></div>`; };
   const tR = T('ALL', 'RCH'), tT = T('ALL', 'TRF'), tL = T('ALL', 'LKS'), shI = (o) => T('ALL', o).cost / G.cost;
   const [bE, vE] = bestM('ENG', true), [bT, vT] = bestM('TRF'), [bL, vL] = bestM('LKS'), [bR, vR] = bestM('RCH');
   const vidMonths = MI.filter((i) => OM.ENG[i].imp && OM.ENG[i].vid / OM.ENG[i].imp > .6), vidEng = vidMonths.reduce((a, i) => a + OM.ENG[i].eng, 0) / vidMonths.reduce((a, i) => a + OM.ENG[i].imp, 0);
@@ -711,7 +713,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const drawFind = () => { const L2 = fSel === 'ALL' ? FIND : cFind(fSel);
     $('finds').innerHTML = L2.map((f) => `<div class="find" style="--c:${OC[f[0]]}"><div class="find-h"><span style="background:${OC[f[0]]};color:#1a0d0c;width:auto;padding:0 9px;font-size:12px">${f[0]}</span><h3>${f[1]}${fSel === 'ALL' ? '' : ' · ' + CN[fSel]}</h3><em>${f[2]}</em></div><p>${f[3]}</p><div class="find-k">${f[4].map((k) => `<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('')}</div>${f[5]}${cmpC(f[0])}<p class="op"><b>Oportunidad:</b> ${f[6]}</p></div>`).join('');
     $('finds').querySelectorAll('.fm').forEach((el) => { const o0 = el.dataset.o, c0 = el.dataset.c, src = c0 ? D.OBJ_MC[c0 + '|' + o0] : OM[o0];
-      const tx = (i) => { const t = src[i]; return t && t.cost ? `<b>${MESL[i]}</b> · ${KF[o0](kpiM[o0](t))} · inversión ${F.usd0(t.cost)}` : `<b>${MESL[i]}</b> · sin pauta`; };
+      const tx = (i) => { const t = src[i]; return t && t.cost ? `<b>${MESL[i]}${CURL(i)}</b> · ${KF[o0](kpiM[o0](t))} · inversión ${F.usd0(t.cost)}` : `<b>${MESL[i]}</b> · sin pauta`; };
       barPick(el.parentElement, tx); const hi = el.querySelector('.hi'); if (hi) el.parentElement.querySelector('.mini-v').innerHTML = tx(+hi.dataset.k) + ' · mejor mes'; });
     $('seg-f').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === fSel)); };
   $('seg-f').innerHTML = [['ALL', 'Global'], ...C.map((c) => [c, CN[c]])].map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join('');
