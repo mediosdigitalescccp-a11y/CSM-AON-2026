@@ -64,6 +64,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .tile small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .tile > b { display: block; font-size: 25px; font-weight: 900; margin-top: 4px; }
 .tile span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.tile span.iva { font-size: 10.5px; letter-spacing: .02em; opacity: .8; margin-top: 2px; }
 .tile span b { display: inline; font-size: inherit; font-weight: 800; margin: 0; color: var(--fg, #fff); }
 
 .sec { display: flex; align-items: center; gap: 12px; margin: 38px 0 14px; color: #fff; scroll-margin-top: 64px; }
@@ -854,7 +855,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       <div class="mo-ph">${(c.us ? imgF(c.us, '') : img(c.u, '')).replace('<img ', '<img class="bg" aria-hidden="true" ')}${c.us ? imgF(c.us, c.n) : img(c.u, c.n)}<small class="mo-cre">${c.n}</small></div><div class="mo-tag"><b>${MESL[i]} 2027</b><span>${m[6] ? 'Rotación de pieza' : 'Contenido de marca'}</span></div>
       <div class="mo-in">
         <div class="mo-top">${miniCal(i, m[1])}<div class="mo-f"><h3>${m[0]}</h3><div class="evs"><div class="ev ef"><small>Enfoque comercial</small><b>${EF[i]}</b></div>${m[1].map((e) => `<div class="ev" style="--c:${EVC[e[0]]}">${e[1].length ? `<b>${e[1].length > 2 ? e[1][0] + '–' + e[1][e[1].length - 1] : e[1].join(' y ')}</b> · ` : ''}${e[2]}</div>`).join('')}</div></div></div>
-        <div class="mo-inv"><div><small>Inversión 2027</small><b class="num">${F.usd0(MT27[i])}</b><span>${dif >= 0 ? '+' : ''}${F.pct(dif)} vs. 2026</span></div><div class="mo-obj">${m[5].map((o) => `<span style="--c:${OC[o]}">${ON[o]}</span>`).join('')}</div></div>
+        <div class="mo-inv"><div><small>Inversión 2027</small><b class="num">${F.usd0(MT27[i])}</b><span>${dif >= 0 ? '+' : ''}${F.pct(dif)} vs. 2026 · con comisión, sin IVA</span></div><div class="mo-obj">${m[5].map((o) => `<span style="--c:${OC[o]}">${ON[o]}</span>`).join('')}</div></div>
         <div class="mo-q"><small>¿Por qué?</small><p>${m[3]}</p></div>
         <div class="mo-q"><small>¿Para qué?</small><p>${m[4]}</p></div>
       </div></article>`; }).join('');
@@ -900,7 +901,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       $('pco-sub').textContent = `Porcentaje de la inversión de cada país por plataforma y objetivo. 2026 según el Planning de medios, que distribuye ${F.usd0(P26N)} sin comisión (la diferencia con lo aprobado corresponde a la inversión activa en diciembre); 2027 según la propuesta. Montos al pie sin comisión (s/c).`; }
     $('chg').innerHTML = CH.map((x) => `<div style="--c:${x[0]}"><span>${x[1]}</span><p style="margin:0">${x[2]}</p></div>`).join(''); }
   $('plan-top').innerHTML = [['Inversión 2027 propuesta', F.usd(tot27), `${tot27 >= tot26 ? '+' : ''}${F.pct(tot27 / tot26 - 1)} vs. aprobado 2026 (${F.usd(tot26)})`, 'var(--gold)'], ...O.map((o) => [ON[o], F.usd(OBJ27[o]), `${F.pct(S27[o], 0)} del total · ${F.pct(S26P[o], 0)} en 2026`, OC[o]])]
-    .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span></div>`).join('');
+    .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span><span class="iva">Con comisión · no incluye IVA</span></div>`).join('');
   { const mt = MES.map((_, i) => Object.fromEntries(O.map((o) => [o, sum(C.map((c) => PL[c][i][o]))]))), mtt = mt.map((m) => sum(O.map((o) => m[o]))), mx = Math.max(...mtt);
     $('stk').innerHTML = mt.map((m, i) => `<div class="col" data-k="${i}" style="height:${mtt[i] / mx * 100}%">${O.map((o) => `<div style="--c:${OC[o]};flex:${m[o]}"></div>`).join('')}</div>`).join('');
     $('stk-v').innerHTML = mtt.map((v) => `<span>${F.m(v).replace(' K', 'K')}</span>`).join('');
