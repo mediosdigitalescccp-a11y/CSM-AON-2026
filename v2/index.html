@@ -314,6 +314,16 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cov-o .bar i { display: block; height: 100%; background: var(--c); border-radius: 99px; }
 .cov-o b { text-align: right; font-weight: 800; color: #fff; }
 .cov-o small { color: rgba(255,255,255,.8); }
+.cov-pend { padding: 14px; border-radius: 10px; background: rgba(255,255,255,.05); color: var(--muted); font-size: 12px; text-align: center; }
+.cov-r { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 11.5px; }
+.cov-rl { display: flex; flex-direction: column; min-width: 0; }
+.cov-rl small { color: rgba(255,255,255,.85); font-size: 11.5px; }
+.cov-rl span { color: var(--muted); font-size: 10px; }
+.cov-r .bar { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+.cov-r .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); border-radius: 99px; }
+.cov-r .bar i.pk { opacity: .3; }
+.cov-r b { text-align: right; font-weight: 800; color: #fff; }
+.cov-r.na b { color: var(--muted); font-size: 10px; font-weight: 600; }
 .cov-n { font-size: 10.5px; color: var(--muted); margin-top: 10px; text-align: justify; }
 @media (max-width: 1100px) { .din { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cov { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .din { grid-template-columns: minmax(0, 1fr); } }
@@ -479,7 +489,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <div class="card"><h3>Interacciones por mes y su detonante</h3><p class="sub">Interacciones de cada mes en Meta y el contenido o la fecha que explica cada pico. Diciembre está en curso.</p><div class="dkeys" id="din-keys"></div><div class="chart" id="ch-din" data-sc></div></div>
 <div class="din" id="din"></div>
 
-<section class="sec" id="cobertura"><i>03</i><h2>Eficiencia de cobertura</h2><span class="sec-line"></span><p>De los usuarios de Facebook de cada país, a cuántos llegó la pauta cada mes.</p></section>
+<section class="sec" id="cobertura"><i>03</i><h2>Eficiencia de cobertura</h2><span class="sec-line"></span><p>Del público de intereses de cada campaña, a cuántos usuarios llegó la pauta cada mes.</p></section>
 <div class="cov" id="cov"></div>
 <p class="cov-n" id="cov-n"></p>
 
@@ -1005,16 +1015,19 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Interacciones por mes">${sv}</svg>`; bindTips(box, tips); }
 
   // Eficiencia de cobertura: universo de usuarios de Facebook por país
-  { const UNI = { GT: 11370400, CR: 4691800, NI: 4906000 };
-    $('cov').innerHTML = C.map((c) => { const rr = R(c).reach || [], av = avgM(rr), [pk, pv] = peak(rr), u = UNI[c];
-      const ob = O.map((o) => [o, avgM(R(c, o).reach)]);
-      return `<div class="card" style="--c:${CC[c]}"><div class="cov-h"><span>${c}</span><div><h3>${CN[c]}</h3><div class="cov-u">Universo: <b>${F.m(u)}</b> de usuarios de Facebook</div></div></div>
-        <div class="cov-big"><b class="num">${F.pct(av / u, 0)}</b><small>del universo alcanzado en promedio cada mes<br><b style="color:#fff">${F.int(av)}</b> usuarios al mes</small></div>
-        <div class="cov-bar"><i style="width:${pv / u * 100}%"></i><u style="width:${av / u * 100}%"></u><em>${F.m(u)}</em></div>
-        <div class="cov-lg"><span>Promedio mensual ${F.pct(av / u, 0)}</span><span class="lt">Mes más alto: ${MESL[pk].toLowerCase()}, ${F.pct(pv / u, 0)} (${F.m(pv)})</span></div>
-        <div class="mini-t" style="margin-top:4px">Cobertura mensual promedio por objetivo</div>
-        <div class="cov-o">${ob.map(([o, v]) => `<div style="--c:${OC[o]}"><small>${ON[o]}</small><div class="bar"><i style="width:${Math.min(100, v / u * 100 / .2)}%"></i></div><b class="num">${F.pct(v / u)}</b></div>`).join('')}</div></div>`; }).join('');
-    $('cov-n').innerHTML = `Cobertura = alcance mensual de Meta ÷ usuarios de Facebook del país. El alcance no se suma entre meses ni entre objetivos; se usa el promedio de los meses completos (febrero a noviembre). Barras por objetivo en escala de 0% a 20%. Universo: NapoleonCat, usuarios de Facebook a septiembre de 2026 (Nicaragua a agosto de 2026).`; }
+  { // Público estimado por Meta para la segmentación por intereses de cada campaña [mín, máx]
+    const AUD = { NI: { RCH: [2500000, 2900000], TRF: [920600, 1100000], LKS: [1800000, 2100000] }, CR: {}, GT: {} };
+    const mid = (r) => (r[0] + r[1]) / 2, rg = (r) => `${F.m(r[0])} – ${F.m(r[1])}`;
+    $('cov').innerHTML = C.map((c) => { const A = AUD[c], ra = A.RCH, rr = R(c, 'RCH').reach || [], av = avgM(rr), [pk, pv] = peak(rr);
+      const big = ra ? `<div class="cov-big"><b class="num">${F.pct(av / mid(ra), 0)}</b><small>del público de intereses alcanzado en promedio cada mes con la campaña de alcance<br><b style="color:#fff">${F.int(av)}</b> usuarios al mes</small></div>
+        <div class="cov-bar"><i style="width:${Math.min(100, pv / mid(ra) * 100)}%"></i><u style="width:${av / mid(ra) * 100}%"></u><em>${rg(ra)}</em></div>
+        <div class="cov-lg"><span>Promedio mensual ${F.pct(av / mid(ra), 0)}</span><span class="lt">Mes más alto: ${MESL[pk].toLowerCase()}, ${F.pct(pv / mid(ra), 0)} (${F.m(pv)})</span></div>`
+        : `<div class="cov-pend">Tamaño de público por confirmar</div>`;
+      const rows = O.map((o) => { const r = A[o], v = avgM(R(c, o).reach), [, pvo] = peak(R(c, o).reach || []);
+        return `<div class="cov-r${r ? '' : ' na'}" style="--c:${OC[o]}"><div class="cov-rl"><small>${ON[o]}</small><span>${r ? 'Público ' + rg(r) + ' · ' : ''}${F.int(v)} al mes</span></div><div class="bar"><i class="pk" style="width:${r ? Math.min(100, pvo / mid(r) * 100 / .5) : 0}%"></i><i style="width:${r ? Math.min(100, v / mid(r) * 100 / .5) : 0}%"></i></div><b class="num">${r ? F.pct(v / mid(r)) : 'Pendiente'}</b></div>`; }).join('');
+      return `<div class="card" style="--c:${CC[c]}"><div class="cov-h"><span>${c}</span><div><h3>${CN[c]}</h3><div class="cov-u">Público por intereses estimado por Meta en cada campaña</div></div></div>${big}
+        <div class="mini-t" style="margin-top:4px">Cobertura mensual promedio por objetivo</div><div class="cov-o">${rows}</div></div>`; }).join('');
+    $('cov-n').innerHTML = `Cobertura = alcance mensual promedio de cada campaña ÷ tamaño de público estimado por Meta para su segmentación por intereses (punto medio del rango). Intereses: asado, video viral, parrilla, supermercado, carne, steakhouse, tienda de comestibles, hipermercado, recetas, gastronomía, parrillada, restaurantes, foodie y eventos en vivo. El alcance no se suma entre meses ni entre objetivos; se usa el promedio de los meses completos (febrero a noviembre). Barras por objetivo en escala de 0% a 50%; el tono claro marca el mes más alto.`; }
   // Nav activo
   { const fb = document.getElementById('fs-btn'), el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, ex = document.exitFullscreen || document.webkitExitFullscreen, cur = () => document.fullscreenElement || document.webkitFullscreenElement;
     if (req) { fb.hidden = false;
