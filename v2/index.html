@@ -1016,7 +1016,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Eficiencia de cobertura: universo de usuarios de Facebook por país
   { // Público estimado por Meta para la segmentación por intereses de cada campaña [mín, máx]
-    const UNI = { GT: 11370400, CR: 4691800, NI: 4906000 }, AUD = { NI: { RCH: [2500000, 2900000], TRF: [920600, 1100000], LKS: [1800000, 2100000] }, CR: {}, GT: {} };
+    const UNI = { GT: 11370400, CR: 4691800, NI: 4906000 }, AUD = { NI: { RCH: [2500000, 2900000], TRF: [920600, 1100000], LKS: [1800000, 2100000] }, CR: { RCH: [2900000, 3400000], TRF: [1800000, 2100000], LKS: [2500000, 2900000] }, GT: {} };
     C.forEach((c) => { AUD[c].ENG = [UNI[c], UNI[c], 'open']; }); // Interacción: público abierto, sin intereses
     const mid = (r) => (r[0] + r[1]) / 2, rg = (r) => r[2] === 'open' ? `abierto (${F.m(r[0])} en Facebook)` : `${F.m(r[0])} – ${F.m(r[1])}`;
     $('cov').innerHTML = C.map((c) => { const A = AUD[c], ra = A.RCH, rr = R(c, 'RCH').reach || [], av = avgM(rr), [pk, pv] = peak(rr);
