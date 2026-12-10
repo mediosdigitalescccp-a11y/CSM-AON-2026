@@ -553,7 +553,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s7"><h3>Comparativo de inversión 2026 vs. 2027</h3><p class="sub">Presupuesto aprobado 2026 frente a la propuesta 2027, en USD con comisión. La distribución 2026 por plataforma y objetivo sale del Planning de medios 2026.</p><div class="tbl-wrap"><table class="tbl" id="tbl-cmp" style="min-width:560px"></table></div></div>
   <div class="card s5"><h3>Qué cambia en 2027</h3><p class="sub">Lo que hace diferente a la inversión 2027 frente a 2026.</p><div class="chg-l" id="chg"></div></div>
   <div class="card s12"><h3>Distribución por país y objetivo: 2026 vs. 2027</h3><p class="sub" id="pco-sub"></p><div class="tbl-wrap"><table class="tbl" id="tbl-pco" style="min-width:820px"></table></div></div>
-  <div class="card s12"><h3>Tráfico al perfil de IG y me gusta a FB: validación con datos 2026</h3><p class="sub">Costo por resultado de cada mes de 2026 (USD con comisión). Resaltados, los meses que se pautan en 2027: los seis de menor costo en Costa Rica y Guatemala, y los dos de menor costo del primer semestre en Nicaragua.</p><div class="tbl-wrap"><table class="tbl vtl" id="tbl-val" style="min-width:860px"></table></div><div class="val-l" id="val-l"></div></div>
+  <div class="card s12"><h3>Tráfico al perfil de IG y me gusta a FB: validación con datos 2026</h3><p class="sub">Costo por resultado de cada mes de 2026 (USD con comisión). Resaltados, los meses que se pautan en 2027.</p><div class="tbl-wrap"><table class="tbl vtl" id="tbl-val" style="min-width:860px"></table></div><div class="val-l" id="val-l"></div></div>
 </div>
 <div class="grid" style="margin-top:var(--gap)">
   <div class="card s8"><h3>Inversión mensual 2027 por objetivo</h3><p class="sub">Montos mensuales de los tres países juntos; los meses con fechas especiales reciben más inversión.</p><div class="keys"><span style="--c:var(--rch)">Alcance</span><span style="--c:var(--eng)">Interacción</span><span style="--c:var(--trf)">Tráfico al perfil de IG</span><span style="--c:var(--lks)">Me gusta a la página de FB</span></div><div class="stack-v" id="stk-v"></div><div class="stack" id="stk"></div><div class="stack-x" id="stk-x"></div></div>
@@ -827,16 +827,18 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
   // Plan 2027 por país, objetivo y plataforma, según los resultados de 2026. TikTok desde julio 2027; mínimo de $500 con comisión ($400 sin comisión) por objetivo y plataforma cada mes
   const B27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
-  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 600, XRCH = { GT: 300 }, best6 = (c, o) => (D.OBJ_MC[c + '|' + o] || []).map((m, i) => [i, m && m.cost && (o === 'TRF' ? m.ig : m.lks) ? m.cost / (o === 'TRF' ? m.ig : m.lks) : Infinity]).filter((x) => x[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, 6).map((x) => x[0]).sort((a, b) => a - b);
+  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 500, TTX = 100, XRCH = { CR: 250, GT: 550 }, best6 = (c, o) => (D.OBJ_MC[c + '|' + o] || []).map((m, i) => [i, m && m.cost && (o === 'TRF' ? m.ig : m.lks) ? m.cost / (o === 'TRF' ? m.ig : m.lks) : Infinity]).filter((x) => x[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, 6).map((x) => x[0]).sort((a, b) => a - b);
   const NITRF = (D.OBJ_MC['NI|TRF'] || []).map((m, i) => [i, m && m.cost && m.ig ? m.cost / m.ig : Infinity]).filter((x) => x[1] < Infinity && x[0] < 6).sort((a, b) => a[1] - b[1]).slice(0, 2).map((x) => x[0]).sort((a, b) => a - b);
-  const TRFM = Object.fromEntries(C.map((c) => [c, best6(c, 'TRF')])), LKSM = Object.fromEntries(C.map((c) => [c, best6(c, 'LKS')])); TRFM.NI = NITRF;
+  // Meses definidos por el cliente (0 = enero)
+  const TRFM = { NI: [2, 4, 5, 8], CR: [2, 5, 8], GT: [2, 4, 5, 8] }, LKSM = { NI: [7], CR: [1, 4, 7], GT: [1, 7] };
+  const ML_ = (a) => { const n = a.map((i) => MESL[i].toLowerCase()); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; };
   const q10 = (v) => Math.round(v / 10) * 10, fl = (v) => v > 0 ? Math.max(MIN27, q10(v)) : 0, sm = (a) => a.reduce((x, y) => x + y, 0);
   const ML = {}, TTM = {}, PL = {}, P27 = {};
   C.forEach((c) => { ML[c] = []; TTM[c] = []; PL[c] = []; P27[c] = [];
     B27[c].forEach((v, i) => { const h2 = i >= TT0, r = v * SH27[c].RCH, e = v * SH27[c].ENG;
       const tr = r * TTS.RCH, te = e * TTS.ENG, tt = h2 ? TTMIN : 0, t = { R: tt, E: 0 };
-      const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r) + (XRCH[c] || 0), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: TRFM[c].includes(i) ? fl(v * SH27[c].TRF) : 0, LKS: LKSM[c].includes(i) ? fl(v * SH27[c].LKS) : 0 };
-      if (c === 'NI' && NITRF.includes(i)) { const rr = m.RCH - MIN27, re = m.ENG - MIN27, tr = q10(MIN27 * rr / (rr + re)); m.RCH -= tr; m.ENG -= MIN27 - tr; m.TRF = MIN27; }
+      const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r) + (XRCH[c] || 0) + (h2 ? TTX : 0), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: TRFM[c].includes(i) ? fl(v * SH27[c].TRF) : 0, LKS: LKSM[c].includes(i) ? fl(v * SH27[c].LKS) : 0 };
+      if (c === 'NI') { ['TRF', 'LKS'].forEach((o) => { if (!(o === 'TRF' ? TRFM : LKSM).NI.includes(i)) return; const rr = Math.max(0, m.RCH - MIN27), re = Math.max(0, m.ENG - MIN27), take = Math.min(MIN27, rr + re), tr = rr + re ? q10(take * rr / (rr + re)) : 0; m.RCH -= tr; m.ENG -= q10(take) - tr; m[o] = MIN27; }); }
       ML[c].push(m); TTM[c].push(t); PL[c].push({ RCH: m.RCH + t.R, ENG: m.ENG + t.E, TRF: m.TRF, LKS: m.LKS }); P27[c].push(m.RCH + m.ENG + m.TRF + m.LKS + t.R + t.E); }); });
   const MT27 = MES.map((_, i) => sm(C.map((c) => P27[c][i])));
   const B26 = MES.map((_, i) => C.reduce((a, c) => a + D.BUD[c][i], 0));
@@ -849,16 +851,16 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       'Presentar los preformados y cubitos precortados como la solución práctica para loncheras y comidas entre semana.', ['RCH', 'ENG'], false],
     ['San Valentín', [['all', [14], 'Celebración en familia']], 'PPV_BOOST_CONTENIDO_RIBEYE_MDS_IG',
       `Es la primera fecha de celebración del año en los tres países y se vive cada vez más en casa. Febrero de 2026 tuvo un alcance de <b>${rM(1)}</b>, uno de los meses con mayor audiencia.`,
-      'Posicionar los cortes premium (ribeye y tomahawk) como la opción para las cenas en familia, con recetas en video.', ['ENG', 'RCH'], true],
+      'Posicionar los cortes premium (ribeye y tomahawk) como la opción para las cenas en familia, con recetas en video.', ['ENG', 'RCH', 'LKS'], true],
     ['Verano y Semana Santa', [['all', [21, 22, 23, 24, 25, 26, 27, 28], 'Semana Santa: vacaciones del 21 al 28'], ['all', [], 'Brand Tracker · ola 1']], 'PPV_ASADO_TIRA',
       `Inician las vacaciones y las reuniones al aire libre. Marzo de 2026 fue uno de los meses de mayor alcance (<b>${rM(2)}</b>), y el asado de tira sumó <b>${F.m((pick('PPV_ASADO_TIRA') || {}).imp || 0)} de impresiones</b> en el año.`,
-      'Instalar la temporada de parrilla y levantar la línea base del Brand Tracker: conocimiento, preferencia y percepción de calidad.', ['RCH'], false],
+      'Instalar la temporada de parrilla y levantar la línea base del Brand Tracker: conocimiento, preferencia y percepción de calidad.', ['RCH', 'TRF'], false],
     ['Temporada de parrilla', [['all', [], 'Reuniones familiares de verano']], 'PPL_BOOST_FB_ARRACHERA',
       `El verano continúa y la parrilla sigue presente en los fines de semana. La arrachera fue uno de los cortes con más impresiones de 2026 (<b>${F.m((pick('PPL_BOOST_FB_ARRACHERA') || {}).imp || 0)}</b>).`,
       'Mantener la parrilla en la conversación con cortes para asar y llevar las Tortas a las reuniones familiares, con tips de preparación en video.', ['ENG'], false],
     ['Día de la Madre', [['all', [1], 'Día del Trabajo: asados en casa'], ['GT', [10], 'Día de la Madre en Guatemala'], ['NI', [30], 'Día de la Madre en Nicaragua']], 'PPV_PORTER_HOUSE',
       `Dos países celebran a mamá en mayo, además del feriado del 1 de mayo. En mayo de 2026 el tráfico al perfil de IG logró uno de sus mejores costos: <b>${F.usd(ccr('TRF', 4))} por visita</b>.`,
-      'Rotar piezas para mamá en Guatemala y Nicaragua, y llevar visitas al perfil con recetas para celebrar en familia.', ['TRF', 'ENG'], true],
+      'Rotar piezas para mamá en Guatemala y Nicaragua, y llevar visitas al perfil con recetas para celebrar en familia.', ['TRF', 'ENG', 'LKS'], true],
     ['Día del Padre', [['GT', [17], 'Guatemala'], ['CR', [20], 'Costa Rica (tercer domingo)'], ['NI', [23], 'Nicaragua']], 'PPL_TOMAHAWK_STEAK',
       `Es la fecha más ligada a la parrilla y a los cortes premium en los tres países. En junio de 2026 el tráfico al perfil logró su mejor costo del año: <b>${F.usd(ccr('TRF', 5))} por visita</b>.`,
       'Ser la marca de la parrilla de papá: cortes premium, contenido del chef y retos con creadores en TikTok.', ['ENG', 'TRF'], true],
@@ -870,7 +872,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       'Impulsar cortes con hueso para las fiestas agostinas en Nicaragua, celebrar a mamá en Costa Rica con cortes premium de la línea Gold y sumar comunidad en Costa Rica y Guatemala con contenido en video.', ['LKS', 'ENG'], true],
     ['Fiestas patrias', [['NI', [14, 15], 'Nicaragua: 14 y 15'], ['all', [15], 'Guatemala y Costa Rica: 15'], ['all', [], 'Brand Tracker · ola 2']], 'BOOST_BRISKET_2SEP',
       `Los asados familiares de las fiestas patrias reúnen a los tres países. En septiembre de 2026 la pieza de brisket sumó <b>${F.m((pick('BOOST_BRISKET_2SEP') || {}).imp || 0)} de impresiones</b>.`,
-      'Conectar la marca con la tradición y medir el avance de conocimiento, preferencia y calidad con la segunda ola del Brand Tracker.', ['RCH', 'ENG'], true],
+      'Conectar la marca con la tradición y medir el avance de conocimiento, preferencia y calidad con la segunda ola del Brand Tracker.', ['RCH', 'ENG', 'TRF'], true],
     ['Burger Week y temporada de lluvias', [['all', [], 'Burger Week'], ['all', [], 'Temporada de lluvias: caldos, birria y cola de res en casa']], 'PPV_BOWL_BIRRIA',
       `Con las lluvias se cocina más en casa: caldos, birria y cola de res. Octubre de 2026 tuvo el <b>ER más alto del año en interacción (${F.pct(ccr('ENG', 9))})</b>, con piezas del chef y de cortes Gold.`,
       `Burger Week es un contenido relevante para la marca: en 2026 solo se impulsó con boost y logró un ER de <b>${F.pct(D.DIN.grp.BURGERW[9][1] / Math.max(1, D.DIN.grp.BURGERW[9][0]))}</b>. Para 2027, validar la participación de la marca y producir piezas propias para pauta en Meta y TikTok.`, ['ENG', 'RCH'], false],
@@ -922,10 +924,10 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     $('tbl-cmp').innerHTML = h + '</tbody>';
     const CH = [['var(--gold)', '$', `<b>+${F.pct(tot27 / tot26 - 1)} vs. 2026:</b> ${F.usd0(tot27)} con comisión y ${F.usd0(tot27 * .8)} sin comisión, sin IVA.`],
       ['var(--gold)', '↑', `<b>Mínimo por objetivo:</b> cada objetivo activo en Meta recibe al menos ${F.usd0(MIN27)} con comisión (${F.usd0(MIN27 * .8)} sin comisión) al mes, y TikTok ${F.usd0(TTMIN)} con comisión por país al mes.`],
-      ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre, solo en alcance (views); de enero a junio todo va a Meta.`],
-      ['var(--ni)', 'NI', `<b>Nicaragua:</b> alcance e interacción, más visitas a IG en ${NITRF.map((i) => MESL[i].toLowerCase()).join(' y ')}. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}) y su comunidad ya está consolidada.`],
-      ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}; Guatemala suma ${F.usd0(XRCH.GT)} al mes en alcance por ser el mercado con menor cobertura.`],
-      ['var(--trf)', 'IG', '<b>Tráfico y me gusta en sus meses de menor costo de 2026</b> en Costa Rica y Guatemala; noviembre y diciembre van a alcance e interacción.'],
+      ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre, solo en alcance (views), con ${F.usd0(TTMIN)} por país al mes; los ${F.usd0(TTX)} restantes por país pasan a alcance de Meta.`],
+      ['var(--ni)', 'NI', `<b>Nicaragua:</b> alcance con beneficios y catálogo de productos, e interacción; visitas a IG en ${ML_(TRFM.NI)} y me gusta en ${ML_(LKSM.NI)}. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}).`],
+      ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}; los recursos que liberan tráfico y me gusta pasan a alcance (${F.usd0(XRCH.CR)} al mes en Costa Rica y ${F.usd0(XRCH.GT)} en Guatemala, el mercado con menor cobertura).`],
+      ['var(--trf)', 'IG', `<b>Tráfico al perfil de IG</b> en marzo, junio y septiembre en los tres países, y mayo en Nicaragua y Guatemala. <b>Me gusta</b> en febrero (CR y GT), mayo (CR) y agosto (los tres).`],
       ['var(--gt)', 'BT', '<b>Brand Tracker:</b> dos olas al año, cotizadas aparte.']];
     { const rowsP = [['Meta · Alcance', 'RCH'], ['TikTok (2027: alcance)', 'TTR'], ['Meta · Interacción', 'ENG'], ['Meta · Tráfico al perfil de IG', 'TRF'], ['Meta · Me gusta a la página de FB', 'LKS']];
       const OBc = (c) => Object.fromEntries(O.map((o) => [o, sum(PL[c].map((m) => m[o]))])), r10b = (v) => Math.round(v / 10) * 10;
@@ -986,16 +988,16 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       h3 += gtRows(MES.map((_, i) => sum(C.map((c) => sum(O.map((o) => MO[c][o][i]))))), ' Meta', false);
       $('tbl-mo').innerHTML = h3 + '</tbody>'; }
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">TikTok alcance ${F.usd0(PC[c].RCH.TikTok)}</b></span>`).join(''); }
-  { const MV = MES.slice(1), rowV = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || [], on = (o === 'TRF' ? TRFM : LKSM)[c], act = SH27[c][o] > 0 || (c === 'NI' && o === 'TRF');
+  { const MV = MES.slice(1), rowV = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || [], on = (o === 'TRF' ? TRFM : LKSM)[c], act = on.length > 0;
       return `<tr><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td>${MV.map((_, k) => { const i = k + 1, m = a[i], n = m && (o === 'TRF' ? m.ig : m.lks), v = m && m.cost && n ? m.cost / n : null, hi = act && on.includes(i);
         return `<td class="num ${hi ? 'on' : 'off'}" style="--c:${OC[o]}">${v == null ? '—' : F.usd(v)}</td>`; }).join('')}<td class="num">${act ? on.map((i) => MES[i]).join(', ') : 'Sin pauta'}</td></tr>`; };
     let h = `<thead><tr><th>País</th>${MV.map((m) => `<th>${m} 2026</th>`).join('')}<th>2027</th></tr></thead><tbody>`;
     h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por visita al perfil de IG</td></tr>` + C.map((c) => rowV(c, 'TRF')).join('');
     h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por me gusta a la página de FB</td></tr>` + C.map((c) => rowV(c, 'LKS')).join('');
     $('tbl-val').innerHTML = h + '</tbody>';
-    $('val-l').innerHTML = [['var(--trf)', `<b>Tráfico al perfil de IG en sus seis meses de menor costo</b> (mayo a octubre en Costa Rica, abril a septiembre en Guatemala): la visita costó ${cpr2('TRF', TRFM)}, frente a ${cpr2('TRF', [10, 11])} en noviembre y diciembre.`],
-      ['var(--lks)', `<b>Me gusta en sus seis meses de menor costo</b> (febrero, marzo, mayo, junio, agosto y septiembre): costó ${cpr2('LKS', LKSM)} por me gusta, frente a ${cpr2('LKS', [9, 10, 11])} de octubre a diciembre, cuando la entrega se encarece.`],
-      ['var(--ni)', `<b>Nicaragua:</b> tuvo el costo por visita más bajo de la región (${F.usd(T('NI', 'TRF').cost / T('NI', 'TRF').ig)}). En 2027 pauta visitas a IG en ${NITRF.map((i) => MESL[i].toLowerCase()).join(' y ')}, sus meses de menor costo (${NITRF.map((i) => F.usd(D.OBJ_MC['NI|TRF'][i].cost / D.OBJ_MC['NI|TRF'][i].ig)).join(' y ')} por visita), con recursos de alcance e interacción y sin aumentar su presupuesto. Me gusta no se pauta: ya suma ${F.int(T('NI', 'LKS').lks)}.`]]
+    $('val-l').innerHTML = [['var(--trf)', `<b>Tráfico al perfil de IG</b> en marzo, mayo, junio y septiembre: en esos meses de 2026 la visita costó ${cpr2('TRF', TRFM)}, frente a ${cpr2('TRF', [10, 11])} en noviembre y diciembre.`],
+      ['var(--lks)', `<b>Me gusta</b> en febrero, mayo y agosto: en esos meses de 2026 costó ${cpr2('LKS', LKSM)} por me gusta, frente a ${cpr2('LKS', [9, 10, 11])} de octubre a diciembre, cuando la entrega se encarece.`],
+      ['var(--ni)', `<b>Nicaragua:</b> tuvo el costo por visita más bajo de la región (${F.usd(T('NI', 'TRF').cost / T('NI', 'TRF').ig)}). En 2027 pauta visitas a IG en ${ML_(TRFM.NI)} y me gusta en agosto, con recursos de alcance e interacción cuando lo permite el mínimo por objetivo.`]]
       .map(([c, t]) => `<div style="--c:${c}">${t}</div>`).join(''); }
   donut($('dn-ch'), ['Meta', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
