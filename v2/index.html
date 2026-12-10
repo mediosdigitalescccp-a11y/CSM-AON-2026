@@ -552,7 +552,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s4"><h3>Distribución por objetivo 2027</h3><p class="sub">Participación de cada objetivo en la inversión total, incluido TikTok.</p><div class="donut col" id="dn-ob27"></div></div>
   <div class="card s4"><h3>2026 vs. 2027 por objetivo</h3><p class="sub">Barra tenue 2026, barra sólida 2027.</p><div class="cmp" id="cmp"></div></div>
   <div class="card s4"><h3>Distribución por plataforma</h3><p class="sub">Meta sigue como base; TikTok concentra la inversión en video.</p><div class="donut col" id="dn-ch"></div></div>
-  <div class="card s4"><h3>Distribución por país</h3><p class="sub">Se mantiene la proporción de 2026.</p><div class="donut col" id="dn-pc"></div></div>
+  <div class="card s4"><h3>Distribución por país</h3><p class="sub">Costa Rica gana participación para impulsar el awareness.</p><div class="donut col" id="dn-pc"></div></div>
   <div class="card s12"><h3>Inversión mensual por plataforma</h3><p class="sub">USD por país y mes en Meta y TikTok. TikTok inicia en julio 2027 y se ejecuta en alcance e interacción. Al final, el gran total con y sin comisión, sin IVA.</p><div class="seg" id="seg-pm" role="group" aria-label="Plataforma" style="margin-bottom:12px"></div><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-pm"></table></div></div>
   <div class="card s12"><h3>Inversión mensual en Meta por objetivo</h3><p class="sub">USD por país y mes en los cuatro objetivos de Meta. Al final, el gran total de Meta con y sin comisión.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-mo"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total.</p></div>
 </div>
@@ -817,7 +817,17 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Calendario 2027
   const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
-  const MT27 = [4360, 4590, 4590, 5410, 6470, 7010, 7010, 5720, 6290, 5910, 6930, 7090];
+  // Plan 2027 por país, objetivo y plataforma, según los resultados de 2026. TikTok desde julio 2027; mínimo de $500 con comisión ($400 sin comisión) por objetivo y plataforma cada mes
+  const B27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
+  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, LKSM = [1, 4, 5, 7, 10, 11];
+  const q10 = (v) => Math.round(v / 10) * 10, fl = (v) => v > 0 ? Math.max(MIN27, q10(v)) : 0, sm = (a) => a.reduce((x, y) => x + y, 0);
+  const ML = {}, TTM = {}, PL = {}, P27 = {};
+  C.forEach((c) => { ML[c] = []; TTM[c] = []; PL[c] = []; P27[c] = [];
+    B27[c].forEach((v, i) => { const h2 = i >= TT0, r = v * SH27[c].RCH, e = v * SH27[c].ENG;
+      const t = { R: h2 ? fl(r * TTS.RCH) : 0, E: h2 ? fl(e * TTS.ENG) : 0 };
+      const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: fl(v * SH27[c].TRF), LKS: LKSM.includes(i) ? fl(v * SH27[c].LKS) : 0 };
+      ML[c].push(m); TTM[c].push(t); PL[c].push({ RCH: m.RCH + t.R, ENG: m.ENG + t.E, TRF: m.TRF, LKS: m.LKS }); P27[c].push(m.RCH + m.ENG + m.TRF + m.LKS + t.R + t.E); }); });
+  const MT27 = MES.map((_, i) => sm(C.map((c) => P27[c][i])));
   const B26 = MES.map((_, i) => C.reduce((a, c) => a + D.BUD[c][i], 0));
   const ccr = (o, i) => kpiM[o](OM[o][i]), rM = (i) => F.m(reachM[i]);
   const CI = (n) => { const tc = D.TORT_CRE.find((x) => x.n === n); if (tc) return { n: tc.n, u: tc.us[0], us: tc.us }; const c = D.CRE.find((x) => x.n === n); return c && c.u ? c : D.CRE.find((x) => x.u); };
@@ -877,16 +887,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
         <div class="mo-q"><small>¿Para qué?</small><p>${m[4]}</p></div>
       </div></article>`; }).join('');
   // Plan 2027 por objetivo
-  const P27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
   const sum = (a) => a.reduce((x, y) => x + y, 0), tot27 = sum(C.map((c) => sum(P27[c]))), tot26 = sum(C.map((c) => sum(D.BUD[c])));
-  // Distribución 2027 por país según los resultados de 2026; TikTok desde julio 2027
-  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, q10 = (v) => Math.round(v / 10) * 10;
-  const PL = {}, TTM = {};
-  C.forEach((c) => { PL[c] = P27[c].map((v) => { const r = {}; let acc = 0; ['RCH', 'TRF', 'LKS'].forEach((o) => { r[o] = q10(v * SH27[c][o]); acc += r[o]; }); r.ENG = v - acc; return r; });
-    TTM[c] = PL[c].map((m, i) => i < TT0 ? { R: 0, E: 0 } : { R: q10(m.RCH * TTS.RCH), E: q10(m.ENG * TTS.ENG) }); });
   const OBJ27 = Object.fromEntries(O.map((o) => [o, sum(C.map((c) => sum(PL[c].map((m) => m[o]))))]));
   const TT27R = sum(C.map((c) => sum(TTM[c].map((t) => t.R)))), TT27E = sum(C.map((c) => sum(TTM[c].map((t) => t.E)))), TT27 = TT27R + TT27E;
-  const TTH1 = q10(18000 * sum(MT27.slice(0, TT0)) / sum(MT27));
   const PC_RCH = (c) => sum(PL[c].map((m, i) => m.RCH - TTM[c][i].R));
   const CH27 = { RCH: { Meta: OBJ27.RCH - TT27R, TikTok: TT27R }, ENG: { Meta: OBJ27.ENG - TT27E, TikTok: TT27E }, TRF: { Meta: OBJ27.TRF }, LKS: { Meta: OBJ27.LKS } };
   const S27 = Object.fromEntries(O.map((o) => [o, OBJ27[o] / tot27])), S26 = Object.fromEntries(O.map((o) => [o, T('ALL', o).cost / G.cost]));
@@ -905,14 +908,13 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     h += grp('Por plataforma') + row('Meta', Math.round(tot26 * SP26.Meta), meta27) + row('TikTok', Math.round(tot26 * SP26.TikTok), TT27);
     h += grp('Por objetivo (Meta y TikTok en alcance e interacción)') + O.map((o) => row(ON[o], Math.round(tot26 * S26P[o]), OBJ27[o])).join('');
     $('tbl-cmp').innerHTML = h + '</tbody>';
-    const CH = [['var(--gold)', '$', `Se piden <b>${F.usd(tot27 - tot26)} más</b> que lo aprobado en 2026 (<b>+${F.pct(tot27 / tot26 - 1)}</b>): de ${F.usd(tot26)} a ${F.usd0(tot27)} con comisión, y de ${F.usd(PPTO26SC)} a ${F.usd0(tot27 * .8)} sin comisión, sin IVA.`],
-      ['var(--tt)', 'TT', `<b>TikTok desde el segundo semestre:</b> inicia en julio 2027 con <b>${F.usd0(TT27)}</b> de julio a diciembre 2027 (${F.usd0(TT27R)} en alcance y ${F.usd0(TT27E)} en interacción). Los ${F.usd0(18000 - TT27)} restantes de enero a junio 2027 se redistribuyen en Meta hacia los objetivos que cada país requiere.`],
-      ['var(--ni)', 'NI', `<b>Nicaragua concentra en alcance e interacción:</b> lidera la región en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)} en interacción) y tiene el CPM de alcance más eficiente (${F.usd(T('NI', 'RCH').cost / T('NI', 'RCH').imp * 1000)}). Con su comunidad ya consolidada (${F.int(T('NI', 'LKS').lks)} me gusta y ${F.int(T('NI', 'TRF').ig)} visitas al perfil en 2026), en 2027 ya no requiere tráfico al perfil de IG ni me gusta: su inversión va ${F.pct(SH27.NI.RCH, 0)} a alcance y ${F.pct(SH27.NI.ENG, 0)} a interacción.`],
-      ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance para awareness y reconocimiento:</b> son los mercados con menor cobertura mensual de su público de intereses en la campaña de alcance (${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)}, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua). En 2026 el CPM de alcance fue de ${F.usd(T('CR', 'RCH').cost / T('CR', 'RCH').imp * 1000)} en Costa Rica y ${F.usd(T('GT', 'RCH').cost / T('GT', 'RCH').imp * 1000)} en Guatemala, entre 3.5 y 4 veces menor que el de tráfico y me gusta. Por eso alcance sube a ${F.pct(SH27.CR.RCH, 0)} y ${F.pct(SH27.GT.RCH, 0)} de su inversión, con recursos de tráfico al perfil de IG y me gusta, que se mantienen en fechas especiales.`],
-      ['var(--gold)', '$', `<b>¿Amerita aumentar el presupuesto?</b> No por ahora: con la redistribución, la inversión en alcance de Meta pasa de ${F.usd0(T('CR', 'RCH').cost)} a ${F.usd0(PC_RCH('CR'))} en Costa Rica (×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)}) y de ${F.usd0(T('GT', 'RCH').cost)} a ${F.usd0(PC_RCH('GT'))} en Guatemala (×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}) sin subir el presupuesto. Se recomienda medirlo con la primera ola de Brand Tracker y, si el reconocimiento lo requiere, ampliar alcance en el segundo semestre.`],
-      ['var(--gt)', 'BT', '<b>Medición de marca:</b> dos olas de Brand Tracker al año (se cotizan aparte, fuera de la pauta). Todos los montos de pauta no incluyen IVA.'],
-      ['var(--cr)', 'R', '<b>Calendario de rotaciones</b> por fecha especial en cada país y <b>preformados</b> como oportunidad comercial.'],
-      ['var(--cr)', '=', `<b>Misma proporción por país:</b> Nicaragua ${F.pct(sum(P27.NI) / tot27, 0)}, Costa Rica ${F.pct(sum(P27.CR) / tot27, 0)} y Guatemala ${F.pct(sum(P27.GT) / tot27, 0)}, con un aumento parejo cercano al 5%; lo que cambia es la distribución por objetivo dentro de cada país.`]];
+    const CH = [['var(--gold)', '$', `<b>+${F.pct(tot27 / tot26 - 1)} vs. 2026:</b> ${F.usd0(tot27)} con comisión y ${F.usd0(tot27 * .8)} sin comisión, sin IVA.`],
+      ['var(--gold)', '↑', `<b>Mínimo por objetivo:</b> cada objetivo activo recibe al menos ${F.usd0(MIN27)} con comisión (${F.usd0(MIN27 * .8)} sin comisión) al mes por plataforma, para sostener entrega y aprendizaje.`],
+      ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre; de enero a junio todo va a Meta.`],
+      ['var(--ni)', 'NI', `<b>Nicaragua:</b> solo alcance e interacción. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}) y su comunidad ya está consolidada.`],
+      ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}.`],
+      ['var(--lks)', 'FB', '<b>Me gusta por temporadas</b> en Costa Rica y Guatemala: febrero, mayo, junio, agosto, noviembre y diciembre 2027.'],
+      ['var(--gt)', 'BT', '<b>Brand Tracker:</b> dos olas al año, cotizadas aparte.']];
     { const rowsP = [['Meta · Alcance', 'RCH'], ['TikTok · Alcance', 'TTR'], ['Meta · Interacción', 'ENG'], ['TikTok · Interacción', 'TT'], ['Meta · Tráfico al perfil de IG', 'TRF'], ['Meta · Me gusta a la página de FB', 'LKS']];
       const OBc = (c) => Object.fromEntries(O.map((o) => [o, sum(PL[c].map((m) => m[o]))])), r10b = (v) => Math.round(v / 10) * 10;
       const YTc = Object.fromEntries(C.map((c) => [c, sum(TTM[c].map((t) => t.R))])), TTc = Object.fromEntries(C.map((c) => [c, sum(TTM[c].map((t) => t.E))]));
@@ -922,7 +924,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       rowsP.forEach(([n, k]) => { h4 += `<tr><td>${n}</td>${C.map((c) => { const a = (P26[c][k] || 0) / sum(Object.values(P26[c])), b = v27(c, k); return `<td class="num" style="color:var(--muted)">${a ? F.pct(a) : '—'}</td><td class="num"><b>${F.pct(b)}</b></td>`; }).join('')}</tr>`; });
       h4 += `<tr class="tot"><td>Inversión del país</td>${C.map((c) => `<td class="num" style="color:var(--muted)">${F.usd0(sum(Object.values(P26[c])))} s/c</td><td class="num">${F.usd0(sum(P27[c]) * .8)} s/c</td>`).join('')}</tr>`;
       $('tbl-pco').innerHTML = h4 + '</tbody>';
-      $('pco-sub').textContent = `Porcentaje de la inversión de cada país por plataforma y objetivo. 2026 según el Planning de medios, que distribuye ${F.usd0(P26N)} sin comisión (la diferencia con lo aprobado corresponde a la inversión activa en diciembre); 2027 según la propuesta. Montos al pie sin comisión (s/c).`; }
+      $('pco-sub').textContent = `Porcentaje de la inversión de cada país. 2026 según el Planning de medios (${F.usd0(P26N)} sin comisión); 2027 según la propuesta. Montos al pie sin comisión (s/c).`; }
     $('chg').innerHTML = CH.map((x) => `<div style="--c:${x[0]}"><span>${x[1]}</span><p style="margin:0">${x[2]}</p></div>`).join(''); }
   $('plan-top').innerHTML = [['Inversión 2027 propuesta', F.usd(tot27), `${tot27 >= tot26 ? '+' : ''}${F.pct(tot27 / tot26 - 1)} vs. aprobado 2026 (${F.usd(tot26)})`, 'var(--gold)'], ...O.map((o) => [ON[o], F.usd(OBJ27[o]), `${F.pct(S27[o], 0)} del total · ${F.pct(S26P[o], 0)} en 2026`, OC[o]])]
     .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span><span class="iva">Con comisión · no incluye IVA</span></div>`).join('');
@@ -982,7 +984,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     h += `<tr><td style="color:var(--muted)">Aprobado 2026</td>${b26.map((v) => `<td class="num m" style="color:var(--muted)">${F.usd0(v)}</td>`).join('')}<td class="num m" style="color:var(--muted)">${F.usd(tot26)}</td></tr></tbody>`;
     $('tbl-plan').innerHTML = h; }
   // Veredicto por objetivo
-  $('ver-sub').innerHTML = `Con una evolución ordenada sobre los resultados de 2026: <b>interacción y alcance</b>, los objetivos de mayor resultado, crecen en 2027 con video y, desde julio 2027, con TikTok. Nicaragua concentra su inversión en alcance e interacción; en Costa Rica y Guatemala, <b>alcance</b> gana peso para impulsar el awareness, mientras <b>tráfico al perfil de IG</b> se concentra en fechas especiales y <b>me gusta a la página</b> se pauta por temporadas, sobre la comunidad sólida ya construida.`;
+  $('ver-sub').innerHTML = `<b>Alcance e interacción</b> crecen con video y, desde julio 2027, con TikTok. Nicaragua se concentra en esos dos objetivos; Costa Rica y Guatemala suman más alcance para el awareness.`;
   const res = { RCH: (t) => F.m(t.imp) + ' impresiones', ENG: (t) => F.m(t.eng) + ' interacciones', TRF: (t) => F.int(t.ig) + ' visitas', LKS: (t) => F.int(t.lks) + ' me gusta' }, cpr = { RCH: (t) => 'CPM ' + F.usd(t.cost / t.imp * 1000), ENG: (t) => '$' + nf(4).format(t.cost / t.eng) + ' por interacción', TRF: (t) => F.usd(t.cost / t.ig) + ' por visita', LKS: (t) => F.usd(t.cost / t.lks) + ' por me gusta' };
   $('tbl-ver').innerHTML = `<thead><tr><th>Objetivo</th><th>Resultado 2026</th><th>Costo por resultado</th><th>Lectura</th><th>Rinde más en</th><th>% 2026 (planning)</th><th>% 2027</th><th>Acción 2027</th></tr></thead><tbody>${O.map((o) => { const t = T('ALL', o); return `<tr><td><span class="dot" style="--c:${OC[o]}"></span>${ON[o]}</td><td class="num">${res[o](t)}</td><td class="num">${cpr[o](t)}</td><td><span class="vtag" style="--c:${OC[o]}">${FIND.find((f) => f[0] === o)[2]}</span></td><td>${(() => { const c = rankC(o)[0]; return `<span class="vtag" style="--c:${CC[c]}">${CN[c]} · ${KF[o](kpiM[o](T(c, o)))}</span>`; })()}</td><td class="num">${F.pct(S26P[o])}</td><td class="num"><b>${F.pct(S27[o])}</b></td><td>${ACT[o][0]}</td></tr>`; }).join('')}</tbody>`;
   // Dinámica comercial
