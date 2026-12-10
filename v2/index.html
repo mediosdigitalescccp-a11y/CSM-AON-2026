@@ -819,12 +819,12 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
   // Plan 2027 por país, objetivo y plataforma, según los resultados de 2026. TikTok desde julio 2027; mínimo de $500 con comisión ($400 sin comisión) por objetivo y plataforma cada mes
   const B27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
-  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, LKSM = [1, 4, 5, 7, 10, 11], TRFM = [0, 4, 5, 8, 10, 11];
+  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 600, LKSM = [1, 4, 5, 7, 10, 11], TRFM = [0, 4, 5, 8, 10, 11];
   const q10 = (v) => Math.round(v / 10) * 10, fl = (v) => v > 0 ? Math.max(MIN27, q10(v)) : 0, sm = (a) => a.reduce((x, y) => x + y, 0);
   const ML = {}, TTM = {}, PL = {}, P27 = {};
   C.forEach((c) => { ML[c] = []; TTM[c] = []; PL[c] = []; P27[c] = [];
     B27[c].forEach((v, i) => { const h2 = i >= TT0, r = v * SH27[c].RCH, e = v * SH27[c].ENG;
-      const t = { R: h2 ? fl(r * TTS.RCH) : 0, E: h2 ? fl(e * TTS.ENG) : 0 };
+      const tr = r * TTS.RCH, te = e * TTS.ENG, tt = h2 ? Math.max(TTMIN, q10(tr + te)) : 0, tR = q10(tt * tr / (tr + te)), t = { R: tR, E: tt - tR };
       const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: TRFM.includes(i) ? fl(v * SH27[c].TRF) : 0, LKS: LKSM.includes(i) ? fl(v * SH27[c].LKS) : 0 };
       ML[c].push(m); TTM[c].push(t); PL[c].push({ RCH: m.RCH + t.R, ENG: m.ENG + t.E, TRF: m.TRF, LKS: m.LKS }); P27[c].push(m.RCH + m.ENG + m.TRF + m.LKS + t.R + t.E); }); });
   const MT27 = MES.map((_, i) => sm(C.map((c) => P27[c][i])));
@@ -909,7 +909,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     h += grp('Por objetivo (Meta y TikTok en alcance e interacción)') + O.map((o) => row(ON[o], Math.round(tot26 * S26P[o]), OBJ27[o])).join('');
     $('tbl-cmp').innerHTML = h + '</tbody>';
     const CH = [['var(--gold)', '$', `<b>+${F.pct(tot27 / tot26 - 1)} vs. 2026:</b> ${F.usd0(tot27)} con comisión y ${F.usd0(tot27 * .8)} sin comisión, sin IVA.`],
-      ['var(--gold)', '↑', `<b>Mínimo por objetivo:</b> cada objetivo activo recibe al menos ${F.usd0(MIN27)} con comisión (${F.usd0(MIN27 * .8)} sin comisión) al mes por plataforma, para sostener entrega y aprendizaje.`],
+      ['var(--gold)', '↑', `<b>Mínimo por objetivo:</b> cada objetivo activo en Meta recibe al menos ${F.usd0(MIN27)} con comisión (${F.usd0(MIN27 * .8)} sin comisión) al mes, y TikTok al menos ${F.usd0(TTMIN)} con comisión por país al mes.`],
       ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre; de enero a junio todo va a Meta.`],
       ['var(--ni)', 'NI', `<b>Nicaragua:</b> solo alcance e interacción. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}) y su comunidad ya está consolidada.`],
       ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}.`],
