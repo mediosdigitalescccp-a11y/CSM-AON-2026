@@ -990,7 +990,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">TikTok alcance ${F.usd0(PC[c].RCH.TikTok)}</b></span>`).join(''); }
   { const MV = MES.slice(1), rowV = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || [], on = (o === 'TRF' ? TRFM : LKSM)[c], act = on.length > 0;
       return `<tr><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td>${MV.map((_, k) => { const i = k + 1, m = a[i], n = m && (o === 'TRF' ? m.ig : m.lks), v = m && m.cost && n ? m.cost / n : null, hi = act && on.includes(i);
-        return `<td class="num ${hi ? 'on' : 'off'}" style="--c:${OC[o]}">${v == null ? '—' : F.usd(v)}</td>`; }).join('')}<td class="num">${act ? on.map((i) => MES[i]).join(', ') : 'Sin pauta'}</td></tr>`; };
+        return `<td class="num ${hi ? 'on' : 'off'}" style="--c:${OC[o]}">${v == null || !hi ? '—' : F.usd(v)}</td>`; }).join('')}<td class="num">${act ? on.map((i) => MES[i]).join(', ') : 'Sin pauta'}</td></tr>`; };
     let h = `<thead><tr><th>País</th>${MV.map((m) => `<th>${m} 2026</th>`).join('')}<th>2027</th></tr></thead><tbody>`;
     h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por visita al perfil de IG</td></tr>` + C.map((c) => rowV(c, 'TRF')).join('');
     h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por me gusta a la página de FB</td></tr>` + C.map((c) => rowV(c, 'LKS')).join('');
