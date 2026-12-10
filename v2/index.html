@@ -830,7 +830,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 500, TTX = 100, XRCH = { CR: 250, GT: 550 }, best6 = (c, o) => (D.OBJ_MC[c + '|' + o] || []).map((m, i) => [i, m && m.cost && (o === 'TRF' ? m.ig : m.lks) ? m.cost / (o === 'TRF' ? m.ig : m.lks) : Infinity]).filter((x) => x[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, 6).map((x) => x[0]).sort((a, b) => a - b);
   const NITRF = (D.OBJ_MC['NI|TRF'] || []).map((m, i) => [i, m && m.cost && m.ig ? m.cost / m.ig : Infinity]).filter((x) => x[1] < Infinity && x[0] < 6).sort((a, b) => a[1] - b[1]).slice(0, 2).map((x) => x[0]).sort((a, b) => a - b);
   // Meses definidos por el cliente (0 = enero)
-  const TRFM = { NI: [2, 4, 5, 8], CR: [2, 5, 8], GT: [2, 4, 5, 8] }, LKSM = { NI: [7], CR: [1, 4, 7], GT: [1, 7] };
+  const TRFM = { NI: [2, 4, 5, 8], CR: [2, 5, 8], GT: [2, 4, 5, 8] }, LKSM = { NI: [1, 7], CR: [1, 4, 7], GT: [1, 7] };
   const ML_ = (a) => { const n = a.map((i) => MESL[i].toLowerCase()); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0]; };
   const q10 = (v) => Math.round(v / 10) * 10, fl = (v) => v > 0 ? Math.max(MIN27, q10(v)) : 0, sm = (a) => a.reduce((x, y) => x + y, 0);
   const ML = {}, TTM = {}, PL = {}, P27 = {};
@@ -927,7 +927,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre, solo en alcance (views), con ${F.usd0(TTMIN)} por país al mes; los ${F.usd0(TTX)} restantes por país pasan a alcance de Meta.`],
       ['var(--ni)', 'NI', `<b>Nicaragua:</b> alcance con beneficios y catálogo de productos, e interacción; visitas a IG en ${ML_(TRFM.NI)} y me gusta en ${ML_(LKSM.NI)}. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}).`],
       ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}; los recursos que liberan tráfico y me gusta pasan a alcance (${F.usd0(XRCH.CR)} al mes en Costa Rica y ${F.usd0(XRCH.GT)} en Guatemala, el mercado con menor cobertura).`],
-      ['var(--trf)', 'IG', `<b>Tráfico al perfil de IG</b> en marzo, junio y septiembre en los tres países, y mayo en Nicaragua y Guatemala. <b>Me gusta</b> en febrero (CR y GT), mayo (CR) y agosto (los tres).`],
+      ['var(--trf)', 'IG', `<b>Tráfico al perfil de IG</b> en marzo, junio y septiembre en los tres países, y mayo en Nicaragua y Guatemala. <b>Me gusta</b> en febrero y agosto en los tres países, y mayo en Costa Rica.`],
       ['var(--gt)', 'BT', '<b>Brand Tracker:</b> dos olas al año, cotizadas aparte.']];
     { const rowsP = [['Meta · Alcance', 'RCH'], ['TikTok (2027: alcance)', 'TTR'], ['Meta · Interacción', 'ENG'], ['Meta · Tráfico al perfil de IG', 'TRF'], ['Meta · Me gusta a la página de FB', 'LKS']];
       const OBc = (c) => Object.fromEntries(O.map((o) => [o, sum(PL[c].map((m) => m[o]))])), r10b = (v) => Math.round(v / 10) * 10;
@@ -997,7 +997,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     $('tbl-val').innerHTML = h + '</tbody>';
     $('val-l').innerHTML = [['var(--trf)', `<b>Tráfico al perfil de IG</b> en marzo, mayo, junio y septiembre: en esos meses de 2026 la visita costó ${cpr2('TRF', TRFM)}, frente a ${cpr2('TRF', [10, 11])} en noviembre y diciembre.`],
       ['var(--lks)', `<b>Me gusta</b> en febrero, mayo y agosto: en esos meses de 2026 costó ${cpr2('LKS', LKSM)} por me gusta, frente a ${cpr2('LKS', [9, 10, 11])} de octubre a diciembre, cuando la entrega se encarece.`],
-      ['var(--ni)', `<b>Nicaragua:</b> tuvo el costo por visita más bajo de la región (${F.usd(T('NI', 'TRF').cost / T('NI', 'TRF').ig)}). En 2027 pauta visitas a IG en ${ML_(TRFM.NI)} y me gusta en agosto, con recursos de alcance e interacción cuando lo permite el mínimo por objetivo.`]]
+      ['var(--ni)', `<b>Nicaragua:</b> tuvo el costo por visita más bajo de la región (${F.usd(T('NI', 'TRF').cost / T('NI', 'TRF').ig)}). En 2027 pauta visitas a IG en ${ML_(TRFM.NI)} y me gusta en ${ML_(LKSM.NI)}, con recursos de alcance e interacción cuando lo permite el mínimo por objetivo.`]]
       .map(([c, t]) => `<div style="--c:${c}">${t}</div>`).join(''); }
   donut($('dn-ch'), ['Meta', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
