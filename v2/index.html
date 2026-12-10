@@ -1016,8 +1016,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 
   // Eficiencia de cobertura: universo de usuarios de Facebook por país
   { // Público estimado por Meta para la segmentación por intereses de cada campaña [mín, máx]
-    const AUD = { NI: { RCH: [2500000, 2900000], TRF: [920600, 1100000], LKS: [1800000, 2100000] }, CR: {}, GT: {} };
-    const mid = (r) => (r[0] + r[1]) / 2, rg = (r) => `${F.m(r[0])} – ${F.m(r[1])}`;
+    const UNI = { GT: 11370400, CR: 4691800, NI: 4906000 }, AUD = { NI: { RCH: [2500000, 2900000], TRF: [920600, 1100000], LKS: [1800000, 2100000] }, CR: {}, GT: {} };
+    C.forEach((c) => { AUD[c].ENG = [UNI[c], UNI[c], 'open']; }); // Interacción: público abierto, sin intereses
+    const mid = (r) => (r[0] + r[1]) / 2, rg = (r) => r[2] === 'open' ? `abierto (${F.m(r[0])} en Facebook)` : `${F.m(r[0])} – ${F.m(r[1])}`;
     $('cov').innerHTML = C.map((c) => { const A = AUD[c], ra = A.RCH, rr = R(c, 'RCH').reach || [], av = avgM(rr), [pk, pv] = peak(rr);
       const big = ra ? `<div class="cov-big"><b class="num">${F.pct(av / mid(ra), 0)}</b><small>del público de intereses alcanzado en promedio cada mes con la campaña de alcance<br><b style="color:#fff">${F.int(av)}</b> usuarios al mes</small></div>
         <div class="cov-bar"><i style="width:${Math.min(100, pv / mid(ra) * 100)}%"></i><u style="width:${av / mid(ra) * 100}%"></u><em>${rg(ra)}</em></div>
@@ -1025,9 +1026,9 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
         : `<div class="cov-pend">Tamaño de público por confirmar</div>`;
       const rows = O.map((o) => { const r = A[o], v = avgM(R(c, o).reach), [, pvo] = peak(R(c, o).reach || []);
         return `<div class="cov-r${r ? '' : ' na'}" style="--c:${OC[o]}"><div class="cov-rl"><small>${ON[o]}</small><span>${r ? 'Público ' + rg(r) + ' · ' : ''}${F.int(v)} al mes</span></div><div class="bar"><i class="pk" style="width:${r ? Math.min(100, pvo / mid(r) * 100 / .5) : 0}%"></i><i style="width:${r ? Math.min(100, v / mid(r) * 100 / .5) : 0}%"></i></div><b class="num">${r ? F.pct(v / mid(r)) : 'Pendiente'}</b></div>`; }).join('');
-      return `<div class="card" style="--c:${CC[c]}"><div class="cov-h"><span>${c}</span><div><h3>${CN[c]}</h3><div class="cov-u">Público por intereses estimado por Meta en cada campaña</div></div></div>${big}
+      return `<div class="card" style="--c:${CC[c]}"><div class="cov-h"><span>${c}</span><div><h3>${CN[c]}</h3><div class="cov-u">Público estimado por Meta en cada campaña</div></div></div>${big}
         <div class="mini-t" style="margin-top:4px">Cobertura mensual promedio por objetivo</div><div class="cov-o">${rows}</div></div>`; }).join('');
-    $('cov-n').innerHTML = `Cobertura = alcance mensual promedio de cada campaña ÷ tamaño de público estimado por Meta para su segmentación por intereses (punto medio del rango). Intereses: asado, video viral, parrilla, supermercado, carne, steakhouse, tienda de comestibles, hipermercado, recetas, gastronomía, parrillada, restaurantes, foodie y eventos en vivo. El alcance no se suma entre meses ni entre objetivos; se usa el promedio de los meses completos (febrero a noviembre). Barras por objetivo en escala de 0% a 50%; el tono claro marca el mes más alto.`; }
+    $('cov-n').innerHTML = `Cobertura = alcance mensual promedio de cada campaña ÷ tamaño de público estimado por Meta para su segmentación por intereses (punto medio del rango). La campaña de interacción usa público abierto, sin intereses, por lo que se compara con los usuarios de Facebook del país (NapoleonCat, septiembre de 2026; Nicaragua, agosto de 2026). Intereses de las demás campañas: asado, video viral, parrilla, supermercado, carne, steakhouse, tienda de comestibles, hipermercado, recetas, gastronomía, parrillada, restaurantes, foodie y eventos en vivo. El alcance no se suma entre meses ni entre objetivos; se usa el promedio de los meses completos (febrero a noviembre). Barras por objetivo en escala de 0% a 50%; el tono claro marca el mes más alto.`; }
   // Nav activo
   { const fb = document.getElementById('fs-btn'), el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, ex = document.exitFullscreen || document.webkitExitFullscreen, cur = () => document.fullscreenElement || document.webkitFullscreenElement;
     if (req) { fb.hidden = false;
