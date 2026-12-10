@@ -324,6 +324,13 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cov-r .bar i.pk { opacity: .3; }
 .cov-r b { text-align: right; font-weight: 800; color: #fff; }
 .cov-r.na b { color: var(--muted); font-size: 10px; font-weight: 600; }
+.tbl.vtl td.on { background: color-mix(in srgb, var(--c) 22%, transparent); color: #fff; font-weight: 800; }
+.tbl.vtl td.off { color: rgba(255,255,255,.45); }
+.tbl.vtl tr.cg td { text-align: left; }
+.val-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.val-l > div { border-left: 3px solid var(--c); background: rgba(255,255,255,.04); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.45; text-align: justify; hyphens: none; }
+.val-l b { color: #fff; }
+@media (max-width: 900px) { .val-l { grid-template-columns: 1fr; } }
 .cov-n { font-size: 10.5px; color: var(--muted); margin-top: 10px; text-align: justify; }
 @media (max-width: 1100px) { .din { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cov { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .din { grid-template-columns: minmax(0, 1fr); } }
@@ -546,6 +553,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s7"><h3>Comparativo de inversión 2026 vs. 2027</h3><p class="sub">Presupuesto aprobado 2026 frente a la propuesta 2027, en USD con comisión. La distribución 2026 por plataforma y objetivo sale del Planning de medios 2026.</p><div class="tbl-wrap"><table class="tbl" id="tbl-cmp" style="min-width:560px"></table></div></div>
   <div class="card s5"><h3>Qué cambia en 2027</h3><p class="sub">Lo que hace diferente a la inversión 2027 frente a 2026.</p><div class="chg-l" id="chg"></div></div>
   <div class="card s12"><h3>Distribución por país y objetivo: 2026 vs. 2027</h3><p class="sub" id="pco-sub"></p><div class="tbl-wrap"><table class="tbl" id="tbl-pco" style="min-width:820px"></table></div></div>
+  <div class="card s12"><h3>Tráfico al perfil de IG y me gusta a FB: validación con datos 2026</h3><p class="sub">Costo por resultado de cada mes de 2026 (USD con comisión). Resaltados, los seis meses de menor costo de cada país, en los que se pautan en 2027 en Costa Rica y Guatemala.</p><div class="tbl-wrap"><table class="tbl vtl" id="tbl-val" style="min-width:860px"></table></div><div class="val-l" id="val-l"></div></div>
 </div>
 <div class="grid" style="margin-top:var(--gap)">
   <div class="card s8"><h3>Inversión mensual 2027 por objetivo</h3><p class="sub">Montos mensuales de los tres países juntos; los meses con fechas especiales reciben más inversión.</p><div class="keys"><span style="--c:var(--rch)">Alcance</span><span style="--c:var(--eng)">Interacción</span><span style="--c:var(--trf)">Tráfico al perfil de IG</span><span style="--c:var(--lks)">Me gusta a la página de FB</span></div><div class="stack-v" id="stk-v"></div><div class="stack" id="stk"></div><div class="stack-x" id="stk-x"></div></div>
@@ -819,13 +827,14 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const EVC = { all: 'var(--gold)', NI: 'var(--ni)', CR: 'var(--cr)', GT: 'var(--gt)' };
   // Plan 2027 por país, objetivo y plataforma, según los resultados de 2026. TikTok desde julio 2027; mínimo de $500 con comisión ($400 sin comisión) por objetivo y plataforma cada mes
   const B27 = { NI: [1170, 1170, 1170, 1350, 1710, 1920, 1920, 1390, 1630, 1490, 1870, 1940], CR: [1540, 1520, 1520, 1700, 2050, 2200, 2200, 1780, 2000, 1900, 2200, 2260], GT: [1650, 1900, 1900, 2360, 2710, 2890, 2890, 2550, 2660, 2520, 2860, 2890] };
-  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 600, XRCH = { GT: 300 }, LKSM = [1, 4, 5, 7, 10, 11], TRFM = [0, 4, 5, 8, 10, 11];
+  const SH27 = { NI: { RCH: .45, ENG: .55, TRF: 0, LKS: 0 }, CR: { RCH: .40, ENG: .34, TRF: .16, LKS: .10 }, GT: { RCH: .42, ENG: .34, TRF: .14, LKS: .10 } }, TTS = { RCH: .42, ENG: .33 }, TT0 = 6, MIN27 = 500, TTMIN = 600, XRCH = { GT: 300 }, best6 = (c, o) => (D.OBJ_MC[c + '|' + o] || []).map((m, i) => [i, m && m.cost && (o === 'TRF' ? m.ig : m.lks) ? m.cost / (o === 'TRF' ? m.ig : m.lks) : Infinity]).filter((x) => x[1] < Infinity).sort((a, b) => a[1] - b[1]).slice(0, 6).map((x) => x[0]).sort((a, b) => a - b);
+  const TRFM = Object.fromEntries(C.map((c) => [c, best6(c, 'TRF')])), LKSM = Object.fromEntries(C.map((c) => [c, best6(c, 'LKS')]));
   const q10 = (v) => Math.round(v / 10) * 10, fl = (v) => v > 0 ? Math.max(MIN27, q10(v)) : 0, sm = (a) => a.reduce((x, y) => x + y, 0);
   const ML = {}, TTM = {}, PL = {}, P27 = {};
   C.forEach((c) => { ML[c] = []; TTM[c] = []; PL[c] = []; P27[c] = [];
     B27[c].forEach((v, i) => { const h2 = i >= TT0, r = v * SH27[c].RCH, e = v * SH27[c].ENG;
       const tr = r * TTS.RCH, te = e * TTS.ENG, tt = h2 ? TTMIN : 0, t = { R: tt, E: 0 };
-      const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r) + (XRCH[c] || 0), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: TRFM.includes(i) ? fl(v * SH27[c].TRF) : 0, LKS: LKSM.includes(i) ? fl(v * SH27[c].LKS) : 0 };
+      const m = { RCH: fl(h2 ? r * (1 - TTS.RCH) : r) + (XRCH[c] || 0), ENG: fl(h2 ? e * (1 - TTS.ENG) : e), TRF: TRFM[c].includes(i) ? fl(v * SH27[c].TRF) : 0, LKS: LKSM[c].includes(i) ? fl(v * SH27[c].LKS) : 0 };
       ML[c].push(m); TTM[c].push(t); PL[c].push({ RCH: m.RCH + t.R, ENG: m.ENG + t.E, TRF: m.TRF, LKS: m.LKS }); P27[c].push(m.RCH + m.ENG + m.TRF + m.LKS + t.R + t.E); }); });
   const MT27 = MES.map((_, i) => sm(C.map((c) => P27[c][i])));
   const B26 = MES.map((_, i) => C.reduce((a, c) => a + D.BUD[c][i], 0));
@@ -835,7 +844,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const CAL = [
     ['Año nuevo y regreso a clases', [['GT', [], 'Regreso a clases en Guatemala']], 'PPL_CUBOS_PRECORTADOS_V2',
       `El regreso a clases cambia la rutina de comidas en los hogares (Guatemala en enero; Nicaragua y Costa Rica en febrero). En 2026 la pauta inició el 14 de enero y en febrero ya tenía un alcance de <b>${rM(1)}</b> al mes.`,
-      'Presentar los preformados y cubitos precortados como la solución práctica para loncheras y comidas entre semana.', ['RCH', 'TRF'], false],
+      'Presentar los preformados y cubitos precortados como la solución práctica para loncheras y comidas entre semana.', ['RCH', 'ENG'], false],
     ['San Valentín', [['all', [14], 'Celebración en familia']], 'PPV_BOOST_CONTENIDO_RIBEYE_MDS_IG',
       `Es la primera fecha de celebración del año en los tres países y se vive cada vez más en casa. Febrero de 2026 tuvo un alcance de <b>${rM(1)}</b>, uno de los meses con mayor audiencia.`,
       'Posicionar los cortes premium (ribeye y tomahawk) como la opción para las cenas en familia, con recetas en video.', ['ENG', 'RCH'], true],
@@ -865,7 +874,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       `Burger Week es un contenido relevante para la marca: en 2026 solo se impulsó con boost y logró un ER de <b>${F.pct(D.DIN.grp.BURGERW[9][1] / Math.max(1, D.DIN.grp.BURGERW[9][0]))}</b>. Para 2027, validar la participación de la marca y producir piezas propias para pauta en Meta y TikTok.`, ['ENG', 'RCH'], false],
     ['Black Friday', [['all', [26], 'Black Friday con cadenas']], 'PPL_BOOST_FB_CARNE_MOLIDA',
       `Es la temporada de compra con más promociones del año en supermercados y tiendas en línea. La carne molida sumó <b>${F.m((pick('PPL_BOOST_FB_CARNE_MOLIDA') || {}).imp || 0)} de impresiones</b> en 2026.`,
-      'Proponer una caja especial con cortes Gold a precio de promoción, junto a preformados y cortes tradicionales, con tráfico al perfil y llamados directos a la compra.', ['TRF', 'RCH'], true],
+      'Proponer una caja especial con cortes Gold a precio de promoción, junto a preformados y cortes tradicionales, con tráfico al perfil y llamados directos a la compra.', ['RCH', 'ENG'], true],
     ['Navidad y fin de año', [['NI', [7, 8], 'La Purísima y la Gritería'], ['all', [24, 25], 'Navidad'], ['all', [31], 'Año Nuevo']], 'BOOST_CORTES_GOLD_5OCT_IG',
       `Las cenas de fin de año son el gran momento de los cortes premium. La pieza de Cortes Gold logró un <b>ER de ${cg ? F.pct(cg.eng / cg.imp) : '—'}</b>, el más alto del año.`,
       'Lanzar una caja navideña con los cortes más vendidos y mantener el calendario Gold, para cerrar el año como la marca elegida para celebrar, con la mayor inversión mensual del plan.', ['RCH', 'ENG'], true],
@@ -890,6 +899,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   const sum = (a) => a.reduce((x, y) => x + y, 0), tot27 = sum(C.map((c) => sum(P27[c]))), tot26 = sum(C.map((c) => sum(D.BUD[c])));
   const OBJ27 = Object.fromEntries(O.map((o) => [o, sum(C.map((c) => sum(PL[c].map((m) => m[o]))))]));
   const TT27R = sum(C.map((c) => sum(TTM[c].map((t) => t.R)))), TT27E = sum(C.map((c) => sum(TTM[c].map((t) => t.E)))), TT27 = TT27R + TT27E;
+  const cpr2 = (o, ms) => { const v = []; ['CR', 'GT'].forEach((c) => (Array.isArray(ms) ? ms : ms[c]).forEach((i) => { const m = (D.OBJ_MC[c + '|' + o] || [])[i], n = m && (o === 'TRF' ? m.ig : m.lks); if (m && m.cost && n) v.push(m.cost / n); })); return v.length ? `${F.usd(Math.min(...v))}–${F.usd(Math.max(...v))}` : '—'; };
   const PC_RCH = (c) => sum(PL[c].map((m, i) => m.RCH - TTM[c][i].R));
   const CH27 = { RCH: { Meta: OBJ27.RCH - TT27R, TikTok: TT27R }, ENG: { Meta: OBJ27.ENG - TT27E, TikTok: TT27E }, TRF: { Meta: OBJ27.TRF }, LKS: { Meta: OBJ27.LKS } };
   const S27 = Object.fromEntries(O.map((o) => [o, OBJ27[o] / tot27])), S26 = Object.fromEntries(O.map((o) => [o, T('ALL', o).cost / G.cost]));
@@ -913,8 +923,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       ['var(--tt)', 'TT', `<b>TikTok desde julio 2027:</b> ${F.usd0(TT27)} en el segundo semestre, solo en alcance (views); de enero a junio todo va a Meta.`],
       ['var(--ni)', 'NI', `<b>Nicaragua:</b> solo alcance e interacción. Lidera en ER (${F.pct(T('NI', 'ENG').eng / T('NI', 'ENG').imp)}) y su comunidad ya está consolidada.`],
       ['var(--gt)', 'CR', `<b>Costa Rica y Guatemala, más alcance:</b> cubren ${F.pct(avgM(R('CR', 'RCH').reach) / 3150000, 0)} y ${F.pct(avgM(R('GT', 'RCH').reach) / 6650000, 0)} de su público de intereses, frente a ${F.pct(avgM(R('NI', 'RCH').reach) / 2700000, 0)} en Nicaragua. La inversión en alcance de Meta crece ×${(PC_RCH('CR') / T('CR', 'RCH').cost).toFixed(1)} y ×${(PC_RCH('GT') / T('GT', 'RCH').cost).toFixed(1)}; Guatemala suma ${F.usd0(XRCH.GT)} al mes en alcance por ser el mercado con menor cobertura.`],
-      ['var(--trf)', 'IG', '<b>Tráfico al perfil de IG en fechas especiales</b> en Costa Rica y Guatemala: enero, mayo, junio, septiembre, noviembre y diciembre 2027.'],
-      ['var(--lks)', 'FB', '<b>Me gusta por temporadas</b> en Costa Rica y Guatemala: febrero, mayo, junio, agosto, noviembre y diciembre 2027.'],
+      ['var(--trf)', 'IG', '<b>Tráfico y me gusta en sus meses de menor costo de 2026</b> en Costa Rica y Guatemala; noviembre y diciembre van a alcance e interacción.'],
       ['var(--gt)', 'BT', '<b>Brand Tracker:</b> dos olas al año, cotizadas aparte.']];
     { const rowsP = [['Meta · Alcance', 'RCH'], ['TikTok (2027: alcance)', 'TTR'], ['Meta · Interacción', 'ENG'], ['Meta · Tráfico al perfil de IG', 'TRF'], ['Meta · Me gusta a la página de FB', 'LKS']];
       const OBc = (c) => Object.fromEntries(O.map((o) => [o, sum(PL[c].map((m) => m[o]))])), r10b = (v) => Math.round(v / 10) * 10;
@@ -975,6 +984,17 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       h3 += gtRows(MES.map((_, i) => sum(C.map((c) => sum(O.map((o) => MO[c][o][i]))))), ' Meta', false);
       $('tbl-mo').innerHTML = h3 + '</tbody>'; }
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">TikTok alcance ${F.usd0(PC[c].RCH.TikTok)}</b></span>`).join(''); }
+  { const MV = MES.slice(1), rowV = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || [], on = (o === 'TRF' ? TRFM : LKSM)[c], act = SH27[c][o] > 0;
+      return `<tr><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td>${MV.map((_, k) => { const i = k + 1, m = a[i], n = m && (o === 'TRF' ? m.ig : m.lks), v = m && m.cost && n ? m.cost / n : null, hi = act && on.includes(i);
+        return `<td class="num ${hi ? 'on' : 'off'}" style="--c:${OC[o]}">${v == null ? '—' : F.usd(v)}</td>`; }).join('')}<td class="num">${act ? on.map((i) => MES[i]).join(', ') : 'Sin pauta'}</td></tr>`; };
+    let h = `<thead><tr><th>País</th>${MV.map((m) => `<th>${m} 2026</th>`).join('')}<th>2027</th></tr></thead><tbody>`;
+    h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por visita al perfil de IG</td></tr>` + C.map((c) => rowV(c, 'TRF')).join('');
+    h += `<tr class="cg"><td colspan="${MV.length + 2}">Costo por me gusta a la página de FB</td></tr>` + C.map((c) => rowV(c, 'LKS')).join('');
+    $('tbl-val').innerHTML = h + '</tbody>';
+    $('val-l').innerHTML = [['var(--trf)', `<b>Tráfico al perfil de IG en sus seis meses de menor costo</b> (mayo a octubre en Costa Rica, abril a septiembre en Guatemala): la visita costó ${cpr2('TRF', TRFM)}, frente a ${cpr2('TRF', [10, 11])} en noviembre y diciembre.`],
+      ['var(--lks)', `<b>Me gusta en sus seis meses de menor costo</b> (febrero, marzo, mayo, junio, agosto y septiembre): costó ${cpr2('LKS', LKSM)} por me gusta, frente a ${cpr2('LKS', [9, 10, 11])} de octubre a diciembre, cuando la entrega se encarece.`],
+      ['var(--ni)', `<b>Nicaragua:</b> tuvo los costos más bajos (${F.usd(T('NI', 'TRF').cost / T('NI', 'TRF').ig)} por visita y ${F.usd(T('NI', 'LKS').cost / T('NI', 'LKS').lks)} por me gusta) y ya suma ${F.int(T('NI', 'LKS').lks)} me gusta; en 2027 su inversión pasa a alcance e interacción.`]]
+      .map(([c, t]) => `<div style="--c:${c}">${t}</div>`).join(''); }
   donut($('dn-ch'), ['Meta', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
   { let h = `<thead><tr><th>País / objetivo</th>${MES.map((m) => `<th class="m">${m} 2027</th>`).join('')}<th class="m">Total</th></tr></thead><tbody>`;
