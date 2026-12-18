@@ -192,12 +192,13 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .cre .ph { position: relative; aspect-ratio: 1; background: #2e1918; }
 .cre .ph { overflow: hidden; }
 .cre .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.cre-f { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.cre-f { display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; align-items: center; margin-bottom: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 .cre-f label { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-.cre-f > div { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cre-f > div { display: contents; }
+.cre-f .seg { justify-self: start; }
+@media (max-width: 600px) { .cre-f { grid-template-columns: 1fr; gap: 6px; } .cre-f .seg + label { margin-top: 8px; } }
 .pm-f { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 6px; } .pm-f label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pm-note { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; min-height: 1em; } .pm-note b { color: #fff; }
-.cre-fm { flex-basis: 100%; }
 .cre-sum { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
 .cre-sum b { color: #fff; }
 .cre .tg { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -557,7 +558,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=14"></script>
+<script src="datos.js?v=15"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -709,7 +710,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   let creAll = false; const fit = (box, n) => { const w = box.clientWidth, per = w < 520 ? 2 : w < 900 ? 3 : 6; let k = Math.min(per, n); if (n > per && n % per) { for (let p = per; p >= Math.max(2, per - 2); p--) if (n % p === 0) { k = p; break; } } box.style.setProperty('--k', k); };
   const cf = { c: 'ALL', o: 'ALL', s: 'imp', m: 'ALL' };
   const creList = () => { const mi = cf.m === 'ALL' ? -1 : +cf.m; if (mi < 0 && cf.c === 'ALL' && cf.o === 'ALL') return D.CRE.map((x) => ({ ...x, impE: x.imp, cs: null, os: null }));
-    const m = {}; D.CREO.filter((x) => (cf.c === 'ALL' || x.c === cf.c) && (cf.o === 'ALL' || x.o === cf.o) && (mi < 0 ? x.t : x.m && x.m[mi])).map((x) => mi < 0 ? x : { ...x, imp: x.m[mi][0], eng: x.eng == null ? null : x.m[mi][1] }).forEach((x) => { const k = x.n, a = m[k] || (m[k] = { n: x.n, u: x.u, imp: 0, eng: 0, impE: 0, noE: false, cs: new Set(), os: new Set() }); a.imp += x.imp; if (x.eng == null) a.noE = true; else { a.eng += x.eng; a.impE += x.imp; } a.cs.add(x.c); a.os.add(x.o); if (!a.u) a.u = x.u; });
+    const m = {}; D.CREO.filter((x) => (cf.c === 'ALL' || x.c === cf.c) && (cf.o === 'ALL' || x.o === cf.o) && (mi < 0 ? x.t : x.m && x.m[mi])).map((x) => mi < 0 ? x : { ...x, imp: x.m[mi][0], eng: x.eng == null ? null : x.m[mi][1] }).forEach((x) => { const k = x.n + '|' + x.u, a = m[k] || (m[k] = { n: x.n, u: x.u, imp: 0, eng: 0, impE: 0, noE: false, cs: new Set(), os: new Set() }); a.imp += x.imp; if (x.eng == null) a.noE = true; else { a.eng += x.eng; a.impE += x.imp; } a.cs.add(x.c); a.os.add(x.o); if (!a.u) a.u = x.u; });
     return Object.values(m).map((a) => ({ ...a, eng: a.noE && !a.eng ? null : a.eng })); };
   const noEng = () => cf.o === 'TRF' || cf.o === 'LKS';
   const drawCre = () => { let A = creList(); const totI = A.reduce((a, b) => a + b.imp, 0);
