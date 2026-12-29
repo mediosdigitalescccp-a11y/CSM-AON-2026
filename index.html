@@ -453,11 +453,23 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 @media (max-width: 600px) { html, body { overflow-x: clip; } }
 
 /* Always On Q1 2027 */
+.q1t { border-collapse: separate; border-spacing: 0; }
+.q1t th, .q1t td { border-right: 1px solid rgba(255,255,255,.06); }
+.q1t tr.hd th { background: rgba(255,255,255,.06); color: #fff; font-size: 11px; padding: 10px 10px; border-top: 3px solid var(--c); border-bottom: 1px solid var(--line); }
+.q1t tr.hd th:first-child { text-align: left; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.q1t tr.hd th.kp { color: var(--gold-l); background: rgba(232,170,72,.14); }
+.q1t tr.inv td { background: rgba(232,170,72,.08); color: var(--gold-l); font-weight: 800; font-size: 12px; }
+.q1t tr.inv td.num { text-align: center; }
+.q1t td.goal { background: rgba(232,170,72,.07); }
+.q1t td.off { color: var(--muted); font-weight: 500; font-style: italic; font-size: 11.5px; }
+.q1t tr.gap td { border: 0; height: 14px; padding: 0; background: transparent; }
+.q1t tr.sub td:first-child { padding-left: 14px; }
 .q1-top { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
 .q1t td.k { color: var(--muted); font-size: 11.5px; }
 .q1t td.goal { color: var(--gold-l); font-weight: 900; }
 .q1t td.ref { color: var(--muted); }
 .q1t th.mh { text-align: center; color: #fff; }
+.q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
@@ -587,7 +599,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=23"></script>
+<script src="datos.js?v=24"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -1089,13 +1101,14 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       Object.keys(r).forEach((k) => { r[k] = rnd(r[k]); }); return r; };
     const M = Object.fromEntries(C.map((c) => [c, q3.map((m) => meta(c, m))]));
     const num = (v, cls = '') => `<td class="num m ${cls}">${v ? F.int(v) : '—'}</td>`, off = (t, cls = '') => `<td class="num m off ${cls}">${t}</td>`;
-    let h = `<thead><tr><th rowspan="2">País / KPI</th>${q3.map((i) => `<th colspan="2" class="mh">${MESL[i]}</th>`).join('')}</tr><tr>${q3.map(() => '<th class="m">Real 2026</th><th class="m">Meta 2027</th>').join('')}</tr></thead><tbody>`;
+    const MS = ['Ene', 'Feb', 'Mar']; let h = '<tbody>';
     const TT = { imp: 0, eng: 0, ig: 0, lks: 0 }; let INV = 0, INVT = 0;
     C.forEach((c) => { const tt = (Q.tt && Q.tt[c]) || [0, 0, 0], inv = q3.map((i) => sm(O.map((o) => Q.meta[c][o][i]))); INV += sm(inv); INVT += sm(tt);
-      h += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td>${q3.map((i) => `<td colspan="2" class="num m">Inversión 2027: ${F.usd0(inv[i])} en Meta${tt[i] ? ' + ' + F.usd0(tt[i]) + ' en TikTok' : ''}</td>`).join('')}</tr>`;
+      h += `${c === C[0] ? '' : '<tr class="gap"><td colspan="7"></td></tr>'}<tr class="hd" style="--c:${CC[c]}"><th><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</th>${q3.map((i) => `<th class="m">Real ${MS[i]}-26</th><th class="m kp">KPI ${MS[i]}-27</th>`).join('')}</tr>`;
+      h += `<tr class="inv"><td>Inversión 2027</td>${q3.map((i) => `<td colspan="2" class="num">${F.usd0(inv[i])} en Meta${tt[i] ? ' + ' + F.usd0(tt[i]) + ' en TikTok' : ''}</td>`).join('')}</tr>`;
       KP.forEach(([k, n, o, lb]) => { h += `<tr class="sub"><td>${n}</td>${q3.map((m) => {
-          const a = o && !on(c, o, m) ? off(`Sin campaña de ${lb}`) : num(real(c, k, m));
-          const b = o && !Q.meta[c][o][m] ? off(`Sin campaña de ${lb}`, 'goal') : num(M[c][m][k], 'goal');
+          const a = o && !on(c, o, m) ? off('Sin campaña') : num(real(c, k, m));
+          const b = o && !Q.meta[c][o][m] ? off('Sin campaña', 'goal') : num(M[c][m][k], 'goal');
           return a + b; }).join('')}</tr>`; });
       ['imp', 'eng', 'ig', 'lks'].forEach((k) => { TT[k] += sm(M[c].map((x) => x[k])); }); });
     $('tbl-q1').innerHTML = h + '</tbody>';
