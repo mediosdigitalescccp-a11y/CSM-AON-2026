@@ -587,7 +587,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=20"></script>
+<script src="datos.js?v=21"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -1081,7 +1081,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     const Q4 = [9, 10, 11], avg = (a) => sm(a) / a.length, CAP = 1.1;
     const fac = (inv, cost) => cost ? Math.min(CAP, Math.pow(inv / cost, .5)) : 1;
     const meta = (c, m) => { const r = { imp: 0, eng: 0, vid: 0, ig: 0, lks: 0, reach: 0 }, mm = m || 1, inv = sm(O.map((o) => Q.meta[c][o][m] * SC));
-      // Base 1: ritmo real del último trimestre 2026; base 2: resultado real del mismo mes de 2026 (enero usa febrero, porque enero 2026 inicia el 14). Se toma la menor y crece como máximo 10%.
+      // Base 1: ritmo real del último trimestre 2026; base 2: resultado real del mismo mes de 2026 (enero usa febrero, porque enero 2026 inicia el 14). Se toma la menor.
       const fq4 = fac(inv, avg(Q4.map((k) => cost26(c, k)))), fsm = fac(inv, cost26(c, mm));
       ['reach', 'imp', 'eng', 'vid'].forEach((f) => { r[f] = Math.min(avg(Q4.map((k) => real(c, f, k))) * fq4, real(c, f, mm) * fsm); });
       const t = Q.meta[c].TRF[m] * SC; if (t) { const [u, k] = cpr(c, 'TRF', 'ig', m), act = q3.concat(Q4).filter((x) => on(c, 'TRF', x)), cap = avg(act.map((x) => ob(c, 'TRF', x).ig || 0)) * CAP; const rf = on(c, 'TRF', m) ? m : on(c, 'TRF', mm) ? mm : -1; r.ig = Math.min(u ? t / u : 0, rf >= 0 ? ob(c, 'TRF', rf).ig * CAP : cap); }
@@ -1099,7 +1099,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
           return a + b; }).join('')}</tr>`; });
       ['imp', 'eng', 'ig', 'lks'].forEach((k) => { TT[k] += sm(M[c].map((x) => x[k])); }); });
     $('tbl-q1').innerHTML = h + '</tbody>';
-    $('q1-sub').textContent = 'Mes a mes de enero a marzo: el resultado real de 2026 y la meta 2027, que parte de lo que cada país ya logró y crece como máximo 10% con la nueva inversión. El alcance es mensual y no se suma entre meses. Enero 2026 inicia el 14, por eso su resultado real es parcial.' + (INVT ? ' Las metas 2027 son de Meta; TikTok fija su meta de views y seguidores con su primera semana de pauta.' : '');
+    $('q1-sub').textContent = 'Mes a mes de enero a marzo: el resultado real de 2026 y la meta 2027, que parte de lo que cada país ya logró. El alcance es mensual y no se suma entre meses. Enero 2026 inicia el 14, por eso su resultado real es parcial.' + (INVT ? ' Las metas 2027 son de Meta; TikTok fija su meta de views y seguidores con su primera semana de pauta.' : '');
     $('q1-top').innerHTML = [['Inversión Q1 2027', F.usd0(INV + INVT), INVT ? `Meta ${F.usd0(INV)} · TikTok ${F.usd0(INVT)}` : 'Meta en los tres países', 'var(--gold)'],
       ['Impresiones', F.int(TT.imp), 'Meta del trimestre en los tres países', OC.RCH], ['Interacciones', F.int(TT.eng), 'Meta del trimestre en los tres países', OC.ENG],
       ['Visitas al perfil de IG', F.int(TT.ig), 'Meta del trimestre en las campañas de tráfico', OC.TRF], ['Me gusta a la página de FB', F.int(TT.lks), 'Meta del trimestre en las campañas de me gusta', OC.LKS]]
@@ -1107,7 +1107,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
     const ml = (a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0];
     const offs = (o) => { const l = []; C.forEach((c) => { const ms = q3.filter((m) => !Q.meta[c][o][m]).map((m) => MESL[m].toLowerCase()); if (ms.length) l.push(`${CN[c]} en ${ml(ms)}`); }); return l; };
     const lkQ1 = (c) => sm(q3.map((m) => ob(c, 'LKS', m).cost || 0)) / Math.max(1, sm(q3.map((m) => ob(c, 'LKS', m).lks || 0)));
-    $('q1-n').innerHTML = [[OC.RCH, 'Metas sobre lo ya logrado', `Cada meta parte del resultado real: se toma el menor entre el promedio mensual del último trimestre de 2026 y el resultado del mismo mes de 2026 (enero usa febrero, porque enero 2026 inicia el 14). Aunque la inversión 2027 sea mayor, la meta crece como máximo 10%, porque más inversión no garantiza más resultado.`],
+    $('q1-n').innerHTML = [[OC.RCH, 'Metas sobre lo ya logrado', `Cada meta parte del resultado real: se toma el menor entre el promedio mensual del último trimestre de 2026 y el resultado del mismo mes de 2026 (enero usa febrero, porque enero 2026 inicia el 14). Así cada meta es alcanzable y se mide contra un resultado comprobado.`],
       [OC.ENG, 'Aprendizaje del planning 2026', `El planning 2026 fijó alcances de ${F.int((PQ.NI || {reach:{plan:[0]}}).reach.plan[0])} al mes en Nicaragua, ${F.int((PQ.CR || {reach:{plan:[0]}}).reach.plan[0])} en Costa Rica y ${F.int((PQ.GT || {reach:{plan:[0]}}).reach.plan[0])} en Guatemala; el promedio real de octubre a diciembre fue ${C.map((c) => F.int(rnd(avg(Q4.map((k) => real(c, 'reach', k)))))).join(', ')}, en ese orden. Por eso las metas 2027 se fijan con resultados reales y no con supuestos.`],
       [OC.TRF, 'Meses sin campaña', `Tráfico al perfil de IG no se pauta en ${ml(offs('TRF'))}, y me gusta a la página no se pauta en ${ml(offs('LKS'))}. En esos meses la tabla lo indica, para que la meta del mes se lea solo con los objetivos activos.`],
       [OC.LKS, 'Me gusta: nueva realidad de Meta', `Meta retiró el botón de seguir en los anuncios y hoy solo invita a visitar la página. El costo por me gusta del primer trimestre 2026 ($${nf(2).format(Math.min(...C.map(lkQ1)))}–$${nf(2).format(Math.max(...C.map(lkQ1)))}) subió a $${nf(2).format(lkNow('NI'))} en Nicaragua, $${nf(2).format(lkNow('CR'))} en Costa Rica y $${nf(2).format(lkNow('GT'))} en Guatemala al cierre del año. Por eso, solo en este objetivo, la meta 2027 usa el costo de noviembre y diciembre 2026.`]]
