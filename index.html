@@ -451,12 +451,27 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   .stack { height: 170px; gap: 3px; } .stack-x, .stack-v { gap: 3px; } .stack-v { font-size: 8px; }
 }
 @media (max-width: 600px) { html, body { overflow-x: clip; } }
+
+/* Always On Q1 2027 */
+.q1-top { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.q1t td.k { color: var(--muted); font-size: 11.5px; }
+.q1t td.goal { color: var(--gold-l); font-weight: 900; }
+.q1t td.ref { color: var(--muted); }
+.q1t tr.sub td:first-child { padding-left: 22px; }
+.q1t tr.sub td:first-child .dot { margin-right: 7px; }
+.q1-top .tile { justify-content: flex-start; }
+.q1n { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.q1n > div { border-left: 3px solid var(--c); background: rgba(255,255,255,.04); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; text-align: justify; hyphens: none; }
+.q1n h4 { margin: 0 0 6px; font-size: 13px; color: #fff; }
+.q1n b { color: #fff; }
+@media (max-width: 1100px) { .q1n { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q1-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q1-top > :first-child { grid-column: span 2; } }
+@media (max-width: 640px) { .q1n { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Secciones"><div class="wrap">
   <span class="nav-brand">CSM · <b>AON 2026</b></span>
-  <a href="#global">Global</a><a href="#dinamica">Dinámica comercial</a><a href="#cobertura">Cobertura</a><a href="#paises">Por país</a><a href="#objetivos">Objetivos</a><a href="#creativos">Creativos</a><a href="#audiencia">Audiencia</a><a href="#hallazgos">Hallazgos</a><a href="#vision">Visión 2027</a><a href="#calendario">Calendario</a><a href="#plan">Inversión 2027</a>
+  <a href="#global">Global</a><a href="#dinamica">Dinámica comercial</a><a href="#cobertura">Cobertura</a><a href="#paises">Por país</a><a href="#objetivos">Objetivos</a><a href="#creativos">Creativos</a><a href="#audiencia">Audiencia</a><a href="#hallazgos">Hallazgos</a><a href="#vision">Visión 2027</a><a href="#calendario">Calendario</a><a href="#plan">Inversión 2027</a><a href="#q1">Always On Q1</a>
 <button type="button" class="fs-btn" id="fs-btn" aria-label="Pantalla completa" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Pantalla completa</span></button></div></nav>
 
 <div class="wrap">
@@ -553,6 +568,13 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
   <div class="card s12"><h3>Inversión mensual en Meta por objetivo</h3><p class="sub">USD por país y mes en los cuatro objetivos de Meta. Al final, el gran total de Meta con y sin comisión.</p><div class="tbl-wrap"><table class="tbl ptbl" id="tbl-mo"></table></div><p class="note">El Brand Tracker (dos olas al año) se cotiza con el proveedor del estudio y no se descuenta de la inversión en pauta. Montos sin comisión: 80% del total.</p></div>
 </div>
 
+<section class="sec" id="q1"><i>12</i><h2>Always On Q1 2027</h2><span class="sec-line"></span><p>Metas concretas de enero a marzo 2027 por país y objetivo, calculadas con el costo real por resultado de 2026. USD con comisión, no incluye IVA.</p></section>
+<div class="q1-top" id="q1-top"></div>
+<div class="grid" style="margin-top:var(--gap)">
+  <div class="card s12"><h3>Metas por país, objetivo y mes</h3><p class="sub" id="q1-sub"></p><div class="tbl-wrap"><table class="tbl ptbl q1t" id="tbl-q1" style="min-width:1040px"></table></div></div>
+  <div class="card s12"><h3>Cómo se definieron las metas</h3><p class="sub">Criterios para que cada meta sea alcanzable, medible y comparable mes a mes.</p><div class="q1n" id="q1-n"></div></div>
+</div>
+
 <footer class="back">
   <div><h2>De presencia a <em>preferencia</em></h2><p>Carnes San Martín cierra 2026 con una base sólida en los tres países. En 2027 sumamos más video, TikTok como canal permanente, rotaciones por fecha especial, preformados como oportunidad comercial y dos olas de Brand Tracker para medir cómo crece la marca.</p></div>
   <img class="logo big" src="img/logo.png" alt="Logo de Carnes San Martín" width="110" height="110">
@@ -560,7 +582,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="datos.js?v=16"></script>
+<script src="datos.js?v=17"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -976,7 +998,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
         O.forEach((o) => { h3 += `<tr class="sub"><td>${ON[o]}</td>${MO[c][o].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(MO[c][o]))}</td></tr>`; }); });
       O.forEach((o) => { const t = MES.map((_, i) => sum(C.map((c) => MO[c][o][i]))); h3 += `<tr class="tot"><td><span class="dot" style="--c:${OC[o]}"></span>Total ${ON[o]}</td>${t.map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m">${F.usd0(sum(t))}</td></tr>`; });
       h3 += gtRows(MES.map((_, i) => sum(C.map((c) => sum(O.map((o) => MO[c][o][i]))))), ' Meta', false);
-      $('tbl-mo').innerHTML = h3 + '</tbody>'; }
+      $('tbl-mo').innerHTML = h3 + '</tbody>'; window.__Q1 = { meta: Object.fromEntries(C.map((c) => [c, Object.fromEntries(O.map((o) => [o, MO[c][o].slice(0, 3)]))])), tt: Object.fromEntries(C.map((c) => [c, PM[c].TikTok.slice(0, 3)])) }; }
     $('pc-yt').innerHTML = C.map((c) => `<span style="--c:${CC[c]}"><i></i>${CN[c]}<b class="num">TikTok alcance ${F.usd0(PC[c].RCH.TikTok)} · interacción ${F.usd0(PC[c].ENG.TikTok)}</b></span>`).join(''); }
   donut($('dn-ch'), ['Meta', 'TikTok'].map((h) => [h, CHT[h], CHC[h]]), F.usd0);
   donut($('dn-pc'), C.map((c) => [CN[c], sum(P27[c]), CC[c]]), F.usd0);
@@ -1038,6 +1060,44 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       fb.addEventListener('click', () => { try { cur() ? ex.call(document) : req.call(el); } catch (e) {} });
       const up = () => { const on = !!cur(); fb.classList.toggle('on', on); fb.querySelector('span').textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa'; fb.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa'); };
       document.addEventListener('fullscreenchange', up); document.addEventListener('webkitfullscreenchange', up); } }
+
+  // Always On Q1 2027: metas por país y objetivo con el costo real por resultado de 2026
+  { const Q = window.__Q1, sm = (a) => a.reduce((x, y) => x + y, 0), SC = .8, q3 = [0, 1, 2];
+    const REFM = { RCH: [9, 10, 11], ENG: [9, 10, 11], TRF: [9, 10, 11], LKS: [10, 11] };
+    const KF = { RCH: 'imp', ENG: 'eng', TRF: 'ig', LKS: 'lks' };
+    const KL = { RCH: 'Alcance mensual', ENG: 'Interacciones', TRF: 'Visitas al perfil de IG', LKS: 'Me gusta a la página' };
+    const CL = { RCH: 'CPM', ENG: 'Costo por interacción', TRF: 'Costo por visita', LKS: 'Costo por me gusta' };
+    const rnd = (v) => v >= 100000 ? Math.floor(v / 1000) * 1000 : v >= 10000 ? Math.floor(v / 100) * 100 : v >= 1000 ? Math.floor(v / 10) * 10 : Math.floor(v);
+    const ref = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || [], ms = REFM[o].filter((i) => a[i] && a[i].cost && a[i][KF[o]]);
+      const cost = sm(ms.map((i) => a[i].cost)), res = sm(ms.map((i) => a[i][KF[o]])), fr = (D.MREACH[c + '|' + o] || {}).freq || [];
+      const rr = ms.map((i) => ((D.MREACH[c + '|' + o] || {}).reach || [])[i]).filter(Boolean);
+      return { u: o === 'RCH' ? cost / res * 1000 : cost / res, mc: ms.length ? cost / ms.length : 0, mr: rr.length ? sm(rr) / rr.length : 0 }; };
+    const goal = (c, o, inv) => { if (!inv) return null; const r = ref(c, o), sc = inv * SC; return o === 'RCH' ? { imp: sc / r.u * 1000, reach: rnd(r.mr * Math.pow(sc / r.mc, .7)) } : { v: rnd(sc / r.u) }; };
+    const q126 = (c, o) => { const a = D.OBJ_MC[c + '|' + o] || []; if (o === 'RCH') { const rr = ((D.MREACH[c + '|RCH'] || {}).reach || []).slice(0, 3).filter(Boolean); return rr.length ? sm(rr) / rr.length : null; } const v = sm(q3.map((i) => (a[i] && a[i][KF[o]]) || 0)); return v || null; };
+    const uf = (o, v) => o === 'RCH' ? F.usd(v) : '$' + nf(v < .1 ? 4 : 2).format(v);
+    const TT = { imp: 0, eng: 0, ig: 0, lks: 0 }; let INV = 0, INVT = 0;
+    let h = `<thead><tr><th>País / objetivo</th><th>KPI</th><th>${'Costo 2026'}</th><th>Inversión Q1</th>${q3.map((i) => `<th class="m">${MES[i]} 2027</th>`).join('')}<th class="m">Meta Q1 2027</th><th class="m">Q1 2026 real</th></tr></thead><tbody>`;
+    C.forEach((c) => { const tt = (Q.tt && Q.tt[c]) || [0, 0, 0], invM = sm(O.map((o) => sm(Q.meta[c][o]))), invC = invM + sm(tt); INV += invM;
+      h += `<tr class="grp"><td><span class="dot" style="--c:${CC[c]}"></span>${CN[c]}</td><td></td><td></td><td class="num">${F.usd0(invC)}</td>${q3.map((i) => `<td class="num m">${F.usd0(sm(O.map((o) => Q.meta[c][o][i])) + tt[i])}</td>`).join('')}<td></td><td></td></tr>`;
+      O.forEach((o) => { const inv = Q.meta[c][o], tI = sm(inv); if (!tI) return; const r = ref(c, o), g = inv.map((v) => goal(c, o, v)), p = q126(c, o);
+        let tot; if (o === 'RCH') { const rs = g.filter(Boolean).map((x) => x.reach); tot = rs.length ? 'Prom. ' + F.int(rnd(sm(rs) / rs.length)) : '—'; TT.imp += sm(g.filter(Boolean).map((x) => x.imp)); }
+        else { const v = sm(g.filter(Boolean).map((x) => x.v)); tot = F.int(v); TT[KF[o]] += v; }
+        h += `<tr class="sub"><td><span class="dot" style="--c:${OC[o]}"></span>${ON[o]}</td><td class="k">${KL[o]}</td><td class="num ref">${CL[o]} ${uf(o, r.u)}</td><td class="num">${F.usd0(tI)}</td>${g.map((x) => `<td class="num m">${x ? F.int(o === 'RCH' ? x.reach : x.v) : '—'}</td>`).join('')}<td class="num m goal">${tot}</td><td class="num m ref">${p == null ? '—' : (o === 'RCH' ? 'Prom. ' : '') + F.int(p)}</td></tr>`; });
+      if (Q.tt && sm(Q.tt[c])) { INVT += sm(Q.tt[c]); h += `<tr class="sub"><td><span class="dot" style="--c:var(--gold)"></span>TikTok</td><td class="k">Views y seguidores</td><td class="num ref">Sin histórico 2026</td><td class="num">${F.usd0(sm(Q.tt[c]))}</td>${Q.tt[c].map((v) => `<td class="num m">${F.usd0(v)}</td>`).join('')}<td class="num m goal">Con la 1.ª semana</td><td class="num m ref">—</td></tr>`; } });
+    $('tbl-q1').innerHTML = h + '</tbody>';
+    $('q1-sub').textContent = 'En cada país, la fila principal suma la inversión del mes; debajo, cada objetivo muestra su meta de resultado. El alcance es mensual y no se suma entre meses; la columna de 2026 muestra el resultado real de enero a marzo como referencia (enero 2026 inicia el 14).' + (INVT ? ' TikTok muestra la inversión mensual: su meta de views y seguidores se fija con la primera semana de pauta, porque no tiene histórico 2026 en este reporte.' : '');
+    const all = INV + INVT;
+    $('q1-top').innerHTML = [['Inversión Always On Q1', F.usd0(all), INVT ? `Meta ${F.usd0(INV)} · TikTok ${F.usd0(INVT)}` : 'Meta en los tres países', 'var(--gold)'],
+      ['Impresiones de alcance', F.int(rnd(TT.imp)), 'Meta del trimestre en campañas de alcance', OC.RCH], ['Interacciones', F.int(TT.eng), 'Meta del trimestre en campañas de interacción', OC.ENG],
+      ['Visitas al perfil de IG', F.int(TT.ig), 'Meta del trimestre en tráfico', OC.TRF], ['Me gusta a la página de FB', F.int(TT.lks), 'Meta del trimestre con el costo actual de Meta', OC.LKS]]
+      .map((t) => `<div class="tile" style="--c:${t[3]}"><small>${t[0]}</small><b class="num">${t[1]}</b><span>${t[2]}</span>${t[0].startsWith('Inversión') ? '<span class="iva">Con comisión · no incluye IVA</span>' : ''}</div>`).join('');
+    const lk = (c) => uf('LKS', ref(c, 'LKS').u), lk1v = (c) => { const a = D.OBJ_MC[c + '|LKS'] || [], ms = [1, 2, 3, 4, 5].filter((i) => a[i] && a[i].lks); return sm(ms.map((i) => a[i].cost)) / sm(ms.map((i) => a[i].lks)); }, l1 = C.map(lk1v), lr = '$' + nf(2).format(Math.min(...l1)) + '–$' + nf(2).format(Math.max(...l1));
+    $('q1-n').innerHTML = [[OC.RCH, 'Costo real, no supuestos', `Cada meta se calcula con el costo por resultado del último trimestre de 2026 en cada país y objetivo, sobre la inversión en plataforma (80% del monto con comisión). El alcance crece menos que la inversión, porque parte de las impresiones nuevas repite usuarios, así que su meta usa una curva conservadora.`],
+      [OC.LKS, 'Me gusta: nueva realidad de Meta', `Meta retiró el botón de seguir en los anuncios y hoy solo invita a visitar la página, por eso el costo por me gusta pasó de ${lr} en el primer semestre a ${lk('NI')} en Nicaragua, ${lk('CR')} en Costa Rica y ${lk('GT')} en Guatemala. La meta 2027 se ajusta a ese costo.`],
+      [OC.ENG, 'Metas ajustadas por país', `Interacción y tráfico al perfil cambian de costo según el creativo, el presupuesto y el país. Por eso cada país tiene su propia meta: Nicaragua rinde más por dólar y Costa Rica y Guatemala se miden contra su propio costo, no contra un promedio regional.`],
+      [OC.TRF, 'Seguimiento mensual', `Las metas se revisan al cierre de cada mes. Si un objetivo cumple antes de tiempo, la inversión restante puede moverse a alcance en Costa Rica y Guatemala para reforzar el reconocimiento de marca; si va abajo, primero se rota el creativo y después se ajusta el presupuesto.`]]
+      .map((n) => `<div style="--c:${n[0]}"><h4>${n[1]}</h4>${n[2]}</div>`).join('');
+  }
   const links = [...document.querySelectorAll('.nav a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
   addEventListener('scroll', () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }, { passive: true });
 })();
