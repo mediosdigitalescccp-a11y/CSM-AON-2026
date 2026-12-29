@@ -493,6 +493,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
+.q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t tr.grp td.m { text-align: center; color: var(--muted); font-weight: 700; font-size: 11.5px; }
 .q1t tr.sub td:first-child { padding-left: 22px; }
 .q1t tr.sub td:first-child .dot { margin-right: 7px; }
@@ -620,7 +621,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="../datos.js?v=27"></script>
+<script src="../datos.js?v=28"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -1150,7 +1151,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       ['reach', 'imp', 'eng', 'vid'].forEach((f) => { r[f] = Math.min(avg(Q4.map((k) => real(c, f, k))) * fq4, real(c, f, mm) * fsm); });
       const t = Q.meta[c].TRF[m] * SC; if (t) { const [u, k] = cpr(c, 'TRF', 'ig', m), act = q3.concat(Q4).filter((x) => on(c, 'TRF', x)), cap = avg(act.map((x) => ob(c, 'TRF', x).ig || 0)) * CAP; const rf = on(c, 'TRF', m) ? m : on(c, 'TRF', mm) ? mm : -1; r.ig = Math.min(u ? t / u : 0, rf >= 0 ? ob(c, 'TRF', rf).ig * CAP : cap); }
       const l = Q.meta[c].LKS[m] * SC; if (l) r.lks = l / lkNow(c);
-      if (c === 'NI') { r.reach = Math.min(r.reach, 750000); ['imp', 'eng', 'vid'].forEach((f) => { r[f] *= .9; }); r.eng = Math.min(r.eng, 228000); }
+      if (c === 'NI') { r.reach = Math.min(r.reach, 750000); ['imp', 'eng', 'vid'].forEach((f) => { r[f] *= .9; }); r.eng = Math.min(r.eng, 228000); if (m === 0) r.vid = Math.min(r.vid, 800000); }
       Object.keys(r).forEach((k) => { r[k] = rnd(r[k]); }); return r; };
     const M = Object.fromEntries(C.map((c) => [c, q3.map((m) => meta(c, m))]));
     const num = (v, cls = '') => `<td class="num m ${cls}">${v ? F.int(v) : '—'}</td>`, off = (t, cls = '') => `<td class="num m off ${cls}">${t}</td>`;
