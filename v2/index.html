@@ -495,6 +495,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
+.q1t td.off { color: var(--muted); font-weight: 600; font-size: 11px; white-space: normal; }
 .q1t tr.grp td.m { text-align: center; color: var(--muted); font-weight: 700; font-size: 11.5px; }
 .q1t tr.sub td:first-child { padding-left: 22px; }
 .q1t tr.sub td:first-child .dot { margin-right: 7px; }
@@ -622,7 +623,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
 <p class="foot" id="foot"></p>
 </div>
 
-<script src="../datos.js?v=29"></script>
+<script src="../datos.js?v=30"></script>
 <script>
 (() => {
   const D = window.CSM, $ = (id) => document.getElementById(id) || document.createElement('div');
@@ -1156,6 +1157,7 @@ button, select, table, svg, svg text { font-family: "Montserrat", system-ui, san
       Object.keys(r).forEach((k) => { r[k] = rnd(r[k]); }); return r; };
     const M = Object.fromEntries(C.map((c) => [c, q3.map((m) => meta(c, m))]));
     C.forEach((c) => { M[c][2].eng = Math.min(M[c][2].eng, M[c][1].eng); });
+    M.CR[1].lks = Math.min(M.CR[1].lks, 250);
     const num = (v, cls = '') => `<td class="num m ${cls}">${v ? F.int(v) : '—'}</td>`, off = (t, cls = '') => `<td class="num m off ${cls}">${t}</td>`;
     const MS = ['Ene', 'Feb', 'Mar']; let h = '<tbody>';
     const TT = { imp: 0, eng: 0, ig: 0, lks: 0 }; let INV = 0, INVT = 0;
